@@ -1,0 +1,71 @@
+.. include:: ../_includes/links.rst
+
+.. |version| replace:: 4.22.0
+.. _release_4_22_0:
+
+Netris |version| Release Notes (Nov/30/2026)
+============================================
+
+What's new in Netris |version|?
+-------------------------------
+
+Netris 4.22.0 adds support for 2x800G, 4x400G, and 8x200G breakout options. It extends BGP Session and Peer-Port Decoupling to Arista, updates the Dashboard within seconds of changes, lets XDP-accelerated SNAT SoftGates reuse SNAT addresses and ports across destinations, removes the minimum length for RADIUS shared secrets, speeds up Cumulus agent runs on Sites without ACLs, and adds a per-user display time zone.
+
+Fixes include DHCP clients not obtaining addresses from Netris DHCP on Sites with SoftGates, traffic drops on XDP-accelerated SNAT SoftGates, E-BGP sessions terminated on a V-Net with an anycast gateway on Dell SONiC, Cumulus switches not accepting changes when an E-BGP session with an Update Source terminates on a V-Net with an ACL, E-BGP sessions through Server Cluster and MC-LAG V-Nets being rejected, server bonds renamed on every agent run on Cumulus, and the switch time zone missing on Cumulus Linux 5.16 and later. Other fixes include the Controller not accepting changes after an L4LB is created with an address already in use, manual VPC VNIs rejected as in use, unknown Reference Architecture values accepted in Inventory Profiles, the E-BGP edit endpoint in the API documentation, switch port count changes made with Terraform, and keyboard access to unavailable buttons, the Network Links site filter, and field errors in the web interface.
+
+This release also strengthens tenant and permission group enforcement for servers, ACLs, and NAT rules, and the masking of RADIUS shared secrets in logs.
+
+Features and Enhancements
+-------------------------
+.. New capabilities and customer-facing enhancements to existing functionality and features.
+
+- **2x800G, 4x400G, and 8x200G breakouts**. The port Breakout list now includes 2x800G, 4x400G, and 8x200G, so these breakouts can be set from the Controller instead of configured manually on the switch.
+- **BGP Session and Peer-Port Decoupling (Arista)**. On Arista, configure a BGP session on one switch while the port facing the BGP peer resides on another switch, giving you full flexibility in how BGP sessions are distributed across the fabric — independent of where peer connectivity physically lands. Works with any peer type (firewall, router, or server), and existing same-switch BGP configurations continue to work unchanged.
+- **Live Dashboard updates**. The Dashboard now shows object changes and switch and SoftGate agents going offline within seconds, instead of on its next periodic refresh.
+- **More concurrent sessions per SNAT address on XDP-accelerated SoftGates**. On SNAT SoftGates with XDP acceleration turned on, the same SNAT IP address and port can now be reused toward different destinations, so one SNAT IP address supports many more concurrent sessions. Existing SNAT sessions are reset during upgrade.
+- **RADIUS shared secrets of any length**. RADIUS servers in Inventory Profiles now accept a shared secret of any length. A secret shorter than 24 characters is saved with a warning that it is weak, and an empty secret is still rejected.
+- **Faster switch agent runs without ACLs (Cumulus)**. On Sites with no ACLs and the ACL Default Policy set to Permit, the switch agent no longer reads the routing table of every VRF on each run.
+- **Per-user display time zone**. Each user can now choose a time zone in their profile, and the web interface shows timestamps in API Logs, Graph Boards, Event Logs, the Dashboard, and data exports in that time zone instead of the browser's.
+
+Bug fixes
+---------
+.. Customer-facing defect fixes.
+
+- Fixed DHCP clients not obtaining IP addresses from Netris DHCP on Sites with SoftGates. Affected platforms: SoftGate. Found in Netris 4.16 and later.
+- Fixed a small share of traffic dropped on XDP-accelerated SNAT SoftGates, when the NIC has fewer channels than the SoftGate has CPUs. Affected platforms: SoftGate. Found in Netris 4.21 and later.
+- Fixed E-BGP sessions not working when terminated on a V-Net with an anycast gateway and the BGP Router set to Auto. Affected platforms: Dell SONiC. Found in Netris 4.17 and later.
+- Fixed switches not accepting configuration changes when an E-BGP session with an Update Source terminates on a V-Net that has an ACL. Affected platforms: Cumulus.
+- Fixed E-BGP sessions connected through a V-Net rejected when the V-Net was created by a Server Cluster or is on an MC-LAG interface.
+- Fixed the V-Net gateway rejected as the Local IP of E-BGP sessions on a second switch when an Update Source is set.
+- Fixed the switch agent renaming server bonds and reapplying configuration on every run when a bond has more than one member port on the switch. Affected platforms: Cumulus. Found in Netris 4.19 and later.
+- Fixed the time zone of switches running Cumulus Linux 5.16 and later not reported to the Controller.
+- Fixed the Controller not accepting changes from any user for about a minute after an L4LB is created with a manual frontend IP address that is already in use outside the tenant's load-balancer subnets. Found in Netris 4.20 and later.
+- Fixed a VPC with a manual VNI rejected as already in use when the VNI was earlier assigned automatically to a V-Net that has since been given an explicit VXLAN ID. Found in Netris 4.21 and later.
+- Fixed Inventory Profiles created or edited through the API accepting a Reference Architecture that does not exist. Found in Netris 4.21 and later.
+- Fixed the API documentation describing an E-BGP edit endpoint that does not exist and omitting the Default Originate field.
+- Fixed a switch being recreated, and its agent losing contact with the Controller, when its port count is changed with Terraform. Found in Netris 4.18 and later.
+- Fixed unavailable (greyed-out) buttons in the web interface still triggering their action from the keyboard. Found in Netris 4.19 and later.
+- Fixed Network Links showing an empty list while the Sites filter shows All Sites, when a previously selected site has been deleted. Found in Netris 4.18 and later.
+- Fixed form field errors staying after the field is corrected, such as Tenant when adding an IPAM subnet and Name when adding a switch. Found in Netris 4.19 and later.
+
+Security fixes
+----------------
+
+- Improved tenant permission checks when editing and deleting servers.
+- Improved tenant permission checks for ACL and ACL port group changes.
+- Improved permission group enforcement for NAT rules in the API.
+- Improved masking of RADIUS shared secrets in API Logs and the Controller log.
+
+References
+----------
+.. Link deeper docs; prefer permalinks.
+
+- :doc:`Supported Platforms <../supported-platform-matrix>`
+- :doc:`Supported Switch Hardware <../supported-switch-hardware>`
+- Schedule a Demo_
+- Follow us on LinkedIn_
+- Follow us on YouTube_
+- Follow us on X-Twitter_
+- Join our Slack_
+
+.. End of file
