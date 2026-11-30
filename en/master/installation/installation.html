@@ -281,14 +281,6 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="controller-k8s-installation.html">Helm Chart Installation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#requirements">Requirements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#get-repo-info">Get Repo Info</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#installing-the-chart">Installing the Chart</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#uninstalling-the-chart">Uninstalling the Chart</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#chart-configuration">Chart Configuration</a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="ztp.html">Zero Touch Provisioning (ZTP)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="ztp.html#overview">Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ztp.html#prerequisites">Prerequisites</a><ul>
@@ -1327,12 +1319,11 @@
   <section id="controller-installation">
 <h1>Controller Installation<a class="headerlink" href="#controller-installation" title="Link to this heading"></a></h1>
 <p>Netris Controller is installed as a Kubernetes application on dedicated bare-metal hosts.</p>
-<p>Start with one of the installation options below, then use the remaining pages for upgrades, day-2 maintenance, and switch provisioning.</p>
+<p>Install the Netris Controller with the first page below, then use the remaining pages for upgrades, day-2 maintenance, and switch provisioning.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="controller-k3s-air-gap-ha.html"><span class="doc">Installing HA Netris Controller in Air-Gapped Environments</span></a> — install the Netris Controller as a highly available, bare-metal-based deployment, including in air-gapped environments.</p></li>
 <li><p><a class="reference internal" href="controller-ha-upgrade.html"><span class="doc">Upgrading the HA Netris Controller</span></a> — upgrade an existing HA deployment and the Local Netris Repository.</p></li>
 <li><p><a class="reference internal" href="controller-maintenance-backups.html"><span class="doc">Netris Controller Maintenance and Backups</span></a> — take controller nodes down for maintenance safely, and locate, verify, and restore MariaDB backups.</p></li>
-<li><p><a class="reference internal" href="controller-k8s-installation.html"><span class="doc">Helm Chart Installation</span></a> — deploy the Netris Controller as a Kubernetes application using the official Helm chart.</p></li>
 <li><p><a class="reference internal" href="ztp.html"><span class="doc">Zero Touch Provisioning</span></a> — automatically provision and onboard switches after you install the controller.</p></li>
 </ul>
 <p>See <a class="reference internal" href="../general-settings.html"><span class="doc">General Settings</span></a> (under Miscellaneous) for the controller-wide settings under Settings → General, which you set after installing the controller.</p>
