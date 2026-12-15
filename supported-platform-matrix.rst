@@ -626,6 +626,12 @@ Netris and NOS versions compatibility matrix
      - **Arista EOS**
      - **SoftGate HS OS**
      - **Availability**
+   * - 4.22.1
+     - 5.11 - 5.14, 5.16 - 5.16.6, 5.18.0 - 5.18.1, 5.18.3, 5.19.0
+     - N/A
+     - N/A
+     - Ubuntu 24.04
+     - ✔
    * - 4.22.0
      - 5.11 - 5.14, 5.16 - 5.16.6, 5.18.0 - 5.18.1, 5.18.3
      - 4.5
