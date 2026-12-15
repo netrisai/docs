@@ -80,7 +80,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_collapse.css?v=226d88b4" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../_static/styles.css?v=8456483b" />
 
   
@@ -92,7 +92,7 @@
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
-      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
       <script src="../_static/version-picker.js?v=51bfea80"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -1294,7 +1294,7 @@
 <span id="release-4-19-0"></span><h1>Netris 4.19.0 Release Notes (Oct/19/2026)<a class="headerlink" href="#netris-version-release-notes-oct-19-2026" title="Link to this heading"></a></h1>
 <section id="what-s-new-in-netris-version">
 <h2>What’s new in Netris 4.19.0?<a class="headerlink" href="#what-s-new-in-netris-version" title="Link to this heading"></a></h2>
-<p>Netris 4.19.0 adds Dynamic VPC assignment with 802.1X and RADIUS, and support for NVIDIA Spectrum-X Reference Architecture 2.3.1 (QoS &amp; RoCE, adaptive routing and ASIC monitoring updates, BGP advertisement-delay tuning, and BGP+LLDP unreachable-route signaling). The Netris Host Networking agent adds support for Spectrum-X Reference Architecture 2.3.1. Port and bond descriptions are now applied on Cumulus and Arista devices, and operator-set port MTU is preserved when BGP sessions are created.</p>
+<p>Netris 4.19.0 adds Dynamic VPC assignment with 802.1X and RADIUS, and support for NVIDIA Spectrum-X Reference Architecture 2.3.1 (QoS &amp; RoCE, adaptive routing and ASIC monitoring updates, and BGP advertisement-delay tuning). The Netris Host Networking agent adds support for Spectrum-X Reference Architecture 2.3.1. Port and bond descriptions are now applied on Cumulus and Arista devices, and operator-set port MTU is preserved when BGP sessions are created.</p>
 <p>Fixes cover SVI and sub-interface addresses on Cumulus, VPC peering on Cumulus, outbound ACL rules on SoftGates, V-Net gateway removal, Network Links, UFM topology paths, BGP session status for offline devices, MAC address entry, IP discovery without a license, Local Repository settings, and Cumulus custom configuration files. This release also fixes CVE-2026-46600.</p>
 </section>
 <section id="features-and-enhancements">
@@ -1305,7 +1305,6 @@
 <ul>
 <li><p>QoS &amp; RoCE, RoCE Adaptive Routing, and ASIC Monitoring now apply the configuration specified by Reference Architecture 2.3.1.</p></li>
 <li><p>BGP advertisement delay on all leafs and per-tenant VRF in L3EVPN clusters, so BGP convergence timing matches the reference architecture.</p></li>
-<li><p>BGP+LLDP unreachable-route signaling for tenant VRFs, so GPU servers learn when a specific downstream host is unreachable on a given plane. Supported on Cumulus Linux 5.19 and later.</p></li>
 </ul>
 </li>
 <li><p><strong>Netris Host Networking agent support for Spectrum-X Reference Architecture 2.3.1</strong>. The Netris Host Networking agent now configures SuperNICs according to Spectrum-X Reference Architecture 2.3.1, so the host side of the fabric matches the switch side.</p></li>
