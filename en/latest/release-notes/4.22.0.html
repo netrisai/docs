@@ -1320,7 +1320,7 @@
 <span id="release-4-22-0"></span><h1>Netris 4.22.0 Release Notes (Nov/30/2026)<a class="headerlink" href="#netris-version-release-notes-nov-30-2026" title="Link to this heading"></a></h1>
 <section id="what-s-new-in-netris-version">
 <h2>What’s new in Netris 4.22.0?<a class="headerlink" href="#what-s-new-in-netris-version" title="Link to this heading"></a></h2>
-<p>Netris 4.22.0 adds support for 2x800G, 4x400G, and 8x200G breakout options. It extends BGP Session and Peer-Port Decoupling to Arista, updates the Dashboard within seconds of changes, lets XDP-accelerated SNAT SoftGates reuse SNAT addresses and ports across destinations, removes the minimum length for RADIUS shared secrets, speeds up Cumulus agent runs on Sites without ACLs, and adds a per-user display time zone.</p>
+<p>Netris 4.22.0 adds support for 2x800G, 4x400G, and 8x200G breakout options. It extends BGP Session and Peer-Port Decoupling to Arista, updates the Dashboard within seconds of changes, lets XDP-accelerated SNAT SoftGates reuse SNAT addresses and ports across destinations, removes the minimum length for RADIUS shared secrets, speeds up Cumulus agent runs on Sites without ACLs, and adds a per-user display time zone and dark mode for the web interface.</p>
 <p>Fixes include DHCP clients not obtaining addresses from Netris DHCP on Sites with SoftGates, traffic drops on XDP-accelerated SNAT SoftGates, E-BGP sessions terminated on a V-Net with an anycast gateway on Dell SONiC, Cumulus switches not accepting changes when an E-BGP session with an Update Source terminates on a V-Net with an ACL, E-BGP sessions through Server Cluster and MC-LAG V-Nets being rejected, server bonds renamed on every agent run on Cumulus, and the switch time zone missing on Cumulus Linux 5.16 and later. Other fixes include the Controller not accepting changes after an L4LB is created with an address already in use, manual VPC VNIs rejected as in use, unknown Reference Architecture values accepted in Inventory Profiles, the E-BGP edit endpoint in the API documentation, switch port count changes made with Terraform, and keyboard access to unavailable buttons, the Network Links site filter, and field errors in the web interface.</p>
 <p>This release also strengthens tenant and permission group enforcement for servers, ACLs, and NAT rules, and the masking of RADIUS shared secrets in logs.</p>
 </section>
@@ -1334,6 +1334,7 @@
 <li><p><strong>RADIUS shared secrets of any length</strong>. RADIUS servers in Inventory Profiles now accept a shared secret of any length. A secret shorter than 24 characters is saved with a warning that it is weak, and an empty secret is still rejected.</p></li>
 <li><p><strong>Faster switch agent runs without ACLs (Cumulus)</strong>. On Sites with no ACLs and the ACL Default Policy set to Permit, the switch agent no longer reads the routing table of every VRF on each run.</p></li>
 <li><p><strong>Per-user display time zone</strong>. Each user can now choose a time zone in their profile, and the web interface shows timestamps in API Logs, Graph Boards, Event Logs, the Dashboard, and data exports in that time zone instead of the browser’s.</p></li>
+<li><p><strong>Dark mode</strong>. Each user can now switch the web interface between light and dark mode from the header, or set it to Light, Dark, or System (follow the operating system) under My Account. The choice is saved with their account.</p></li>
 </ul>
 </section>
 <section id="bug-fixes">
@@ -1345,7 +1346,7 @@
 <li><p>Fixed switches not accepting configuration changes when an E-BGP session with an Update Source terminates on a V-Net that has an ACL. Affected platforms: Cumulus.</p></li>
 <li><p>Fixed E-BGP sessions connected through a V-Net rejected when the V-Net was created by a Server Cluster or is on an MC-LAG interface.</p></li>
 <li><p>Fixed the V-Net gateway rejected as the Local IP of E-BGP sessions on a second switch when an Update Source is set.</p></li>
-<li><p>Fixed the switch agent renaming server bonds and reapplying configuration on every run when a bond has more than one member port on the switch. Affected platforms: Cumulus. Found in Netris 4.19 and later.</p></li>
+<li><p>Fixed the switch agent renaming server bonds and reapplying configuration on every run when a bond has more than one member port on the switch and those ports are not breakouts spread across several switch ports. Affected platforms: Cumulus. Found in Netris 4.19 and later.</p></li>
 <li><p>Fixed the time zone of switches running Cumulus Linux 5.16 and later not reported to the Controller.</p></li>
 <li><p>Fixed the Controller not accepting changes from any user for about a minute after an L4LB is created with a manual frontend IP address that is already in use outside the tenant’s load-balancer subnets. Found in Netris 4.20 and later.</p></li>
 <li><p>Fixed a VPC with a manual VNI rejected as already in use when the VNI was earlier assigned automatically to a V-Net that has since been given an explicit VXLAN ID. Found in Netris 4.21 and later.</p></li>
