@@ -9,7 +9,7 @@ Netris |version| Release Notes (Nov/13/2026)
 What's new in Netris |version|?
 -------------------------------
 
-Netris 4.21.0 adds unmanaged EVPN VTEP support, so Netris-managed fabrics can interconnect with VTEPs that Netris does not manage. This includes custom VPC L3VNIs and editable route targets, ASN-Agnostic peering on Cumulus, and a configurable Default Route-Target Prefix per Site. The release also adds optional XDP acceleration for SNAT SoftGates, NVIDIA RTX PRO 6000 reference architecture support on Cumulus, and support for Cumulus Linux 5.19.0.
+Netris 4.21.0 adds unmanaged EVPN VTEP support, so Netris-managed fabrics can interconnect with VTEPs that Netris does not manage. This includes custom VPC L3VNIs and editable route targets, ASN-Agnostic peering on Cumulus, and a configurable Default Route-Target Prefix per Site. The release also adds optional XDP acceleration for SNAT SoftGates and NVIDIA RTX PRO 6000 reference architecture support on Cumulus.
 
 Fixes include handling of E-BGP sessions when the Site ACL Default Policy is Deny, over aggregate/bond interfaces, on dual-stack switch ports, or when terminated on a V-Net. Also included are improvements to DHCPv4 relay, route aggregation on some rail-optimized Spectrum-X reference architectures, and IPv6 link-local prefix handling in VPC peering on Cumulus, and to ACLs on breakout interfaces on Arista. Other fixes include honoring the Untagged setting when switch ports are added to V-Nets, improved permission handling for Active Directory users in more than one mapped group, the ability to set the local authentication scheme as default, the Topology view showing E-BGP sessions of all VPCs, and System ASN ranges no longer rejected for overlapping the deprecated Site Mesh VPN ASN range.
 
@@ -27,7 +27,6 @@ Features and Enhancements
 
 - **XDP acceleration for SNAT SoftGates**. SoftGates with the SNAT role can now use XDP acceleration for higher throughput and lower latency of SNAT traffic. XDP is off by default and is turned on per SoftGate with ``routerctl -R snat enable``; until then, SNAT works as in earlier releases. Turning XDP off with ``routerctl -R snat disable`` briefly interrupts traffic through that SoftGate.
 - **NVIDIA RTX PRO 6000 reference architecture (Cumulus)**. Inventory Profiles now support RTX PRO 6000 as a Reference Architecture. On fabrics using it, Netris summarizes IPv4 and IPv6 unicast routes in the default VRF with BGP aggregate-address, as the reference architecture requires. Supported on Cumulus Linux 5.16 and later.
-- **Cumulus Linux 5.19.0 support**. Netris is now validated on Cumulus Linux 5.19.0.
 
 Bug fixes
 ---------
