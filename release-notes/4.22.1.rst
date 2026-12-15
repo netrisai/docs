@@ -1,0 +1,51 @@
+.. include:: ../_includes/links.rst
+
+.. |version| replace:: 4.22.1
+.. _release_4_22_1:
+
+Netris |version| Release Notes (Dec/09/2026)
+============================================
+
+What's new in Netris |version|?
+-------------------------------
+
+Netris 4.22.1 adds support for Cumulus Linux 5.19.0, BGP+LLDP unreachable-route signaling for tenant VRFs, makes the web interface follow the operating system's light or dark setting by default, and updates the Netris logo.
+
+Fixes an issue where server bonds were being recreated on every agent run on Cumulus when their member ports span several breakout ports.
+
+Features and Enhancements
+-------------------------
+.. New capabilities and customer-facing enhancements to existing functionality and features.
+
+- **Cumulus Linux 5.19.0 support**. Netris is now validated on Cumulus Linux 5.19.0.
+- **BGP+LLDP unreachable-route signaling (Cumulus)**. Tenant VRFs now signal unreachable routes with BGP and LLDP, so GPU servers learn when a specific downstream host is unreachable on a given plane, as specified by NVIDIA Spectrum-X Reference Architecture 2.3.1. Requires Cumulus Linux 5.19.0.
+- **Web interface appearance updates**, including:
+
+  - **System theme by default**. Users who have not chosen a theme now see the web interface in their operating system's light or dark setting; in 4.22.0 the default was light. A theme already chosen with the header toggle or under My Account is kept, and setting Theme to Light under My Account restores the light interface.
+  - **Updated Netris logo**. The web interface, including the login page, shows the current Netris logo in light and dark versions.
+
+Bug fixes
+---------
+.. Customer-facing defect fixes.
+
+- Fixed the switch agent recreating server bonds on every run, causing intermittent connectivity loss, when the bond's member ports span several breakout ports. Affected platforms: Cumulus. Found in Netris 4.22 and later.
+- Fixed hovered and selected items not being highlighted in dark mode, on Dashboard widgets, Graph Boards graphs, and table pagination, including the current page number. Found in Netris 4.22 and later.
+
+Security fixes
+----------------
+
+No security fixes in this release.
+
+References
+----------
+.. Link deeper docs; prefer permalinks.
+
+- :doc:`Supported Platforms <../supported-platform-matrix>`
+- :doc:`Supported Switch Hardware <../supported-switch-hardware>`
+- Schedule a Demo_
+- Follow us on LinkedIn_
+- Follow us on YouTube_
+- Follow us on X-Twitter_
+- Join our Slack_
+
+.. End of file
