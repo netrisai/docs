@@ -23,7 +23,7 @@ The following options are available for editing on each port:
 * **FEC** - Forward Error Correction (FEC) mode of the port. Available only for physical ports. Supported modes:
 
   * Auto - Netris does not configure FEC on the port, and the port uses the switch's default FEC behavior. If an earlier Netris version set FEC to auto explicitly on a Cumulus switch, Netris leaves that setting in place.
-  * Base-R - Base-R (FireCode) FEC.
+  * Base-R - Base-R (FireCode) FEC. On Dell SONiC, Base-R is realized on the switch as ``fec FC``.
   * RS - Reed-Solomon FEC.
   * Off - FEC is disabled on the port.
 
@@ -66,7 +66,7 @@ Quick action menu provides the following actions for ports (note that Bulk Actio
 | Edit - Edit the port.
 | Admin UP/Down - Toggle the port's admin status.
 
-Add to LAG - Add selected ports into a LAG.
+Add to LAG - Add selected ports into a LAG. Ports in a LAG cannot take a link, so a Server Cluster cannot use them; see :doc:`Link Aggregation (LAG) <lag>`.
 
 .. image:: images/add-to-lag-port.png
   :align: center
