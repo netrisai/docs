@@ -1406,6 +1406,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A switch port can be the <em>Switch port</em> of an E-BGP session or a member of a V-Net, but not both, even with different VLAN IDs. To peer over a port that already carries a V-Net, terminate the session on a V-Net (Advanced &gt; Connect via V-Net). A session on a switch port is realized as a routed subinterface; a session on a V-Net is realized as an SVI. Enable <em>BFD</em> on the session to detect link failures quickly.</p>
+</div>
 <p><strong>Adding BGP Peers</strong></p>
 <ol class="arabic simple">
 <li><p>Navigate to Network → E-BGP in the web UI.</p></li>

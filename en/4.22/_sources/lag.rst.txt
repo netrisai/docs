@@ -42,7 +42,7 @@ EVPN Multi-Homing (EVPN-MH) offers robust support for an all-active redundancy m
 
    * Switch OS Cumulus 5.3 or higher. 
    * Netris 4.0 or higher.
-   * One port per switch (can be overcome in Custom LAG).
+   * One port per switch. To aggregate more than one port per switch on a V-Net, use a Custom LAG (see Custom LAG below).
    * Only two switches in EVPN-MH domain with ASIC Spectrum A1.
 
 When you add switch ports to a V-Net service, Netris agents automatically configure LAG and apply LACP with EVPN-MH and LACP fallback. If Active-Active Multi Homing is not supported on your hardware, Active-Standby LACP LAG will be configured. 
@@ -63,7 +63,7 @@ Custom LAG
 
 There are several use cases when you may need a Custom (manually configured) LAG.
 
-* Aggregate more than one port per each switch (with or without EVPN).
+* Aggregate more than one port per switch on a V-Net (with or without EVPN).
 * LACP fallback is not sufficient and needs to be unconditionally disabled on the switch side. EVPN-MH will be deactivated in this case. 
 
 .. image:: images/lag_diagram3.png
@@ -71,6 +71,9 @@ There are several use cases when you may need a Custom (manually configured) LAG
    :alt: Custom LAG diagram
 
 Please note that a Custom LAG can only be created with one switch. However, if you add two or more Custom LAGs to a V-Net, EVPN-MH will be automatically activated.
+
+.. warning::
+   Server Cluster cannot use a Custom LAG. Switch ports in a LAG cannot take a link, and a Server Cluster finds switch ports through its servers' links. Automatic Link Aggregation does not combine them either: it creates one bond per switch port. To bond more than one link from a server to the same switch in a Server Cluster, use server custom JSON, as described in :doc:`Link Aggregation and Multihoming <link-aggregation-and-multihoming>`.
 
 To create a Custom LAG go to Network → Network Interfaces.
 
