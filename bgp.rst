@@ -66,6 +66,9 @@ The resulting combinations:
      - The session terminates on the V-Net SVI on that switch. The *Local IP* is the gateway address, or a secondary address on the same SVI (secondary addresses are not supported on Arista).
      - Not supported.
 
+.. warning::
+  A switch port can be the *Switch port* of an E-BGP session or a member of a V-Net, but not both, even with different VLAN IDs. To peer over a port that already carries a V-Net, terminate the session on a V-Net (Advanced > Connect via V-Net). A session on a switch port is realized as a routed subinterface; a session on a V-Net is realized as an SVI. Enable *BFD* on the session to detect link failures quickly.
+
 **Adding BGP Peers**
 
 #. Navigate to Network → E-BGP in the web UI.
