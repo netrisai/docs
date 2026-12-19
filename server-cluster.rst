@@ -495,6 +495,10 @@ When you click the blue ``Add`` button, Netris will create the VPC, V-Nets, and 
   - After creation, the template, the VPC, and the site fields are locked.
   - The same Netris NIC name must be used consistently across all server objects in a cluster. For example, when eth10 is assigned to a V-Net in the template, Netris will assign every switch port that corresponds to every server's eth10 to the same  V-Net throughout the server cluster.
 
+.. warning::
+
+  To bond two or more links from a server to the same switch, declare the bond in each server's custom JSON and turn Automatic Link Aggregation off. Server Cluster cannot use a Custom LAG, and Automatic Link Aggregation creates one bond per switch port. See :doc:`Link Aggregation and Multihoming <link-aggregation-and-multihoming>`.
+
 In some architectures you may want to assign some V-Nets to one VPC, while assigning others to another VPC when creating a Server Cluster. A typical use case might be assigning East-West and North-South scoped V-Nets to a new dedicated VPC, while assigning the management V-Net to an existing management VPC. Alternatively, you can use Labels to achieve a similar outcome as described :doc:`here <labels>`.
 
 To assign the templated V-Nets to different VPCs at the time of Server Cluster creation, select ``Per template object`` under the VPC mapping option and select an existing VPC or create a new VPC for each V-Net specified in the template.
