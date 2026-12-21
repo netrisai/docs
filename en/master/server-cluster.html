@@ -1833,7 +1833,7 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>To bond two or more links from a server to the same switch, declare the bond in each server’s custom JSON and turn Automatic Link Aggregation off. Server Cluster cannot use a Custom LAG, and Automatic Link Aggregation creates one bond per switch port. See <a class="reference internal" href="link-aggregation-and-multihoming.html"><span class="doc">Link Aggregation and Multihoming</span></a>.</p>
+<p>To bond two or more links from a server to the same switch, declare the bond in each server’s custom JSON. Automatic Link Aggregation can stay on. Server Cluster cannot use a Custom LAG, and Automatic Link Aggregation creates one bond per switch port. See <a class="reference internal" href="link-aggregation-and-multihoming.html"><span class="doc">Link Aggregation and Multihoming</span></a>.</p>
 </div>
 <p>In some architectures you may want to assign some V-Nets to one VPC, while assigning others to another VPC when creating a Server Cluster. A typical use case might be assigning East-West and North-South scoped V-Nets to a new dedicated VPC, while assigning the management V-Net to an existing management VPC. Alternatively, you can use Labels to achieve a similar outcome as described <a class="reference internal" href="labels.html"><span class="doc">here</span></a>.</p>
 <p>To assign the templated V-Nets to different VPCs at the time of Server Cluster creation, select <code class="docutils literal notranslate"><span class="pre">Per</span> <span class="pre">template</span> <span class="pre">object</span></code> under the VPC mapping option and select an existing VPC or create a new VPC for each V-Net specified in the template.</p>
