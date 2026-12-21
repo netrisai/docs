@@ -497,7 +497,7 @@ When you click the blue ``Add`` button, Netris will create the VPC, V-Nets, and 
 
 .. warning::
 
-  To bond two or more links from a server to the same switch, declare the bond in each server's custom JSON and turn Automatic Link Aggregation off. Server Cluster cannot use a Custom LAG, and Automatic Link Aggregation creates one bond per switch port. See :doc:`Link Aggregation and Multihoming <link-aggregation-and-multihoming>`.
+  To bond two or more links from a server to the same switch, declare the bond in each server's custom JSON. Automatic Link Aggregation can stay on. Server Cluster cannot use a Custom LAG, and Automatic Link Aggregation creates one bond per switch port. See :doc:`Link Aggregation and Multihoming <link-aggregation-and-multihoming>`.
 
 In some architectures you may want to assign some V-Nets to one VPC, while assigning others to another VPC when creating a Server Cluster. A typical use case might be assigning East-West and North-South scoped V-Nets to a new dedicated VPC, while assigning the management V-Net to an existing management VPC. Alternatively, you can use Labels to achieve a similar outcome as described :doc:`here <labels>`.
 

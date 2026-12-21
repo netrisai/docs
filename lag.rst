@@ -73,7 +73,7 @@ There are several use cases when you may need a Custom (manually configured) LAG
 Please note that a Custom LAG can only be created with one switch. However, if you add two or more Custom LAGs to a V-Net, EVPN-MH will be automatically activated.
 
 .. warning::
-   Server Cluster cannot use a Custom LAG. Switch ports in a LAG cannot take a link, and a Server Cluster finds switch ports through its servers' links. Automatic Link Aggregation does not combine them either: it creates one bond per switch port. To bond more than one link from a server to the same switch in a Server Cluster, use server custom JSON, as described in :doc:`Link Aggregation and Multihoming <link-aggregation-and-multihoming>`.
+   Server Cluster cannot use a Custom LAG. Switch ports in a LAG cannot take a link, and a Server Cluster finds switch ports through its servers' links. Automatic Link Aggregation does not combine them either: it creates one bond per switch port. To bond more than one link from a server to the same switch in a Server Cluster, declare the bond in server custom JSON, as described in :doc:`Link Aggregation and Multihoming <link-aggregation-and-multihoming>`. Automatic Link Aggregation can stay on.
 
 To create a Custom LAG go to Network → Network Interfaces.
 
