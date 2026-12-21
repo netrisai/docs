@@ -86,14 +86,14 @@ In a server object definition, Netris supports the use of optional JSON snippets
     }
 
 .. warning::
-    The JSON method and Automatic Link Aggregation serve the same purpose. If Automatic Link Aggregation is turned on, any JSON entries are ignored.
+    The JSON method and Automatic Link Aggregation serve the same purpose. Where a server NIC is part of a bond declared in the server's custom JSON, Netris bonds the switch port linked to that NIC as the JSON declares, whether Automatic Link Aggregation is on or off. Automatic Link Aggregation applies to the other switch ports.
 
 Several links from one server to the same switch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Automatic Link Aggregation creates one bond per switch port, so two links from a server to the same switch become two bonds. A Custom LAG (``Add to LAG`` in Network Interfaces) combines them on a V-Net, but its member ports cannot take a link, so a Server Cluster cannot use it.
 
-For servers in a Server Cluster, bond the links with server custom JSON: give each server NIC in the bond the same ``slave`` value, as in the example above. This is the documented workaround for Server Cluster. Turn Automatic Link Aggregation off in the Inventory Profile assigned to the switch; Netris ignores the JSON while it is on.
+To bond the links, including for servers in a Server Cluster, declare the bond in the server's custom JSON: give each server NIC in the bond the same ``slave`` value, as in the example above. Netris creates one bond on each switch for those NICs and names it on the switch itself. Automatic Link Aggregation can stay on.
 
 MC-LAG
 ========
