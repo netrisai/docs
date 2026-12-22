@@ -227,16 +227,14 @@
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#obtain-the-installation-file">Obtain the Installation File</a></li>
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#steps-to-install">Steps to Install</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#preparing-each-node">1. Preparing Each Node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#install-k3s-on-all-nodes">2. Install K3S on All Nodes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#import-necessary-container-images">3. Import Necessary Container Images</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#configure-kube-vip-for-kubeapi-high-availability">4. Configure kube-vip for KubeAPI High Availability</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#add-helm-chart-packages-to-k3s">5. Add Helm Chart Packages to K3S</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#verify-and-scale-core-k3s-components">6. Verify and Scale Core K3S Components</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#deploy-kube-vip-cloud-controller">7. Deploy Kube-VIP Cloud Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#deploy-north-south-controller-vip-optional">8. Deploy North-South controller VIP (optional)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#deploy-the-netris-controller">9. Deploy the Netris Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#set-up-the-local-netris-repository">10. Set Up the Local Netris Repository</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#validate-your-deployment">11. Validate Your Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#install-k3s-and-kube-vip">2. Install K3s and kube-vip</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#add-helm-chart-packages-to-k3s">3. Add Helm Chart Packages to K3S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#verify-and-scale-core-k3s-components">4. Verify and Scale Core K3S Components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#deploy-kube-vip-cloud-controller">5. Deploy Kube-VIP Cloud Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#deploy-north-south-controller-vip-optional">6. Deploy North-South controller VIP (optional)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#deploy-the-netris-controller">7. Deploy the Netris Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#set-up-the-local-netris-repository">8. Set Up the Local Netris Repository</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#validate-your-deployment">9. Validate Your Deployment</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-k3s-air-gap-ha.html#after-installation">After Installation</a></li>
@@ -261,24 +259,21 @@
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="installation/controller-maintenance-backups.html">Netris Controller Maintenance and Backups</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation/controller-maintenance-backups.html">Netris Controller Maintenance, Backup and Restore</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#maintenance-procedures">Maintenance Procedures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#node-maintenance-best-practices">Node Maintenance Best Practices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#verifying-mariadb-cluster-health">Verifying MariaDB Cluster Health</a></li>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#maintenance-best-practices">Maintenance Best Practices</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#mariadb-automatic-backups-locate-verify-and-restore">MariaDB automatic backups: locate, verify, and restore</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#locate-the-backup-directory-on-each-controller-node">Locate the backup directory on each controller node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#copy-the-backup-file-to-your-home-directory">Copy the backup file to your home directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#verify-the-backup-file-integrity">Verify the backup file integrity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#verify-mariadb-cluster-readiness-before-restore">Verify MariaDB cluster readiness before restore</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#copy-the-backup-file-into-a-mariadb-pod">Copy the backup file into a MariaDB pod</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#restore-the-backup">Restore the backup</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#take-a-manual-backup">Take a manual backup</a></li>
-<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#backups-what-to-back-up">Backups: what to back up</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-maintenance-backups.html#automatic-backups">Automatic backups</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#take-a-full-backup">Take a full backup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#rebuild-or-move-a-controller">Rebuild or move a controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#restore">Restore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/controller-maintenance-backups.html#summary">Summary</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="installation/controller-k8s-installation.html">Helm Chart Installation</a><ul>
@@ -1654,7 +1649,7 @@
 </li>
 <li><p><strong>Reference Architecture</strong> (default = None): This setting tells Netris which reference architecture is being deployed on the subject fabric so that Netris can apply the appropriate prefix summarization in the L3VPN overlay, aggregating the V-Net member IPv4 /31 and IPv6 /64 prefixes within each VPC’s VRF.</p>
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="f01a33a6-968b-4d5c-bb6f-c6db48c3ec69" name="f01a33a6-968b-4d5c-bb6f-c6db48c3ec69" type="checkbox"><label class="sphinx_collapse__label" for="f01a33a6-968b-4d5c-bb6f-c6db48c3ec69"><i class="sphinx_collapse__icon"></i>Reference Architectures</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="904e5fb4-53ad-4008-978f-00ffd33607f0" name="904e5fb4-53ad-4008-978f-00ffd33607f0" type="checkbox"><label class="sphinx_collapse__label" for="904e5fb4-53ad-4008-978f-00ffd33607f0"><i class="sphinx_collapse__icon"></i>Reference Architectures</label><div class="sphinx_collapse__content docutils">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Reference Architecture</p></th>

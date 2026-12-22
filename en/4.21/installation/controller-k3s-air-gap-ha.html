@@ -227,16 +227,14 @@
 <li class="toctree-l3"><a class="reference internal" href="#obtain-the-installation-file">Obtain the Installation File</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#steps-to-install">Steps to Install</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#preparing-each-node">1. Preparing Each Node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#install-k3s-on-all-nodes">2. Install K3S on All Nodes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#import-necessary-container-images">3. Import Necessary Container Images</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#configure-kube-vip-for-kubeapi-high-availability">4. Configure kube-vip for KubeAPI High Availability</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#add-helm-chart-packages-to-k3s">5. Add Helm Chart Packages to K3S</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#verify-and-scale-core-k3s-components">6. Verify and Scale Core K3S Components</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#deploy-kube-vip-cloud-controller">7. Deploy Kube-VIP Cloud Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#deploy-north-south-controller-vip-optional">8. Deploy North-South controller VIP (optional)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#deploy-the-netris-controller">9. Deploy the Netris Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#set-up-the-local-netris-repository">10. Set Up the Local Netris Repository</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#validate-your-deployment">11. Validate Your Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#install-k3s-and-kube-vip">2. Install K3s and kube-vip</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-helm-chart-packages-to-k3s">3. Add Helm Chart Packages to K3S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verify-and-scale-core-k3s-components">4. Verify and Scale Core K3S Components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deploy-kube-vip-cloud-controller">5. Deploy Kube-VIP Cloud Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deploy-north-south-controller-vip-optional">6. Deploy North-South controller VIP (optional)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deploy-the-netris-controller">7. Deploy the Netris Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set-up-the-local-netris-repository">8. Set Up the Local Netris Repository</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#validate-your-deployment">9. Validate Your Deployment</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#after-installation">After Installation</a></li>
@@ -261,24 +259,21 @@
 <li class="toctree-l3"><a class="reference internal" href="controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="controller-maintenance-backups.html">Netris Controller Maintenance and Backups</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="controller-maintenance-backups.html">Netris Controller Maintenance, Backup and Restore</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#maintenance-procedures">Maintenance Procedures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#node-maintenance-best-practices">Node Maintenance Best Practices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#verifying-mariadb-cluster-health">Verifying MariaDB Cluster Health</a></li>
 <li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#maintenance-best-practices">Maintenance Best Practices</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#mariadb-automatic-backups-locate-verify-and-restore">MariaDB automatic backups: locate, verify, and restore</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#locate-the-backup-directory-on-each-controller-node">Locate the backup directory on each controller node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#copy-the-backup-file-to-your-home-directory">Copy the backup file to your home directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#verify-the-backup-file-integrity">Verify the backup file integrity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#verify-mariadb-cluster-readiness-before-restore">Verify MariaDB cluster readiness before restore</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#copy-the-backup-file-into-a-mariadb-pod">Copy the backup file into a MariaDB pod</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#restore-the-backup">Restore the backup</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#take-a-manual-backup">Take a manual backup</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#backups-what-to-back-up">Backups: what to back up</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#automatic-backups">Automatic backups</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#take-a-full-backup">Take a full backup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#rebuild-or-move-a-controller">Rebuild or move a controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#restore">Restore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#summary">Summary</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="controller-k8s-installation.html">Helm Chart Installation</a><ul>
@@ -1335,31 +1330,33 @@
 <li><p><a class="reference internal" href="#navigate-to-the-installation-directory" id="id9">1.3 Navigate to the Installation Directory</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#install-k3s-on-all-nodes" id="id10">2. Install K3S on All Nodes</a></p>
+<li><p><a class="reference internal" href="#install-k3s-and-kube-vip" id="id10">2. Install K3s and kube-vip</a></p>
 <ul>
 <li><p><a class="reference internal" href="#load-k3s-binaries-and-images" id="id11">2.1 Load K3S Binaries and Images</a></p></li>
 <li><p><a class="reference internal" href="#initialize-the-first-node" id="id12">2.2 Initialize the First Node</a></p></li>
-<li><p><a class="reference internal" href="#join-the-second-and-third-nodes" id="id13">2.3 Join the Second and Third Nodes</a></p></li>
+<li><p><a class="reference internal" href="#import-container-images-on-the-first-node" id="id13">2.3 Import Container Images on the First Node</a></p></li>
+<li><p><a class="reference internal" href="#configure-kube-vip-on-the-first-node" id="id14">2.4 Configure kube-vip on the First Node</a></p></li>
+<li><p><a class="reference internal" href="#join-the-second-and-third-nodes-through-the-kubeapi-vip" id="id15">2.5 Join the Second and Third Nodes Through the KubeAPI VIP</a></p></li>
+<li><p><a class="reference internal" href="#import-container-images-on-the-second-and-third-nodes" id="id16">2.6 Import Container Images on the Second and Third Nodes</a></p></li>
+<li><p><a class="reference internal" href="#remove-the-token-copies" id="id17">2.7 Remove the Token Copies</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#import-necessary-container-images" id="id14">3. Import Necessary Container Images</a></p></li>
-<li><p><a class="reference internal" href="#configure-kube-vip-for-kubeapi-high-availability" id="id15">4. Configure kube-vip for KubeAPI High Availability</a></p></li>
-<li><p><a class="reference internal" href="#add-helm-chart-packages-to-k3s" id="id16">5. Add Helm Chart Packages to K3S</a></p></li>
-<li><p><a class="reference internal" href="#verify-and-scale-core-k3s-components" id="id17">6. Verify and Scale Core K3S Components</a></p></li>
-<li><p><a class="reference internal" href="#deploy-kube-vip-cloud-controller" id="id18">7. Deploy Kube-VIP Cloud Controller</a></p></li>
-<li><p><a class="reference internal" href="#deploy-north-south-controller-vip-optional" id="id19">8. Deploy North-South controller VIP (optional)</a></p></li>
-<li><p><a class="reference internal" href="#deploy-the-netris-controller" id="id20">9. Deploy the Netris Controller</a></p>
+<li><p><a class="reference internal" href="#add-helm-chart-packages-to-k3s" id="id18">3. Add Helm Chart Packages to K3S</a></p></li>
+<li><p><a class="reference internal" href="#verify-and-scale-core-k3s-components" id="id19">4. Verify and Scale Core K3S Components</a></p></li>
+<li><p><a class="reference internal" href="#deploy-kube-vip-cloud-controller" id="id20">5. Deploy Kube-VIP Cloud Controller</a></p></li>
+<li><p><a class="reference internal" href="#deploy-north-south-controller-vip-optional" id="id21">6. Deploy North-South controller VIP (optional)</a></p></li>
+<li><p><a class="reference internal" href="#deploy-the-netris-controller" id="id22">7. Deploy the Netris Controller</a></p>
 <ul>
-<li><p><a class="reference internal" href="#install-the-mariadb-operator" id="id21">9.1 Install the MariaDB Operator</a></p></li>
-<li><p><a class="reference internal" href="#install-netris-controller" id="id22">9.2 Install Netris Controller</a></p></li>
+<li><p><a class="reference internal" href="#install-the-mariadb-operator" id="id23">7.1 Install the MariaDB Operator</a></p></li>
+<li><p><a class="reference internal" href="#install-netris-controller" id="id24">7.2 Install Netris Controller</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#set-up-the-local-netris-repository" id="id23">10. Set Up the Local Netris Repository</a></p></li>
-<li><p><a class="reference internal" href="#validate-your-deployment" id="id24">11. Validate Your Deployment</a></p></li>
+<li><p><a class="reference internal" href="#set-up-the-local-netris-repository" id="id25">8. Set Up the Local Netris Repository</a></p></li>
+<li><p><a class="reference internal" href="#validate-your-deployment" id="id26">9. Validate Your Deployment</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#after-installation" id="id25">After Installation</a></p></li>
-<li><p><a class="reference internal" href="#see-also" id="id26">See also</a></p></li>
+<li><p><a class="reference internal" href="#after-installation" id="id27">After Installation</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id28">See also</a></p></li>
 </ul>
 </nav>
 <section id="why-air-gapped-installation">
@@ -1384,7 +1381,7 @@
 <h2><a class="toc-backref" href="#id3" role="doc-backlink">Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
 <li><p><strong>Three Servers</strong> in the same private network, each meeting the minimum <a class="reference internal" href="../supported-switch-hardware.html"><span class="doc">hardware requirements</span></a> for K3S and Netris Controller.</p></li>
-<li><p><strong>Two Virtual IP Addresses (VIPs)</strong> and an IP address for each controller node available on that network:</p></li>
+<li><p><strong>Two Virtual IP Addresses (VIPs)</strong> and an IP address for each controller node available on that network. The VIPs must be free addresses <strong>in the same subnet as the nodes</strong>, and every node must be able to reach them:</p></li>
 </ol>
 <blockquote>
 <div><ul class="simple">
@@ -1470,7 +1467,7 @@
 </section>
 <section id="extract-the-tarball">
 <h4><a class="toc-backref" href="#id8" role="doc-backlink">1.2 Extract the Tarball</a><a class="headerlink" href="#extract-the-tarball" title="Link to this heading"></a></h4>
-<p>Once the file is on the servers, extract its contents:</p>
+<p>Once the file is on the servers, extract its contents on <strong>all three nodes</strong>:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xzvf<span class="w"> </span>netris-controller-ha-v4.x.x.tar.gz
 </pre></div>
 </div>
@@ -1478,30 +1475,26 @@
 </section>
 <section id="navigate-to-the-installation-directory">
 <h4><a class="toc-backref" href="#id9" role="doc-backlink">1.3 Navigate to the Installation Directory</a><a class="headerlink" href="#navigate-to-the-installation-directory" title="Link to this heading"></a></h4>
-<p>On <strong>all three nodes,</strong> change the directory to the extracted folder. For example:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>netris-controller-ha-v4.x.x
+<p>On <strong>all three nodes</strong>, save the path of the extracted folder (the <strong>package folder</strong>) in <code class="docutils literal notranslate"><span class="pre">PKG</span></code> and change to it. Replace the path with yours; it depends on where you extracted the package. For example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">PKG</span><span class="o">=</span>/root/netris-controller-ha-v4.21.0-003
+<span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
+ls<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip.yaml
 </pre></div>
 </div>
-<p>All subsequent steps in this guide assume you’re working from within this netris-controller-ha-v4.x.x/ directory.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ls</span></code> must print the file path, not <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code>. All later steps run from this folder, and the commands that edit files use <code class="docutils literal notranslate"><span class="pre">$PKG</span></code>. <code class="docutils literal notranslate"><span class="pre">PKG</span></code> is lost when you log out: if you open a new SSH session, run the first two lines again.</p>
 </section>
 </section>
-<section id="install-k3s-on-all-nodes">
-<h3><a class="toc-backref" href="#id10" role="doc-backlink">2. Install K3S on All Nodes</a><a class="headerlink" href="#install-k3s-on-all-nodes" title="Link to this heading"></a></h3>
+<section id="install-k3s-and-kube-vip">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">2. Install K3s and kube-vip</a><a class="headerlink" href="#install-k3s-and-kube-vip" title="Link to this heading"></a></h3>
 <section id="load-k3s-binaries-and-images">
 <h4><a class="toc-backref" href="#id11" role="doc-backlink">2.1 Load K3S Binaries and Images</a><a class="headerlink" href="#load-k3s-binaries-and-images" title="Link to this heading"></a></h4>
-<p>On <strong>all three nodes</strong>, run the following commands to prepare a local K3s installation:</p>
+<p>On <strong>all three nodes</strong>, prepare a local K3s installation. These commands copy the air-gapped K3s images, copy the K3s, Helm and k9s programs to <code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code>, and make the install script executable:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/lib/rancher/k3s/agent/images/
-
-<span class="c1"># Copy air-gapped images</span>
-sudo<span class="w"> </span>cp<span class="w"> </span>files/k3s/k3s-airgap-images-amd64.tar.zst<span class="w"> </span>/var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.zst
-
-<span class="c1"># Copy K3s, Helm, and k9s executables</span>
-sudo<span class="w"> </span>cp<span class="w"> </span>files/k3s/k3s<span class="w"> </span>/usr/local/bin/k3s<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/k3s
-sudo<span class="w"> </span>cp<span class="w"> </span>files/k3s/helm<span class="w"> </span>/usr/local/bin/helm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/helm
-sudo<span class="w"> </span>cp<span class="w"> </span>files/k3s/k9s<span class="w"> </span>/usr/local/bin/k9s<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/k9s
-
-<span class="c1"># Make the installation script executable</span>
-sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>install-k3s.sh
+sudo<span class="w"> </span>cp<span class="w"> </span><span class="nv">$PKG</span>/files/k3s/k3s-airgap-images-amd64.tar.zst<span class="w"> </span>/var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.zst
+sudo<span class="w"> </span>cp<span class="w"> </span><span class="nv">$PKG</span>/files/k3s/k3s<span class="w"> </span>/usr/local/bin/k3s<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/k3s
+sudo<span class="w"> </span>cp<span class="w"> </span><span class="nv">$PKG</span>/files/k3s/helm<span class="w"> </span>/usr/local/bin/helm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/helm
+sudo<span class="w"> </span>cp<span class="w"> </span><span class="nv">$PKG</span>/files/k3s/k9s<span class="w"> </span>/usr/local/bin/k9s<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/k9s
+sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="nv">$PKG</span>/install-k3s.sh
 </pre></div>
 </div>
 </section>
@@ -1510,14 +1503,16 @@ sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </sp
 <p>On the <strong>first node</strong>:</p>
 <ol class="arabic simple">
 <li><p>Replace 192.168.0.40 with your Kubernetes API VIP.</p></li>
-<li><p>Specify a secure token for K3S_TOKEN=SECRET:</p></li>
+<li><p>The command below generates a random cluster token, so you don’t type one.</p></li>
 </ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">K3S_TOKEN</span><span class="o">=</span>SECRET<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">K3S_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
 <span class="nv">INSTALL_K3S_VERSION</span><span class="o">=</span>v1.31.5+k3s1<span class="w"> </span><span class="se">\</span>
 <span class="nv">INSTALL_K3S_SKIP_DOWNLOAD</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
 <span class="nv">K3S_KUBECONFIG_MODE</span><span class="o">=</span><span class="s2">"644"</span><span class="w"> </span><span class="se">\</span>
 <span class="nv">INSTALL_K3S_EXEC</span><span class="o">=</span><span class="s1">'server --cluster-init --tls-san 192.168.0.40 --disable=traefik --disable=servicelb'</span><span class="w"> </span><span class="se">\</span>
 ./install-k3s.sh
+<span class="nb">unset</span><span class="w"> </span>K3S_TOKEN
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
@@ -1528,177 +1523,308 @@ sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </sp
 </div>
 <p>All pods should be in a Running or Completed state.</p>
 </section>
-<section id="join-the-second-and-third-nodes">
-<h4><a class="toc-backref" href="#id13" role="doc-backlink">2.3 Join the Second and Third Nodes</a><a class="headerlink" href="#join-the-second-and-third-nodes" title="Link to this heading"></a></h4>
-<p>On the <strong>second</strong> and <strong>third nodes</strong>, update the IPs to match your environment:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">K3S_TOKEN</span><span class="o">=</span>SECRET<span class="w"> </span><span class="se">\</span>
+<section id="import-container-images-on-the-first-node">
+<h4><a class="toc-backref" href="#id13" role="doc-backlink">2.3 Import Container Images on the First Node</a><a class="headerlink" href="#import-container-images-on-the-first-node" title="Link to this heading"></a></h4>
+<p>On the <strong>first node</strong>, from the package folder:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
+gunzip<span class="w"> </span>-f<span class="w"> </span>images.tar.gz
+sudo<span class="w"> </span>ctr<span class="w"> </span>images<span class="w"> </span>import<span class="w"> </span>images.tar
+</pre></div>
+</div>
+</section>
+<section id="configure-kube-vip-on-the-first-node">
+<h4><a class="toc-backref" href="#id14" role="doc-backlink">2.4 Configure kube-vip on the First Node</a><a class="headerlink" href="#configure-kube-vip-on-the-first-node" title="Link to this heading"></a></h4>
+<p>kube-vip holds the KubeAPI VIP. It needs the images from 2.3 to start. On the <strong>first node</strong>:</p>
+<ol class="arabic">
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">manifests/kube-vip.yaml</span></code> in the package folder:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip.yaml
+</pre></div>
+</div>
+</li>
+<li><p>Scroll to the bottom; you will see the <code class="docutils literal notranslate"><span class="pre">address</span></code> and <code class="docutils literal notranslate"><span class="pre">vip_interface</span></code> variables. Edit them:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code>: replace <code class="docutils literal notranslate"><span class="pre">192.168.0.40</span></code> with your KubeAPI VIP.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vip_interface</span></code>: specify your network interface where 192.168.0.1 is located (e.g., <code class="docutils literal notranslate"><span class="pre">bond0</span></code>).</p></li>
+</ul>
+<p>Example, with this guide’s example KubeAPI VIP and interface (use your own):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">address</span>
+<span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.0.40</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vip_interface</span>
+<span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bond0</span>
+</pre></div>
+</div>
+</li>
+<li><p>Apply the file:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip.yaml
+</pre></div>
+</div>
+</li>
+<li><p>Check the kube-vip pod is running and the VIP answers:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>kube-vip-ds
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">192</span>.168.0.40
+</pre></div>
+</div>
+<p>Expected: one kube-vip pod <code class="docutils literal notranslate"><span class="pre">Running</span></code>, and 3 replies with <code class="docutils literal notranslate"><span class="pre">0%</span> <span class="pre">packet</span> <span class="pre">loss</span></code>.</p>
+</li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output of the check</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE
+kube-vip-ds-s8sbn<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>9s
+...
+<span class="m">3</span><span class="w"> </span>packets<span class="w"> </span>transmitted,<span class="w"> </span><span class="m">3</span><span class="w"> </span>received,<span class="w"> </span><span class="m">0</span>%<span class="w"> </span>packet<span class="w"> </span>loss,<span class="w"> </span><span class="nb">time</span><span class="w"> </span>2003ms
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="join-the-second-and-third-nodes-through-the-kubeapi-vip">
+<h4><a class="toc-backref" href="#id15" role="doc-backlink">2.5 Join the Second and Third Nodes Through the KubeAPI VIP</a><a class="headerlink" href="#join-the-second-and-third-nodes-through-the-kubeapi-vip" title="Link to this heading"></a></h4>
+<p>Nodes 2 and 3 join through the KubeAPI VIP, using the cluster token that K3s saved on the first node.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The token printed below is the secret that lets a server join the cluster: do not share it or save it anywhere else.</p>
+</div>
+<ol class="arabic">
+<li><p>On the <strong>first node</strong>, print the token and copy the output:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cat<span class="w"> </span>/var/lib/rancher/k3s/server/token
+</pre></div>
+</div>
+</li>
+<li><p>On the <strong>second</strong> and <strong>third nodes</strong>, save the token to a file. Run the first command, paste the token, press Enter, then press Ctrl+D:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>~/k3s-token
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/k3s-token
+</pre></div>
+</div>
+</li>
+<li><p>On the second and third nodes, check the saved token: print it and make sure it is the same as the output on the first node.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/k3s-token
+</pre></div>
+</div>
+</li>
+<li><p>On the <strong>second node</strong>, from the package folder, run the join command. Replace both <code class="docutils literal notranslate"><span class="pre">192.168.0.40</span></code> with your KubeAPI VIP:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">K3S_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>~/k3s-token<span class="k">)</span><span class="s2">"</span>
 <span class="nv">INSTALL_K3S_VERSION</span><span class="o">=</span>v1.31.5+k3s1<span class="w"> </span><span class="se">\</span>
 <span class="nv">INSTALL_K3S_SKIP_DOWNLOAD</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
 <span class="nv">K3S_KUBECONFIG_MODE</span><span class="o">=</span><span class="s2">"644"</span><span class="w"> </span><span class="se">\</span>
-<span class="nv">INSTALL_K3S_EXEC</span><span class="o">=</span><span class="s1">'server --server https://192.168.0.1:6443 --tls-san 192.168.0.40 --disable=traefik --disable=servicelb'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">INSTALL_K3S_EXEC</span><span class="o">=</span><span class="s1">'server --server https://192.168.0.40:6443 --tls-san 192.168.0.40 --disable=traefik --disable=servicelb'</span><span class="w"> </span><span class="se">\</span>
 ./install-k3s.sh
+<span class="nb">unset</span><span class="w"> </span>K3S_TOKEN
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>Replace 192.168.0.1:6443 with the first node’s IP and port.</p></li>
-<li><p>Keep 192.168.0.40 as your KubeAPI VIP.</p></li>
-</ul>
-<p>Confirm on the first node that all three nodes have joined:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>node
+</li>
+<li><p>On the <strong>first node</strong>, run <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">get</span> <span class="pre">node</span></code> until the second node shows <code class="docutils literal notranslate"><span class="pre">Ready</span></code>. Then run the same join command on the <strong>third node</strong>.</p></li>
+<li><p>On the <strong>first node</strong>, run <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">get</span> <span class="pre">node</span></code> again: all three nodes should be <code class="docutils literal notranslate"><span class="pre">Ready</span></code>.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">           </span>STATUS<span class="w">   </span>ROLES<span class="w">                       </span>AGE<span class="w">   </span>VERSION
+ctl-ha-node1<span class="w">   </span>Ready<span class="w">    </span>control-plane,etcd,master<span class="w">   </span>10m<span class="w">   </span>v1.31.5+k3s1
+ctl-ha-node2<span class="w">   </span>Ready<span class="w">    </span>control-plane,etcd,master<span class="w">   </span>3m<span class="w">    </span>v1.31.5+k3s1
+ctl-ha-node3<span class="w">   </span>Ready<span class="w">    </span>control-plane,etcd,master<span class="w">   </span>1m<span class="w">    </span>v1.31.5+k3s1
 </pre></div>
 </div>
-</section>
-</section>
-<section id="import-necessary-container-images">
-<h3><a class="toc-backref" href="#id14" role="doc-backlink">3. Import Necessary Container Images</a><a class="headerlink" href="#import-necessary-container-images" title="Link to this heading"></a></h3>
-<p>On <strong>all three nodes</strong>, import container images:</p>
-<ol class="arabic simple">
-<li><p>Decompress the images archive:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gunzip<span class="w"> </span>-f<span class="w"> </span>images.tar.gz
+</div>
+</details></section>
+<section id="import-container-images-on-the-second-and-third-nodes">
+<h4><a class="toc-backref" href="#id16" role="doc-backlink">2.6 Import Container Images on the Second and Third Nodes</a><a class="headerlink" href="#import-container-images-on-the-second-and-third-nodes" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>On the <strong>second</strong> and <strong>third nodes</strong>, from the package folder, import the images:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
+gunzip<span class="w"> </span>-f<span class="w"> </span>images.tar.gz
+sudo<span class="w"> </span>ctr<span class="w"> </span>images<span class="w"> </span>import<span class="w"> </span>images.tar
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
-<li><p>Import them:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ctr<span class="w"> </span>images<span class="w"> </span>import<span class="w"> </span>images.tar
-</pre></div>
-</div>
-</section>
-<section id="configure-kube-vip-for-kubeapi-high-availability">
-<h3><a class="toc-backref" href="#id15" role="doc-backlink">4. Configure kube-vip for KubeAPI High Availability</a><a class="headerlink" href="#configure-kube-vip-for-kubeapi-high-availability" title="Link to this heading"></a></h3>
-<ol class="arabic simple">
-<li><p>On the <strong>first node only</strong>, open kube-vip.yaml:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span>kube-vip.yaml
-</pre></div>
-</div>
-<ol class="arabic simple" start="2">
-<li><p>Scroll to the bottom; you will see the <code class="docutils literal notranslate"><span class="pre">address</span></code> and <code class="docutils literal notranslate"><span class="pre">vip_interface</span></code> variables. Edit them:</p></li>
-</ol>
-<blockquote>
-<div><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code>: replace <code class="docutils literal notranslate"><span class="pre">192.168.0.40</span></code> with your KubeAPI VIP.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">vip_interface</span></code>: specify your network interface where 192.168.0.1 is located. (e.g., <code class="docutils literal notranslate"><span class="pre">bond0</span></code>).</p></li>
-</ul>
-</div></blockquote>
-<ol class="arabic simple" start="3">
-<li><p>Apply the file:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>kube-vip.yaml
-</pre></div>
-</div>
-<ol class="arabic simple" start="4">
-<li><p>Ensure three kube-vip pods are running:</p></li>
-</ol>
+<p>Until this is done, the kube-vip pod on these nodes shows <code class="docutils literal notranslate"><span class="pre">ErrImagePull</span></code>; that is expected.</p>
+</li>
+<li><p>On <strong>all three nodes</strong>, check that three kube-vip pods are running, one per node, and that the VIP answers:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>kube-vip-ds
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">192</span>.168.0.40
 </pre></div>
 </div>
-<ol class="arabic simple" start="5">
-<li><p>Check VIP reachability (ping from all nodes):</p></li>
+</li>
 </ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ping<span class="w"> </span><span class="m">192</span>.168.0.40
+<p>Expected on each node: three kube-vip pods <code class="docutils literal notranslate"><span class="pre">Running</span></code>, one per node, and <code class="docutils literal notranslate"><span class="pre">0%</span> <span class="pre">packet</span> <span class="pre">loss</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE
+kube-vip-ds-88sdw<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>10m
+kube-vip-ds-cbgz7<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>3m
+kube-vip-ds-jh494<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+...
+<span class="m">3</span><span class="w"> </span>packets<span class="w"> </span>transmitted,<span class="w"> </span><span class="m">3</span><span class="w"> </span>received,<span class="w"> </span><span class="m">0</span>%<span class="w"> </span>packet<span class="w"> </span>loss,<span class="w"> </span><span class="nb">time</span><span class="w"> </span>2003ms
 </pre></div>
 </div>
+</div>
+</details></section>
+<section id="remove-the-token-copies">
+<h4><a class="toc-backref" href="#id17" role="doc-backlink">2.7 Remove the Token Copies</a><a class="headerlink" href="#remove-the-token-copies" title="Link to this heading"></a></h4>
+<p>When all three nodes have joined, delete the token file from your home folder on the <strong>second</strong> and <strong>third nodes</strong> (K3s keeps its own copy):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>~/k3s-token
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Only delete <code class="docutils literal notranslate"><span class="pre">~/k3s-token</span></code> in your home folder. Do not touch <code class="docutils literal notranslate"><span class="pre">/var/lib/rancher/k3s/server/token</span></code>; K3s needs it.</p>
+</div>
+</section>
 </section>
 <section id="add-helm-chart-packages-to-k3s">
-<h3><a class="toc-backref" href="#id16" role="doc-backlink">5. Add Helm Chart Packages to K3S</a><a class="headerlink" href="#add-helm-chart-packages-to-k3s" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">3. Add Helm Chart Packages to K3S</a><a class="headerlink" href="#add-helm-chart-packages-to-k3s" title="Link to this heading"></a></h3>
 <p>Copy your Helm charts to the K3S static files directory on <strong>all three nodes</strong>:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span>files/charts/*<span class="w"> </span>/var/lib/rancher/k3s/server/static/charts/
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span><span class="nv">$PKG</span>/files/charts/*<span class="w"> </span>/var/lib/rancher/k3s/server/static/charts/
 </pre></div>
 </div>
 <p>You can now perform kubectl or helm commands from any node or a remote machine (after adjusting kubeconfig to point to the VIP).</p>
 </section>
 <section id="verify-and-scale-core-k3s-components">
-<h3><a class="toc-backref" href="#id17" role="doc-backlink">6. Verify and Scale Core K3S Components</a><a class="headerlink" href="#verify-and-scale-core-k3s-components" title="Link to this heading"></a></h3>
-<p>Check the pods in the cluster:</p>
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">4. Verify and Scale Core K3S Components</a><a class="headerlink" href="#verify-and-scale-core-k3s-components" title="Link to this heading"></a></h3>
+<p>On the <strong>first node</strong>:</p>
+<ol class="arabic">
+<li><p>Check the pods in the cluster:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-A
 </pre></div>
 </div>
-<p>Scale key default components to three replicas for redundancy:</p>
+</li>
+<li><p>Scale key default components to three replicas for redundancy:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>scale<span class="w"> </span>deploy/local-path-provisioner<span class="w"> </span>--replicas<span class="o">=</span><span class="m">3</span>
 kubectl<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>scale<span class="w"> </span>deploy/coredns<span class="w"> </span>--replicas<span class="o">=</span><span class="m">3</span>
 kubectl<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>scale<span class="w"> </span>deploy/metrics-server<span class="w"> </span>--replicas<span class="o">=</span><span class="m">3</span>
 </pre></div>
 </div>
-<p>Confirm they have scaled:</p>
+</li>
+<li><p>Confirm they have scaled. After a minute, there should be three <code class="docutils literal notranslate"><span class="pre">coredns</span></code>, three <code class="docutils literal notranslate"><span class="pre">local-path-provisioner</span></code> and three <code class="docutils literal notranslate"><span class="pre">metrics-server</span></code> pods, all <code class="docutils literal notranslate"><span class="pre">1/1</span> <span class="pre">Running</span></code>:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-A
 </pre></div>
 </div>
-</section>
+</li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAMESPACE<span class="w">     </span>NAME<span class="w">                                      </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE
+kube-system<span class="w">   </span>coredns-ccb96694c-hhrbz<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>49m
+kube-system<span class="w">   </span>coredns-ccb96694c-pq57n<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+kube-system<span class="w">   </span>coredns-ccb96694c-tg7jc<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+kube-system<span class="w">   </span>kube-vip-ds-9f7gk<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>11m
+kube-system<span class="w">   </span>kube-vip-ds-j8866<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>24m
+kube-system<span class="w">   </span>kube-vip-ds-s8sbn<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>43m
+kube-system<span class="w">   </span>local-path-provisioner-5cf85fd84d-c7f7r<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>49m
+kube-system<span class="w">   </span>local-path-provisioner-5cf85fd84d-hg6cx<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+kube-system<span class="w">   </span>local-path-provisioner-5cf85fd84d-wq6tz<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+kube-system<span class="w">   </span>metrics-server-5985cbc9d7-74j6n<span class="w">           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+kube-system<span class="w">   </span>metrics-server-5985cbc9d7-bdldf<span class="w">           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>49m
+kube-system<span class="w">   </span>metrics-server-5985cbc9d7-bhrd6<span class="w">           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>1m
+</pre></div>
+</div>
+</div>
+</details></section>
 <section id="deploy-kube-vip-cloud-controller">
-<h3><a class="toc-backref" href="#id18" role="doc-backlink">7. Deploy Kube-VIP Cloud Controller</a><a class="headerlink" href="#deploy-kube-vip-cloud-controller" title="Link to this heading"></a></h3>
-<p>We need a second VIP for the Netris Controller load balancer.</p>
-<ol class="arabic simple">
-<li><p>On the <strong>first node only</strong>, open manifests/kube-vip-cloud-controller.yaml:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span>manifests/kube-vip-cloud-controller.yaml
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">5. Deploy Kube-VIP Cloud Controller</a><a class="headerlink" href="#deploy-kube-vip-cloud-controller" title="Link to this heading"></a></h3>
+<p>We need a second VIP for the Netris Controller load balancer. Run this step on the <strong>first node</strong>.</p>
+<ol class="arabic">
+<li><p>On the <strong>first node only</strong>, open <code class="docutils literal notranslate"><span class="pre">manifests/kube-vip-cloud-controller.yaml</span></code> in the package folder:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-cloud-controller.yaml
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
-<li><p>Locate the ConfigMap and change cidr-global from 192.168.0.50/32 to your planned controller VIP.</p></li>
-<li><p>Apply:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/kube-vip-cloud-controller.yaml
+</li>
+<li><p>Locate the ConfigMap and change cidr-global from 192.168.0.50/32 to your planned controller VIP.</p>
+<p>Example, with this guide’s example controller VIP (use your own):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConfigMap</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubevip</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kube-system</span>
+<span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cidr-global</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.0.50/32</span>
 </pre></div>
 </div>
-<ol class="arabic simple" start="4">
-<li><p>Verify three pods are running:</p></li>
-</ol>
+</li>
+<li><p>Apply:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-cloud-controller.yaml
+</pre></div>
+</div>
+</li>
+<li><p>Verify three pods are running:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span><span class="nv">component</span><span class="o">=</span>kube-vip-cloud-provider
 </pre></div>
 </div>
-</section>
+</li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                       </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE
+kube-vip-cloud-provider-6b986c69dc-mcvdj<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>13s
+kube-vip-cloud-provider-6b986c69dc-nkd9z<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>13s
+kube-vip-cloud-provider-6b986c69dc-qnzbq<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>13s
+</pre></div>
+</div>
+</div>
+</details></section>
 <section id="deploy-north-south-controller-vip-optional">
-<span id="north-south-vip"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">8. Deploy North-South controller VIP (optional)</a><a class="headerlink" href="#deploy-north-south-controller-vip-optional" title="Link to this heading"></a></h3>
+<span id="north-south-vip"></span><h3><a class="toc-backref" href="#id21" role="doc-backlink">6. Deploy North-South controller VIP (optional)</a><a class="headerlink" href="#deploy-north-south-controller-vip-optional" title="Link to this heading"></a></h3>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>The North-South VIP is optional and can be configured later. The North-South VIP typically provides access to the Netris API and <a class="reference internal" href="ztp.html"><span class="doc">ZTP functionality</span></a> for endpoints connected to the North-South fabric.</p>
 </div>
-<ol class="arabic simple">
-<li><p>Set vip_interface in <code class="docutils literal notranslate"><span class="pre">manifests/kube-vip-ns.yaml</span></code> (North-South NIC name)</p></li>
-<li><p>On the <strong>first node only</strong>, apply</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/kube-vip-ns.yaml
+<p>Run this step on the <strong>first node</strong>.</p>
+<ol class="arabic">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">vip_interface</span></code> (North-South NIC name) in <code class="docutils literal notranslate"><span class="pre">$PKG/manifests/kube-vip-ns.yaml</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-ns.yaml
 </pre></div>
 </div>
-<ol class="arabic simple" start="3">
-<li><p>Set cidr-global in manifests/kube-vip-ns-cloud-controller.yaml (North-South VIP address)</p></li>
-<li><p>Apply it</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/kube-vip-ns-cloud-controller.yaml
+</li>
+<li><p>On the <strong>first node only</strong>, apply:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-ns.yaml
 </pre></div>
 </div>
+</li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">cidr-global</span></code> (North-South VIP address) in <code class="docutils literal notranslate"><span class="pre">$PKG/manifests/kube-vip-ns-cloud-controller.yaml</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-ns-cloud-controller.yaml
+</pre></div>
+</div>
+</li>
+<li><p>Apply it:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-ns-cloud-controller.yaml
+</pre></div>
+</div>
+</li>
+</ol>
 </section>
 <section id="deploy-the-netris-controller">
-<h3><a class="toc-backref" href="#id20" role="doc-backlink">9. Deploy the Netris Controller</a><a class="headerlink" href="#deploy-the-netris-controller" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">7. Deploy the Netris Controller</a><a class="headerlink" href="#deploy-the-netris-controller" title="Link to this heading"></a></h3>
 <section id="install-the-mariadb-operator">
-<h4><a class="toc-backref" href="#id21" role="doc-backlink">9.1 Install the MariaDB Operator</a><a class="headerlink" href="#install-the-mariadb-operator" title="Link to this heading"></a></h4>
-<ol class="arabic simple">
-<li><p>CRDs:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/netris-controller/mariadb-operator-crds.yaml
+<h4><a class="toc-backref" href="#id23" role="doc-backlink">7.1 Install the MariaDB Operator</a><a class="headerlink" href="#install-the-mariadb-operator" title="Link to this heading"></a></h4>
+<p>Run these commands once, from the <strong>first node</strong>. <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">apply</span></code> acts on the whole cluster, so they are not repeated on the other nodes.</p>
+<ol class="arabic">
+<li><p>CRDs:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/netris-controller/mariadb-operator-crds.yaml
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
-<li><p>Namespace:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/netris-controller/ns.yaml
+</li>
+<li><p>Namespace:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/netris-controller/ns.yaml
 </pre></div>
 </div>
-<ol class="arabic simple" start="3">
-<li><p>Operator:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/netris-controller/mariadb-operator-hc.yaml
+</li>
+<li><p>Operator:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/netris-controller/mariadb-operator-hc.yaml
 </pre></div>
 </div>
-<ol class="arabic simple" start="4">
-<li><p>Check status:</p></li>
-</ol>
+</li>
+<li><p>Check status:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>netris-controller
 </pre></div>
 </div>
-<p>Expected output:</p>
+</li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                              </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
 helm-install-netris-controller-ha-mariadb-operator-sgcn9<span class="w">          </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>90s
 netris-controller-ha-mariadb-operator-6d49f86bd6-dlf6j<span class="w">            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>88s
@@ -1712,138 +1838,206 @@ netris-controller-ha-mariadb-operator-webhook-9b6dcd979-56pxp<span class="w">   
 netris-controller-ha-mariadb-operator-webhook-9b6dcd979-cz5cs<span class="w">     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>88s
 </pre></div>
 </div>
-<p>Wait until all pods are ready and in a running or completed state.</p>
+</div>
+</details><p>Wait until all pods are ready and in a running or completed state.</p>
 </section>
 <section id="install-netris-controller">
-<h4><a class="toc-backref" href="#id22" role="doc-backlink">9.2 Install Netris Controller</a><a class="headerlink" href="#install-netris-controller" title="Link to this heading"></a></h4>
-<ol class="arabic simple">
-<li><p><strong>Helm chart</strong> manifest:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./netris<span class="w"> </span>install
+<h4><a class="toc-backref" href="#id24" role="doc-backlink">7.2 Install Netris Controller</a><a class="headerlink" href="#install-netris-controller" title="Link to this heading"></a></h4>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Reinstalling to restore a backup?</strong> Apply the KMS master key from the backup <strong>before</strong> running <code class="docutils literal notranslate"><span class="pre">./netris</span> <span class="pre">install</span></code>. See <a class="reference internal" href="controller-maintenance-backups.html"><span class="doc">Netris Controller Maintenance, Backup and Restore</span></a>, Restore step 2.</p>
+</div>
+<ol class="arabic">
+<li><p>On the <strong>first node</strong>, from the package folder (<code class="docutils literal notranslate"><span class="pre">netris-controller-ha-v4.x.x/</span></code>), run the installer:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
+./netris<span class="w"> </span>install
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
+</li>
 <li><p>Wait 5–10 minutes for all pods to initialize.</p></li>
-<li><p>Check:</p></li>
-</ol>
+<li><p>Check:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>netris-controller
 </pre></div>
 </div>
-<p>Look for multiple pods in Running and Completed states (e.g., mariadb, mongodb, redis, web-service, “initdb” jobs, etc.).</p>
+</li>
+</ol>
+<p>Look for multiple pods in Running and Completed states (e.g., mariadb, mongodb, redis, nats, seaweedfs, victoriametrics, web-service, etc.).</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                              </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">   </span>AGE
-helm-install-netris-controller-ha-mariadb-operator-sgcn9<span class="w">          </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>4m45s
-helm-install-netris-controller-ha-r7brz<span class="w">                           </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>116s
-netris-controller-ha-equinix-metal-agent-74fc8647b5-6wcck<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>110s
-netris-controller-ha-graphite-0<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>112s
-netris-controller-ha-graphite-1<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>99s
-netris-controller-ha-graphite-2<span class="w">                                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>85s
-netris-controller-ha-grpc-5f88c9649b-b6csb<span class="w">                        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>106s
-netris-controller-ha-grpc-5f88c9649b-jrvbl<span class="w">                        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>108s
-netris-controller-ha-grpc-5f88c9649b-pdzdw<span class="w">                        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>106s
-netris-controller-ha-mariadb-0<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>82s
-netris-controller-ha-mariadb-1<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>82s
-netris-controller-ha-mariadb-2<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>82s
-netris-controller-ha-mariadb-ha-0<span class="w">                                 </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>111s
-netris-controller-ha-mariadb-ha-1<span class="w">                                 </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>109s
-netris-controller-ha-mariadb-ha-2<span class="w">                                 </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>109s
-netris-controller-ha-mariadb-operator-6d49f86bd6-dlf6j<span class="w">            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m43s
-netris-controller-ha-mariadb-operator-6d49f86bd6-gqz45<span class="w">            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m43s
-netris-controller-ha-mariadb-operator-6d49f86bd6-lqjhx<span class="w">            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m44s
-netris-controller-ha-mariadb-operator-cert-controller-79c42dcqh<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m42s
-netris-controller-ha-mariadb-operator-cert-controller-79c44v4tv<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m44s
-netris-controller-ha-mariadb-operator-cert-controller-79c4q9l2g<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m42s
-netris-controller-ha-mariadb-operator-webhook-9b6dcd979-2jtr6<span class="w">     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m43s
-netris-controller-ha-mariadb-operator-webhook-9b6dcd979-56pxp<span class="w">     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m44s
-netris-controller-ha-mariadb-operator-webhook-9b6dcd979-cz5cs<span class="w">     </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>4m43s
-netris-controller-ha-mongodb-0<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>112s
-netris-controller-ha-mongodb-1<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>96s
-netris-controller-ha-mongodb-2<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>81s
-netris-controller-ha-phoenixnap-bmc-agent-64c75f8598-hjvzj<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>113s
-netris-controller-ha-redis-node-0<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>112s
-netris-controller-ha-redis-node-1<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>86s
-netris-controller-ha-redis-node-2<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>57s
-netris-controller-ha-smtp-5f789dbb58-xr4cx<span class="w">                        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>111s
-netris-controller-ha-telescope-7696d94694-qrszj<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>112s
-netris-controller-ha-telescope-notifier-7b59777b8-wp89p<span class="w">           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>107s
-netris-controller-ha-web-service-backend-67999c5699-bdcp8<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>111s
-netris-controller-ha-web-service-backend-67999c5699-gbwr4<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>107s
-netris-controller-ha-web-service-backend-67999c5699-h5hgb<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>107s
-netris-controller-ha-web-service-frontend-74d978fd67-9ptvj<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>108s
-netris-controller-ha-web-service-frontend-74d978fd67-dtbpn<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>105s
-netris-controller-ha-web-service-frontend-74d978fd67-jnbqr<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>105s
-netris-controller-ha-web-session-generator-fc4c64597-dlssj<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>108s
-netris-controller-ha-web-session-generator-fc4c64597-g2ghs<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>113s
-netris-controller-ha-web-session-generator-fc4c64597-rbf2s<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">          </span>109s
-netris-controller-initdb-00-xcaas-ssbtq<span class="w">                           </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>78s
-netris-controller-initdb-01-tenants-crjzg<span class="w">                         </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>73s
-netris-controller-initdb-01-users-79phr<span class="w">                           </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>68s
-netris-controller-initdb-02-permissions-sxhj4<span class="w">                     </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-02-port-5m9kg<span class="w">                            </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-02-vpc-j65lp<span class="w">                             </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-03-global-settings-2d5lk<span class="w">                 </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-04-currency-srpwl<span class="w">                        </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-04-whitelist-mmtsj<span class="w">                       </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-05-auth-schemes-fqrxf<span class="w">                    </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-05-supported-platforms-wfht4<span class="w">             </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-06-mon-thresholds-z4pw8<span class="w">                  </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-06-nos-list-cdhwj<span class="w">                        </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-07-inventory-profiles-9hkgp<span class="w">              </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-07-vpn-scores-sgv6n<span class="w">                      </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>63s
-netris-controller-initdb-09-dhcp-option-set-jq7wl<span class="w">                 </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">          </span>58s
+<span class="sd-summary-text">Expected output (about 6 minutes after ./netris install)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                                              </span>READY<span class="w">   </span>STATUS<span class="w">      </span>RESTARTS<span class="w">        </span>AGE
+helm-install-netris-controller-ha-mariadb-operator-l9lpt<span class="w">          </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">               </span>13m
+helm-install-netris-controller-ha-qpxk2<span class="w">                           </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">               </span>6m38s
+netris-controller-ha-controller-ip-discovery-5l8m8<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-controller-ip-discovery-7bw7l<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-controller-ip-discovery-94bc4<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-grpc-bf79ffcd4-9bddt<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-grpc-bf79ffcd4-ms8mz<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-grpc-bf79ffcd4-swvz5<span class="w">                         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-kms-58bdc7cdd-vtz8k<span class="w">                          </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-mariadb-0<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m17s
+netris-controller-ha-mariadb-1<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m17s
+netris-controller-ha-mariadb-2<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m17s
+netris-controller-ha-mariadb-ha-0<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m15s
+netris-controller-ha-mariadb-ha-1<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m14s
+netris-controller-ha-mariadb-ha-2<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m14s
+netris-controller-ha-mariadb-operator-756fd85d9-5n4rg<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-756fd85d9-ltx54<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-756fd85d9-z7hnd<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-cert-controller-756dvqncd<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-cert-controller-756dx4rzx<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-cert-controller-756dz6zst<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-webhook-5d586d6c8d-4l74m<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-webhook-5d586d6c8d-5ktc9<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-mariadb-operator-webhook-5d586d6c8d-lcgcv<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>13m
+netris-controller-ha-migration-install-dwzzp<span class="w">                      </span><span class="m">0</span>/1<span class="w">     </span>Completed<span class="w">   </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-mongodb-0<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-mongodb-1<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m47s
+netris-controller-ha-mongodb-2<span class="w">                                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m20s
+netris-controller-ha-nats-0<span class="w">                                       </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-nats-1<span class="w">                                       </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-nats-2<span class="w">                                       </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-nats-box-85d7d6676f-nms6v<span class="w">                    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-radius-agent-fd57f8fd6-cq5g4<span class="w">                 </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-radius-agent-fd57f8fd6-w92m7<span class="w">                 </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-radius-agent-fd57f8fd6-zlgm8<span class="w">                 </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-redis-node-0<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-redis-node-1<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m44s
+netris-controller-ha-redis-node-2<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m18s
+netris-controller-ha-seaweedfs-admin-0<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-seaweedfs-filer-0<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-seaweedfs-filer-1<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-seaweedfs-filer-2<span class="w">                            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-seaweedfs-master-0<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-seaweedfs-master-1<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-seaweedfs-master-2<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-seaweedfs-s3-544d5c47f4-kkx9w<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-seaweedfs-s3-544d5c47f4-l9vb4<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-seaweedfs-s3-544d5c47f4-mxffk<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-seaweedfs-volume-0<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-seaweedfs-volume-1<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-seaweedfs-volume-2<span class="w">                           </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-seaweedfs-worker-576645f78f-s7jzs<span class="w">            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-self-monitoring-6bc57f7c5f-d5l9m<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-self-monitoring-6bc57f7c5f-n5b69<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-self-monitoring-6bc57f7c5f-qzfxr<span class="w">             </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-self-monitoring-ha-56c97c578d-cjpgv<span class="w">          </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-smtp-5f789dbb58-ckd2z<span class="w">                        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-telescope-845cd665b5-c8wg7<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-telescope-845cd665b5-hb4nk<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-telescope-845cd665b5-sgjp8<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-telescope-notifier-848b9c9675-n5vpk<span class="w">          </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>4m28s<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>6m17s
+netris-controller-ha-vmc-vminsert-775dd67f49-b6srp<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-vmc-vminsert-775dd67f49-g7ntt<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-vmc-vminsert-775dd67f49-tkv6l<span class="w">                </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m18s
+netris-controller-ha-vmc-vmselect-0<span class="w">                               </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-vmc-vmselect-1<span class="w">                               </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m48s
+netris-controller-ha-vmc-vmselect-2<span class="w">                               </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m38s
+netris-controller-ha-vmc-vmstorage-0<span class="w">                              </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-vmc-vmstorage-1<span class="w">                              </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m41s
+netris-controller-ha-vmc-vmstorage-2<span class="w">                              </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>5m21s
+netris-controller-ha-web-service-backend-694498cff7-c8w6t<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-web-service-backend-694498cff7-k2cvg<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-web-service-backend-694498cff7-rg85w<span class="w">         </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-web-service-frontend-68ccd8d486-6njm5<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m17s
+netris-controller-ha-web-service-frontend-68ccd8d486-h6qgx<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-web-service-frontend-68ccd8d486-nb5l6<span class="w">        </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-web-session-generator-6c6b4d8d44-69g4w<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-web-session-generator-6c6b4d8d44-b8zqc<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">0</span><span class="w">               </span>6m16s
+netris-controller-ha-web-session-generator-6c6b4d8d44-l6x68<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">     </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>4m29s<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>6m16s
 </pre></div>
 </div>
 </div>
 </details></section>
 </section>
 <section id="set-up-the-local-netris-repository">
-<span id="install-local-repo"></span><h3><a class="toc-backref" href="#id23" role="doc-backlink">10. Set Up the Local Netris Repository</a><a class="headerlink" href="#set-up-the-local-netris-repository" title="Link to this heading"></a></h3>
-<p>The Netris Local Repository is essential for environments where switches, softgates, or other infrastructure devices don’t have direct internet access. By setting up a local repository, you ensure that these devices can still download necessary packages and updates through a local APT repository</p>
-<ol class="arabic simple">
-<li><p>Deploy local repo manifests:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/netris-controller/local-repo.yaml
+<span id="install-local-repo"></span><h3><a class="toc-backref" href="#id25" role="doc-backlink">8. Set Up the Local Netris Repository</a><a class="headerlink" href="#set-up-the-local-netris-repository" title="Link to this heading"></a></h3>
+<p>The Netris Local Repository is essential for environments where switches, SoftGates, or other infrastructure devices don’t have direct internet access. By setting up a local repository, you ensure that these devices can still download necessary packages and updates through a local APT repository</p>
+<ol class="arabic">
+<li><p>On the <strong>first node</strong>, deploy the local repo manifests:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/netris-controller/local-repo.yaml
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
-<li><p>Confirm the pods are running:</p></li>
-</ol>
+</li>
+<li><p>On the <strong>first node</strong>, confirm the pods are running:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>netris-local-repo
 </pre></div>
 </div>
-<ol class="arabic simple" start="3">
-<li><p>On <strong>all three nodes</strong>, copy the repository files into the Persistent Volume:</p></li>
-</ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVC_PATH</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pv<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>staticsite-<span class="k">$(</span>kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>netris-local-repo<span class="w"> </span>--field-selector<span class="w"> </span>spec.nodeName<span class="o">=</span><span class="k">$(</span>hostname<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'[:upper:]'</span><span class="w"> </span><span class="s1">'[:lower:]'</span><span class="k">)</span><span class="w"> </span>--no-headers<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s2">":metadata.name"</span><span class="k">)</span><span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.volumeName}"</span><span class="k">)</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.local.path}"</span><span class="k">)</span>
-
-sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>files/repo<span class="w"> </span><span class="si">${</span><span class="nv">PVC_PATH</span><span class="si">}</span>
+<p>The pods start one at a time. After about two minutes there should be three, all <code class="docutils literal notranslate"><span class="pre">1/1</span> <span class="pre">Running</span></code>, one per node.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                        </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE<span class="w">   </span>IP<span class="w">           </span>NODE<span class="w">                </span>NOMINATED<span class="w"> </span>NODE<span class="w">   </span>READINESS<span class="w"> </span>GATES
+netris-local-repo-nginx-0<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>91s<span class="w">   </span><span class="m">10</span>.42.1.48<span class="w">   </span>ctl-ha-node2<span class="w">        </span>&lt;none&gt;<span class="w">           </span>&lt;none&gt;
+netris-local-repo-nginx-1<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>76s<span class="w">   </span><span class="m">10</span>.42.2.48<span class="w">   </span>ctl-ha-node3<span class="w">        </span>&lt;none&gt;<span class="w">           </span>&lt;none&gt;
+netris-local-repo-nginx-2<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>62s<span class="w">   </span><span class="m">10</span>.42.0.54<span class="w">   </span>ctl-ha-node1<span class="w">        </span>&lt;none&gt;<span class="w">           </span>&lt;none&gt;
 </pre></div>
 </div>
+<p class="sd-card-text">(Output with <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">wide</span></code> added, to show the node of each pod.)</p>
+</div>
+</details></li>
+<li><p>Wait until all three local repository pods are <code class="docutils literal notranslate"><span class="pre">1/1</span> <span class="pre">Running</span></code>. Then run these two commands on <strong>all three nodes</strong>, from the package folder (<code class="docutils literal notranslate"><span class="pre">netris-controller-ha-v4.x.x/</span></code>):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVC_PATH</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pv<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>staticsite-<span class="k">$(</span>kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>netris-local-repo<span class="w"> </span>--field-selector<span class="w"> </span>spec.nodeName<span class="o">=</span><span class="k">$(</span>hostname<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'[:upper:]'</span><span class="w"> </span><span class="s1">'[:lower:]'</span><span class="k">)</span><span class="w"> </span>--no-headers<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s2">":metadata.name"</span><span class="k">)</span><span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.volumeName}"</span><span class="k">)</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.local.path}"</span><span class="k">)</span>
+sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span><span class="nv">$PKG</span>/files/repo<span class="w"> </span><span class="si">${</span><span class="nv">PVC_PATH</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>Then, on <strong>all three nodes</strong>, check that the files are in place:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="si">${</span><span class="nv">PVC_PATH</span><span class="si">}</span>/repo
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>dellsonic
+dists
+index.html
+isos
+kea-dhcp4.conf
+keyring.gpg
+migrate2ifupdown
+netris-controller-squid.yaml
+pool
+pubkey.gpg
+...
+</pre></div>
+</div>
+</div>
+</details></li>
+</ol>
 </section>
 <section id="validate-your-deployment">
-<h3><a class="toc-backref" href="#id24" role="doc-backlink">11. Validate Your Deployment</a><a class="headerlink" href="#validate-your-deployment" title="Link to this heading"></a></h3>
-<ul class="simple">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">9. Validate Your Deployment</a><a class="headerlink" href="#validate-your-deployment" title="Link to this heading"></a></h3>
+<ul>
 <li><p><strong>Access the Netris Controller</strong> via <a class="reference external" href="https://192.168.0.50">https://192.168.0.50</a> (or your assigned FQDN).</p></li>
-<li><p><strong>Confirm all services</strong> (web service, GRPC, Redis, DBs) are running:</p></li>
-</ul>
+<li><p><strong>Confirm all services</strong> (web service, GRPC, Redis, DBs) are running. On the <strong>first node</strong>:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>get<span class="w"> </span>pods
 </pre></div>
 </div>
-<ul class="simple">
-<li><p><strong>Check cluster health</strong>:</p></li>
-</ul>
+<p>All pods should be <code class="docutils literal notranslate"><span class="pre">Running</span></code> or <code class="docutils literal notranslate"><span class="pre">Completed</span></code>, as in the expected output of step 7.2.</p>
+</li>
+<li><p><strong>Check cluster health</strong>. On the <strong>first node</strong>:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-A
 kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </pre></div>
 </div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output of kubectl get nodes</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">           </span>STATUS<span class="w">   </span>ROLES<span class="w">                       </span>AGE<span class="w">   </span>VERSION
+ctl-ha-node1<span class="w">   </span>Ready<span class="w">    </span>control-plane,etcd,master<span class="w">   </span>20h<span class="w">   </span>v1.31.5+k3s1
+ctl-ha-node2<span class="w">   </span>Ready<span class="w">    </span>control-plane,etcd,master<span class="w">   </span>75m<span class="w">   </span>v1.31.5+k3s1
+ctl-ha-node3<span class="w">   </span>Ready<span class="w">    </span>control-plane,etcd,master<span class="w">   </span>72m<span class="w">   </span>v1.31.5+k3s1
+</pre></div>
+</div>
+</div>
+</details></li>
+</ul>
 <p>All nodes should be Ready; all pods should be Running or Completed.</p>
-<p><strong>Congratulations!</strong> You have successfully deployed a <strong>highly available, air-gapped</strong> Netris Controller on a three-node K3S cluster.</p>
+<p>The Netris Controller is now running as a <strong>highly available, air-gapped</strong> deployment on a three-node K3S cluster.</p>
 </section>
 </section>
 <section id="after-installation">
-<h2><a class="toc-backref" href="#id25" role="doc-backlink">After Installation</a><a class="headerlink" href="#after-installation" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">After Installation</a><a class="headerlink" href="#after-installation" title="Link to this heading"></a></h2>
 <p>The air-gapped Netris Controller also includes a local repository/registry. This repository provides all the necessary packages and images for installing various types of Netris agents.</p>
 <p>Enable the Local Repository in the Netris Controller Web UI under <strong>Settings &gt; General</strong> (as shown in the screenshots below). Netris serves the repository at <code class="docutils literal notranslate"><span class="pre">http://&lt;controller-management-address&gt;/repo/</span></code>, using the Controller Management Address resolved for each management subnet, and embeds that URL in the agent installation one-liner. See <a class="reference internal" href="../ipam.html"><span class="doc">IP Address Management (IPAM)</span></a> for how that address is resolved.</p>
 <img alt="../_images/global-setting-local-repo.png" class="align-center" src="../_images/global-setting-local-repo.png" />
@@ -1852,10 +2046,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 <p style="text-align: center;"><em>Figure: Agent installation one-liner pointing to the local repository</em></p><p>For issues or additional assistance, contact Netris Support.</p>
 </section>
 <section id="see-also">
-<h2><a class="toc-backref" href="#id26" role="doc-backlink">See also</a><a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">See also</a><a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="controller-ha-upgrade.html"><span class="doc">Upgrading the HA Netris Controller</span></a></p></li>
-<li><p><a class="reference internal" href="controller-maintenance-backups.html"><span class="doc">Netris Controller Maintenance and Backups</span></a></p></li>
+<li><p><a class="reference internal" href="controller-maintenance-backups.html"><span class="doc">Netris Controller Maintenance, Backup and Restore</span></a></p></li>
 </ul>
 </section>
 </section>
