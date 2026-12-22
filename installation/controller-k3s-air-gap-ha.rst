@@ -32,7 +32,7 @@ Prerequisites
 -------------
 
 1. **Three Servers** in the same private network, each meeting the minimum :doc:`hardware requirements </supported-switch-hardware>` for K3S and Netris Controller.
-2. **Two Virtual IP Addresses (VIPs)** and an IP address for each controller node available on that network:
+2. **Two Virtual IP Addresses (VIPs)** and an IP address for each controller node available on that network. The VIPs must be free addresses **in the same subnet as the nodes**, and every node must be able to reach them:
    
   - **KubeAPI VIP** (e.g., 192.168.0.40/32)
   - **Netris Controller VIP** (e.g., 192.168.0.50/32)
@@ -107,7 +107,7 @@ Use a secure copy method (e.g., SCP, USB drive) to move the netris-controller-ha
 1.2 Extract the Tarball
 """"""""""""""""""""""""""""""""""
 
-Once the file is on the servers, extract its contents:
+Once the file is on the servers, extract its contents on **all three nodes**:
 
 .. code-block:: shell
 
@@ -119,38 +119,33 @@ This will create a folder containing all necessary scripts, binaries, images, He
 1.3 Navigate to the Installation Directory
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-On **all three nodes,** change the directory to the extracted folder. For example:
+On **all three nodes**, save the path of the extracted folder (the **package folder**) in ``PKG`` and change to it. Replace the path with yours; it depends on where you extracted the package. For example:
 
 .. code-block:: shell
 
-  cd netris-controller-ha-v4.x.x
+  PKG=/root/netris-controller-ha-v4.21.0-003
+  cd $PKG
+  ls $PKG/manifests/kube-vip.yaml
 
-All subsequent steps in this guide assume you're working from within this netris-controller-ha-v4.x.x/ directory.
+The ``ls`` must print the file path, not ``No such file or directory``. All later steps run from this folder, and the commands that edit files use ``$PKG``. ``PKG`` is lost when you log out: if you open a new SSH session, run the first two lines again.
 
 
-2. Install K3S on All Nodes
+2. Install K3s and kube-vip
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 2.1 Load K3S Binaries and Images
 """"""""""""""""""""""""""""""""""""
 
-On **all three nodes**, run the following commands to prepare a local K3s installation:
-
+On **all three nodes**, prepare a local K3s installation. These commands copy the air-gapped K3s images, copy the K3s, Helm and k9s programs to ``/usr/local/bin``, and make the install script executable:
 
 .. code-block:: shell
 
   sudo mkdir -p /var/lib/rancher/k3s/agent/images/
-
-  # Copy air-gapped images
-  sudo cp files/k3s/k3s-airgap-images-amd64.tar.zst /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.zst
-
-  # Copy K3s, Helm, and k9s executables
-  sudo cp files/k3s/k3s /usr/local/bin/k3s && sudo chmod +x /usr/local/bin/k3s
-  sudo cp files/k3s/helm /usr/local/bin/helm && sudo chmod +x /usr/local/bin/helm
-  sudo cp files/k3s/k9s /usr/local/bin/k9s && sudo chmod +x /usr/local/bin/k9s
-
-  # Make the installation script executable
-  sudo chmod +x install-k3s.sh
+  sudo cp $PKG/files/k3s/k3s-airgap-images-amd64.tar.zst /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.zst
+  sudo cp $PKG/files/k3s/k3s /usr/local/bin/k3s && sudo chmod +x /usr/local/bin/k3s
+  sudo cp $PKG/files/k3s/helm /usr/local/bin/helm && sudo chmod +x /usr/local/bin/helm
+  sudo cp $PKG/files/k3s/k9s /usr/local/bin/k9s && sudo chmod +x /usr/local/bin/k9s
+  sudo chmod +x $PKG/install-k3s.sh
 
 
 2.2 Initialize the First Node
@@ -159,17 +154,18 @@ On **all three nodes**, run the following commands to prepare a local K3s instal
 On the **first node**:
 
 1. Replace 192.168.0.40 with your Kubernetes API VIP.
-2. Specify a secure token for K3S_TOKEN=SECRET:
+2. The command below generates a random cluster token, so you don't type one.
 
 .. code-block:: shell
 
-  K3S_TOKEN=SECRET \
+  cd $PKG
+  export K3S_TOKEN="$(openssl rand -hex 32)"
   INSTALL_K3S_VERSION=v1.31.5+k3s1 \
   INSTALL_K3S_SKIP_DOWNLOAD=true \
   K3S_KUBECONFIG_MODE="644" \
   INSTALL_K3S_EXEC='server --cluster-init --tls-san 192.168.0.40 --disable=traefik --disable=servicelb' \
   ./install-k3s.sh
-
+  unset K3S_TOKEN
 
 3. Wait approximately a minute, then check the system pods:
 
@@ -177,381 +173,563 @@ On the **first node**:
 
   kubectl -n kube-system get pods
 
-
 All pods should be in a Running or Completed state.
 
 
+2.3 Import Container Images on the First Node
+"""""""""""""""""""""""""""""""""""""""""""""
 
-2.3 Join the Second and Third Nodes
-""""""""""""""""""""""""""""""""""""
-
-On the **second** and **third nodes**, update the IPs to match your environment:
-
-.. code-block:: shell
-
-  K3S_TOKEN=SECRET \
-  INSTALL_K3S_VERSION=v1.31.5+k3s1 \
-  INSTALL_K3S_SKIP_DOWNLOAD=true \
-  K3S_KUBECONFIG_MODE="644" \
-  INSTALL_K3S_EXEC='server --server https://192.168.0.1:6443 --tls-san 192.168.0.40 --disable=traefik --disable=servicelb' \
-  ./install-k3s.sh
-
-
-- Replace 192.168.0.1:6443 with the first node's IP and port.
-- Keep 192.168.0.40 as your KubeAPI VIP.
-
-
-Confirm on the first node that all three nodes have joined:
+On the **first node**, from the package folder:
 
 .. code-block:: shell
 
-  kubectl get node
-
-
-
-3. Import Necessary Container Images
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-On **all three nodes**, import container images:
-
-
-1. Decompress the images archive:
-
-.. code-block:: shell
-
+  cd $PKG
   gunzip -f images.tar.gz
-
-
-2. Import them:
-
-.. code-block:: shell
-
   sudo ctr images import images.tar
 
 
-4. Configure kube-vip for KubeAPI High Availability
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2.4 Configure kube-vip on the First Node
+""""""""""""""""""""""""""""""""""""""""
 
-1. On the **first node only**, open kube-vip.yaml:
+kube-vip holds the KubeAPI VIP. It needs the images from 2.3 to start. On the **first node**:
 
-.. code-block:: shell
+1. Open ``manifests/kube-vip.yaml`` in the package folder:
 
-  vim kube-vip.yaml
+   .. code-block:: shell
 
+     vim $PKG/manifests/kube-vip.yaml
 
 2. Scroll to the bottom; you will see the ``address`` and ``vip_interface`` variables. Edit them:
-  
-  - ``address``: replace ``192.168.0.40`` with your KubeAPI VIP.
-  - ``vip_interface``: specify your network interface where 192.168.0.1 is located. (e.g., ``bond0``).
 
+   - ``address``: replace ``192.168.0.40`` with your KubeAPI VIP.
+   - ``vip_interface``: specify your network interface where 192.168.0.1 is located (e.g., ``bond0``).
+
+   Example, with this guide's example KubeAPI VIP and interface (use your own):
+
+   .. code-block:: yaml
+
+             - name: address
+               value: 192.168.0.40
+             - name: vip_interface
+               value: bond0
 
 3. Apply the file:
 
+   .. code-block:: shell
+
+     kubectl apply -f $PKG/manifests/kube-vip.yaml
+
+4. Check the kube-vip pod is running and the VIP answers:
+
+   .. code-block:: shell
+
+     kubectl -n kube-system get pods -l app.kubernetes.io/name=kube-vip-ds
+     ping -c 3 192.168.0.40
+
+   Expected: one kube-vip pod ``Running``, and 3 replies with ``0% packet loss``.
+
+.. dropdown:: Expected output of the check
+
+  .. code-block:: shell
+
+      NAME                READY   STATUS    RESTARTS   AGE
+      kube-vip-ds-s8sbn   1/1     Running   0          9s
+      ...
+      3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+
+
+2.5 Join the Second and Third Nodes Through the KubeAPI VIP
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Nodes 2 and 3 join through the KubeAPI VIP, using the cluster token that K3s saved on the first node.
+
+.. warning::
+
+   The token printed below is the secret that lets a server join the cluster: do not share it or save it anywhere else.
+
+1. On the **first node**, print the token and copy the output:
+
+   .. code-block:: shell
+
+     sudo cat /var/lib/rancher/k3s/server/token
+
+2. On the **second** and **third nodes**, save the token to a file. Run the first command, paste the token, press Enter, then press Ctrl+D:
+
+   .. code-block:: shell
+
+     cat > ~/k3s-token
+     chmod 600 ~/k3s-token
+
+3. On the second and third nodes, check the saved token: print it and make sure it is the same as the output on the first node.
+
+   .. code-block:: shell
+
+     cat ~/k3s-token
+
+4. On the **second node**, from the package folder, run the join command. Replace both ``192.168.0.40`` with your KubeAPI VIP:
+
+   .. code-block:: shell
+
+     cd $PKG
+     export K3S_TOKEN="$(cat ~/k3s-token)"
+     INSTALL_K3S_VERSION=v1.31.5+k3s1 \
+     INSTALL_K3S_SKIP_DOWNLOAD=true \
+     K3S_KUBECONFIG_MODE="644" \
+     INSTALL_K3S_EXEC='server --server https://192.168.0.40:6443 --tls-san 192.168.0.40 --disable=traefik --disable=servicelb' \
+     ./install-k3s.sh
+     unset K3S_TOKEN
+
+5. On the **first node**, run ``kubectl get node`` until the second node shows ``Ready``. Then run the same join command on the **third node**.
+6. On the **first node**, run ``kubectl get node`` again: all three nodes should be ``Ready``.
+
+.. dropdown:: Expected output
+
+  .. code-block:: shell
+
+      NAME           STATUS   ROLES                       AGE   VERSION
+      ctl-ha-node1   Ready    control-plane,etcd,master   10m   v1.31.5+k3s1
+      ctl-ha-node2   Ready    control-plane,etcd,master   3m    v1.31.5+k3s1
+      ctl-ha-node3   Ready    control-plane,etcd,master   1m    v1.31.5+k3s1
+
+
+2.6 Import Container Images on the Second and Third Nodes
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+1. On the **second** and **third nodes**, from the package folder, import the images:
+
+   .. code-block:: shell
+
+     cd $PKG
+     gunzip -f images.tar.gz
+     sudo ctr images import images.tar
+
+   Until this is done, the kube-vip pod on these nodes shows ``ErrImagePull``; that is expected.
+
+2. On **all three nodes**, check that three kube-vip pods are running, one per node, and that the VIP answers:
+
+   .. code-block:: shell
+
+     kubectl -n kube-system get pods -l app.kubernetes.io/name=kube-vip-ds
+     ping -c 3 192.168.0.40
+
+Expected on each node: three kube-vip pods ``Running``, one per node, and ``0% packet loss``.
+
+.. dropdown:: Expected output
+
+  .. code-block:: shell
+
+      NAME                READY   STATUS    RESTARTS   AGE
+      kube-vip-ds-88sdw   1/1     Running   0          10m
+      kube-vip-ds-cbgz7   1/1     Running   0          3m
+      kube-vip-ds-jh494   1/1     Running   0          1m
+      ...
+      3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+
+
+2.7 Remove the Token Copies
+"""""""""""""""""""""""""""
+
+When all three nodes have joined, delete the token file from your home folder on the **second** and **third nodes** (K3s keeps its own copy):
+
 .. code-block:: shell
 
-  kubectl apply -f kube-vip.yaml
+  rm ~/k3s-token
+
+.. warning::
+
+   Only delete ``~/k3s-token`` in your home folder. Do not touch ``/var/lib/rancher/k3s/server/token``; K3s needs it.
 
 
-4. Ensure three kube-vip pods are running:
-
-.. code-block:: shell
-
-  kubectl -n kube-system get pods -l app.kubernetes.io/name=kube-vip-ds
-
-
-5. Check VIP reachability (ping from all nodes):
-
-.. code-block:: shell
-
-  ping 192.168.0.40
-
-
-5. Add Helm Chart Packages to K3S
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
+3. Add Helm Chart Packages to K3S
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Copy your Helm charts to the K3S static files directory on **all three nodes**:
 
 .. code-block:: shell
 
-  sudo cp files/charts/* /var/lib/rancher/k3s/server/static/charts/
-
+  sudo cp $PKG/files/charts/* /var/lib/rancher/k3s/server/static/charts/
 
 You can now perform kubectl or helm commands from any node or a remote machine (after adjusting kubeconfig to point to the VIP).
 
 
-6. Verify and Scale Core K3S Components
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4. Verify and Scale Core K3S Components
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Check the pods in the cluster:
+On the **first node**:
 
-.. code-block:: shell
+1. Check the pods in the cluster:
 
-  kubectl get pods -A
+   .. code-block:: shell
+
+     kubectl get pods -A
+
+2. Scale key default components to three replicas for redundancy:
+
+   .. code-block:: shell
+
+     kubectl -n kube-system scale deploy/local-path-provisioner --replicas=3
+     kubectl -n kube-system scale deploy/coredns --replicas=3
+     kubectl -n kube-system scale deploy/metrics-server --replicas=3
+
+3. Confirm they have scaled. After a minute, there should be three ``coredns``, three ``local-path-provisioner`` and three ``metrics-server`` pods, all ``1/1 Running``:
+
+   .. code-block:: shell
+
+     kubectl get pods -A
+
+.. dropdown:: Expected output
+
+  .. code-block:: shell
+
+      NAMESPACE     NAME                                      READY   STATUS    RESTARTS   AGE
+      kube-system   coredns-ccb96694c-hhrbz                   1/1     Running   0          49m
+      kube-system   coredns-ccb96694c-pq57n                   1/1     Running   0          1m
+      kube-system   coredns-ccb96694c-tg7jc                   1/1     Running   0          1m
+      kube-system   kube-vip-ds-9f7gk                         1/1     Running   0          11m
+      kube-system   kube-vip-ds-j8866                         1/1     Running   0          24m
+      kube-system   kube-vip-ds-s8sbn                         1/1     Running   0          43m
+      kube-system   local-path-provisioner-5cf85fd84d-c7f7r   1/1     Running   0          49m
+      kube-system   local-path-provisioner-5cf85fd84d-hg6cx   1/1     Running   0          1m
+      kube-system   local-path-provisioner-5cf85fd84d-wq6tz   1/1     Running   0          1m
+      kube-system   metrics-server-5985cbc9d7-74j6n           1/1     Running   0          1m
+      kube-system   metrics-server-5985cbc9d7-bdldf           1/1     Running   0          49m
+      kube-system   metrics-server-5985cbc9d7-bhrd6           1/1     Running   0          1m
 
 
-Scale key default components to three replicas for redundancy:
-
-
-.. code-block:: shell
-
-  kubectl -n kube-system scale deploy/local-path-provisioner --replicas=3
-  kubectl -n kube-system scale deploy/coredns --replicas=3
-  kubectl -n kube-system scale deploy/metrics-server --replicas=3
-
-
-Confirm they have scaled:
-
-
-.. code-block:: shell
-
-  kubectl get pods -A
-
-
-7. Deploy Kube-VIP Cloud Controller
+5. Deploy Kube-VIP Cloud Controller
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We need a second VIP for the Netris Controller load balancer.
+We need a second VIP for the Netris Controller load balancer. Run this step on the **first node**.
 
+1. On the **first node only**, open ``manifests/kube-vip-cloud-controller.yaml`` in the package folder:
 
-1. On the **first node only**, open manifests/kube-vip-cloud-controller.yaml:
+   .. code-block:: shell
 
-.. code-block:: shell
-
-  vim manifests/kube-vip-cloud-controller.yaml
-
+     vim $PKG/manifests/kube-vip-cloud-controller.yaml
 
 2. Locate the ConfigMap and change cidr-global from 192.168.0.50/32 to your planned controller VIP.
+
+   Example, with this guide's example controller VIP (use your own):
+
+   .. code-block:: yaml
+
+     apiVersion: v1
+     kind: ConfigMap
+     metadata:
+       name: kubevip
+       namespace: kube-system
+     data:
+       cidr-global: 192.168.0.50/32
+
 3. Apply:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl apply -f manifests/kube-vip-cloud-controller.yaml
-
+     kubectl apply -f $PKG/manifests/kube-vip-cloud-controller.yaml
 
 4. Verify three pods are running:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl -n kube-system get pods -l component=kube-vip-cloud-provider
+     kubectl -n kube-system get pods -l component=kube-vip-cloud-provider
+
+.. dropdown:: Expected output
+
+  .. code-block:: shell
+
+      NAME                                       READY   STATUS    RESTARTS   AGE
+      kube-vip-cloud-provider-6b986c69dc-mcvdj   1/1     Running   0          13s
+      kube-vip-cloud-provider-6b986c69dc-nkd9z   1/1     Running   0          13s
+      kube-vip-cloud-provider-6b986c69dc-qnzbq   1/1     Running   0          13s
+
 
 .. _North-South-vip:
 
-8. Deploy North-South controller VIP (optional)
+6. Deploy North-South controller VIP (optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. tip:: The North-South VIP is optional and can be configured later. The North-South VIP typically provides access to the Netris API and :doc:`ZTP functionality </installation/ztp>` for endpoints connected to the North-South fabric.
 
-1. Set vip_interface in ``manifests/kube-vip-ns.yaml`` (North-South NIC name)
+Run this step on the **first node**.
 
-2. On the **first node only**, apply
+1. Set ``vip_interface`` (North-South NIC name) in ``$PKG/manifests/kube-vip-ns.yaml``:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl apply -f manifests/kube-vip-ns.yaml
+     vim $PKG/manifests/kube-vip-ns.yaml
 
-3. Set cidr-global in manifests/kube-vip-ns-cloud-controller.yaml (North-South VIP address)
+2. On the **first node only**, apply:
 
-4. Apply it
+   .. code-block:: shell
 
-.. code-block:: shell
-  
-  kubectl apply -f manifests/kube-vip-ns-cloud-controller.yaml
+     kubectl apply -f $PKG/manifests/kube-vip-ns.yaml
 
-9. Deploy the Netris Controller
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3. Set ``cidr-global`` (North-South VIP address) in ``$PKG/manifests/kube-vip-ns-cloud-controller.yaml``:
+
+   .. code-block:: shell
+
+     vim $PKG/manifests/kube-vip-ns-cloud-controller.yaml
+
+4. Apply it:
+
+   .. code-block:: shell
+
+     kubectl apply -f $PKG/manifests/kube-vip-ns-cloud-controller.yaml
 
 
-9.1 Install the MariaDB Operator
-"""""""""""""""""""""""""""""""""
+7. Deploy the Netris Controller
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+7.1 Install the MariaDB Operator
+""""""""""""""""""""""""""""""""
+
+Run these commands once, from the **first node**. ``kubectl apply`` acts on the whole cluster, so they are not repeated on the other nodes.
 
 1. CRDs:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl apply -f manifests/netris-controller/mariadb-operator-crds.yaml
-
+     kubectl apply -f $PKG/manifests/netris-controller/mariadb-operator-crds.yaml
 
 2. Namespace:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl apply -f manifests/netris-controller/ns.yaml
-
+     kubectl apply -f $PKG/manifests/netris-controller/ns.yaml
 
 3. Operator:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl apply -f manifests/netris-controller/mariadb-operator-hc.yaml
-
+     kubectl apply -f $PKG/manifests/netris-controller/mariadb-operator-hc.yaml
 
 4. Check status:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl get pods -n netris-controller
-
-Expected output:
-
-.. code-block:: shell
-
-  NAME                                                              READY   STATUS      RESTARTS   AGE
-  helm-install-netris-controller-ha-mariadb-operator-sgcn9          0/1     Completed   0          90s
-  netris-controller-ha-mariadb-operator-6d49f86bd6-dlf6j            1/1     Running     0          88s
-  netris-controller-ha-mariadb-operator-6d49f86bd6-gqz45            1/1     Running     0          88s
-  netris-controller-ha-mariadb-operator-6d49f86bd6-lqjhx            1/1     Running     0          89s
-  netris-controller-ha-mariadb-operator-cert-controller-79c42dcqh   1/1     Running     0          87s
-  netris-controller-ha-mariadb-operator-cert-controller-79c44v4tv   1/1     Running     0          89s
-  netris-controller-ha-mariadb-operator-cert-controller-79c4q9l2g   1/1     Running     0          87s
-  netris-controller-ha-mariadb-operator-webhook-9b6dcd979-2jtr6     1/1     Running     0          88s
-  netris-controller-ha-mariadb-operator-webhook-9b6dcd979-56pxp     1/1     Running     0          89s
-  netris-controller-ha-mariadb-operator-webhook-9b6dcd979-cz5cs     1/1     Running     0          88s
-
-
-Wait until all pods are ready and in a running or completed state.
-
-
-9.2 Install Netris Controller
-"""""""""""""""""""""""""""""
-
-1. **Helm chart** manifest:
-
-.. code-block:: shell
-
-  ./netris install
-
-
-2. Wait 5–10 minutes for all pods to initialize.
-
-3. Check:
-
-.. code-block:: shell
-
-  kubectl get pods -n netris-controller
-
-Look for multiple pods in Running and Completed states (e.g., mariadb, mongodb, redis, web-service, "initdb" jobs, etc.).
+     kubectl get pods -n netris-controller
 
 .. dropdown:: Expected output
 
   .. code-block:: shell
 
       NAME                                                              READY   STATUS      RESTARTS   AGE
-      helm-install-netris-controller-ha-mariadb-operator-sgcn9          0/1     Completed   0          4m45s
-      helm-install-netris-controller-ha-r7brz                           0/1     Completed   0          116s
-      netris-controller-ha-equinix-metal-agent-74fc8647b5-6wcck         1/1     Running     0          110s
-      netris-controller-ha-graphite-0                                   1/1     Running     0          112s
-      netris-controller-ha-graphite-1                                   1/1     Running     0          99s
-      netris-controller-ha-graphite-2                                   1/1     Running     0          85s
-      netris-controller-ha-grpc-5f88c9649b-b6csb                        1/1     Running     0          106s
-      netris-controller-ha-grpc-5f88c9649b-jrvbl                        1/1     Running     0          108s
-      netris-controller-ha-grpc-5f88c9649b-pdzdw                        1/1     Running     0          106s
-      netris-controller-ha-mariadb-0                                    1/1     Running     0          82s
-      netris-controller-ha-mariadb-1                                    1/1     Running     0          82s
-      netris-controller-ha-mariadb-2                                    1/1     Running     0          82s
-      netris-controller-ha-mariadb-ha-0                                 1/1     Running     0          111s
-      netris-controller-ha-mariadb-ha-1                                 1/1     Running     0          109s
-      netris-controller-ha-mariadb-ha-2                                 1/1     Running     0          109s
-      netris-controller-ha-mariadb-operator-6d49f86bd6-dlf6j            1/1     Running     0          4m43s
-      netris-controller-ha-mariadb-operator-6d49f86bd6-gqz45            1/1     Running     0          4m43s
-      netris-controller-ha-mariadb-operator-6d49f86bd6-lqjhx            1/1     Running     0          4m44s
-      netris-controller-ha-mariadb-operator-cert-controller-79c42dcqh   1/1     Running     0          4m42s
-      netris-controller-ha-mariadb-operator-cert-controller-79c44v4tv   1/1     Running     0          4m44s
-      netris-controller-ha-mariadb-operator-cert-controller-79c4q9l2g   1/1     Running     0          4m42s
-      netris-controller-ha-mariadb-operator-webhook-9b6dcd979-2jtr6     1/1     Running     0          4m43s
-      netris-controller-ha-mariadb-operator-webhook-9b6dcd979-56pxp     1/1     Running     0          4m44s
-      netris-controller-ha-mariadb-operator-webhook-9b6dcd979-cz5cs     1/1     Running     0          4m43s
-      netris-controller-ha-mongodb-0                                    1/1     Running     0          112s
-      netris-controller-ha-mongodb-1                                    1/1     Running     0          96s
-      netris-controller-ha-mongodb-2                                    1/1     Running     0          81s
-      netris-controller-ha-phoenixnap-bmc-agent-64c75f8598-hjvzj        1/1     Running     0          113s
-      netris-controller-ha-redis-node-0                                 2/2     Running     0          112s
-      netris-controller-ha-redis-node-1                                 2/2     Running     0          86s
-      netris-controller-ha-redis-node-2                                 2/2     Running     0          57s
-      netris-controller-ha-smtp-5f789dbb58-xr4cx                        1/1     Running     0          111s
-      netris-controller-ha-telescope-7696d94694-qrszj                   1/1     Running     0          112s
-      netris-controller-ha-telescope-notifier-7b59777b8-wp89p           1/1     Running     0          107s
-      netris-controller-ha-web-service-backend-67999c5699-bdcp8         1/1     Running     0          111s
-      netris-controller-ha-web-service-backend-67999c5699-gbwr4         1/1     Running     0          107s
-      netris-controller-ha-web-service-backend-67999c5699-h5hgb         1/1     Running     0          107s
-      netris-controller-ha-web-service-frontend-74d978fd67-9ptvj        1/1     Running     0          108s
-      netris-controller-ha-web-service-frontend-74d978fd67-dtbpn        1/1     Running     0          105s
-      netris-controller-ha-web-service-frontend-74d978fd67-jnbqr        1/1     Running     0          105s
-      netris-controller-ha-web-session-generator-fc4c64597-dlssj        1/1     Running     0          108s
-      netris-controller-ha-web-session-generator-fc4c64597-g2ghs        1/1     Running     0          113s
-      netris-controller-ha-web-session-generator-fc4c64597-rbf2s        1/1     Running     0          109s
-      netris-controller-initdb-00-xcaas-ssbtq                           0/1     Completed   0          78s
-      netris-controller-initdb-01-tenants-crjzg                         0/1     Completed   0          73s
-      netris-controller-initdb-01-users-79phr                           0/1     Completed   0          68s
-      netris-controller-initdb-02-permissions-sxhj4                     0/1     Completed   0          63s
-      netris-controller-initdb-02-port-5m9kg                            0/1     Completed   0          63s
-      netris-controller-initdb-02-vpc-j65lp                             0/1     Completed   0          63s
-      netris-controller-initdb-03-global-settings-2d5lk                 0/1     Completed   0          63s
-      netris-controller-initdb-04-currency-srpwl                        0/1     Completed   0          63s
-      netris-controller-initdb-04-whitelist-mmtsj                       0/1     Completed   0          63s
-      netris-controller-initdb-05-auth-schemes-fqrxf                    0/1     Completed   0          63s
-      netris-controller-initdb-05-supported-platforms-wfht4             0/1     Completed   0          63s
-      netris-controller-initdb-06-mon-thresholds-z4pw8                  0/1     Completed   0          63s
-      netris-controller-initdb-06-nos-list-cdhwj                        0/1     Completed   0          63s
-      netris-controller-initdb-07-inventory-profiles-9hkgp              0/1     Completed   0          63s
-      netris-controller-initdb-07-vpn-scores-sgv6n                      0/1     Completed   0          63s
-      netris-controller-initdb-09-dhcp-option-set-jq7wl                 0/1     Completed   0          58s
+      helm-install-netris-controller-ha-mariadb-operator-sgcn9          0/1     Completed   0          90s
+      netris-controller-ha-mariadb-operator-6d49f86bd6-dlf6j            1/1     Running     0          88s
+      netris-controller-ha-mariadb-operator-6d49f86bd6-gqz45            1/1     Running     0          88s
+      netris-controller-ha-mariadb-operator-6d49f86bd6-lqjhx            1/1     Running     0          89s
+      netris-controller-ha-mariadb-operator-cert-controller-79c42dcqh   1/1     Running     0          87s
+      netris-controller-ha-mariadb-operator-cert-controller-79c44v4tv   1/1     Running     0          89s
+      netris-controller-ha-mariadb-operator-cert-controller-79c4q9l2g   1/1     Running     0          87s
+      netris-controller-ha-mariadb-operator-webhook-9b6dcd979-2jtr6     1/1     Running     0          88s
+      netris-controller-ha-mariadb-operator-webhook-9b6dcd979-56pxp     1/1     Running     0          89s
+      netris-controller-ha-mariadb-operator-webhook-9b6dcd979-cz5cs     1/1     Running     0          88s
+
+Wait until all pods are ready and in a running or completed state.
+
+
+7.2 Install Netris Controller
+"""""""""""""""""""""""""""""
+
+.. note::
+
+   **Reinstalling to restore a backup?** Apply the KMS master key from the backup **before** running ``./netris install``. See :doc:`Netris Controller Maintenance, Backup and Restore <controller-maintenance-backups>`, Restore step 2.
+
+1. On the **first node**, from the package folder (``netris-controller-ha-v4.x.x/``), run the installer:
+
+   .. code-block:: shell
+
+     cd $PKG
+     ./netris install
+
+2. Wait 5–10 minutes for all pods to initialize.
+3. Check:
+
+   .. code-block:: shell
+
+     kubectl get pods -n netris-controller
+
+Look for multiple pods in Running and Completed states (e.g., mariadb, mongodb, redis, nats, seaweedfs, victoriametrics, web-service, etc.).
+
+.. dropdown:: Expected output (about 6 minutes after ./netris install)
+
+  .. code-block:: shell
+
+      NAME                                                              READY   STATUS      RESTARTS        AGE
+      helm-install-netris-controller-ha-mariadb-operator-l9lpt          0/1     Completed   0               13m
+      helm-install-netris-controller-ha-qpxk2                           0/1     Completed   0               6m38s
+      netris-controller-ha-controller-ip-discovery-5l8m8                1/1     Running     0               6m18s
+      netris-controller-ha-controller-ip-discovery-7bw7l                1/1     Running     0               6m18s
+      netris-controller-ha-controller-ip-discovery-94bc4                1/1     Running     0               6m18s
+      netris-controller-ha-grpc-bf79ffcd4-9bddt                         1/1     Running     0               6m18s
+      netris-controller-ha-grpc-bf79ffcd4-ms8mz                         1/1     Running     0               6m18s
+      netris-controller-ha-grpc-bf79ffcd4-swvz5                         1/1     Running     0               6m18s
+      netris-controller-ha-kms-58bdc7cdd-vtz8k                          1/1     Running     0               6m18s
+      netris-controller-ha-mariadb-0                                    1/1     Running     0               5m17s
+      netris-controller-ha-mariadb-1                                    1/1     Running     0               5m17s
+      netris-controller-ha-mariadb-2                                    1/1     Running     0               5m17s
+      netris-controller-ha-mariadb-ha-0                                 2/2     Running     0               6m15s
+      netris-controller-ha-mariadb-ha-1                                 2/2     Running     0               6m14s
+      netris-controller-ha-mariadb-ha-2                                 2/2     Running     0               6m14s
+      netris-controller-ha-mariadb-operator-756fd85d9-5n4rg             1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-756fd85d9-ltx54             1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-756fd85d9-z7hnd             1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-cert-controller-756dvqncd   1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-cert-controller-756dx4rzx   1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-cert-controller-756dz6zst   1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-webhook-5d586d6c8d-4l74m    1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-webhook-5d586d6c8d-5ktc9    1/1     Running     0               13m
+      netris-controller-ha-mariadb-operator-webhook-5d586d6c8d-lcgcv    1/1     Running     0               13m
+      netris-controller-ha-migration-install-dwzzp                      0/1     Completed   0               6m17s
+      netris-controller-ha-mongodb-0                                    1/1     Running     0               6m18s
+      netris-controller-ha-mongodb-1                                    1/1     Running     0               5m47s
+      netris-controller-ha-mongodb-2                                    1/1     Running     0               5m20s
+      netris-controller-ha-nats-0                                       2/2     Running     0               6m18s
+      netris-controller-ha-nats-1                                       2/2     Running     0               6m18s
+      netris-controller-ha-nats-2                                       2/2     Running     0               6m18s
+      netris-controller-ha-nats-box-85d7d6676f-nms6v                    1/1     Running     0               6m18s
+      netris-controller-ha-radius-agent-fd57f8fd6-cq5g4                 1/1     Running     0               6m18s
+      netris-controller-ha-radius-agent-fd57f8fd6-w92m7                 1/1     Running     0               6m18s
+      netris-controller-ha-radius-agent-fd57f8fd6-zlgm8                 1/1     Running     0               6m17s
+      netris-controller-ha-redis-node-0                                 2/2     Running     0               6m17s
+      netris-controller-ha-redis-node-1                                 2/2     Running     0               5m44s
+      netris-controller-ha-redis-node-2                                 2/2     Running     0               5m18s
+      netris-controller-ha-seaweedfs-admin-0                            1/1     Running     0               6m17s
+      netris-controller-ha-seaweedfs-filer-0                            1/1     Running     0               6m17s
+      netris-controller-ha-seaweedfs-filer-1                            1/1     Running     0               6m17s
+      netris-controller-ha-seaweedfs-filer-2                            1/1     Running     0               6m17s
+      netris-controller-ha-seaweedfs-master-0                           1/1     Running     0               6m17s
+      netris-controller-ha-seaweedfs-master-1                           1/1     Running     0               6m16s
+      netris-controller-ha-seaweedfs-master-2                           1/1     Running     0               6m16s
+      netris-controller-ha-seaweedfs-s3-544d5c47f4-kkx9w                1/1     Running     0               6m18s
+      netris-controller-ha-seaweedfs-s3-544d5c47f4-l9vb4                1/1     Running     0               6m18s
+      netris-controller-ha-seaweedfs-s3-544d5c47f4-mxffk                1/1     Running     0               6m18s
+      netris-controller-ha-seaweedfs-volume-0                           1/1     Running     0               6m17s
+      netris-controller-ha-seaweedfs-volume-1                           1/1     Running     0               6m16s
+      netris-controller-ha-seaweedfs-volume-2                           1/1     Running     0               6m16s
+      netris-controller-ha-seaweedfs-worker-576645f78f-s7jzs            1/1     Running     0               6m18s
+      netris-controller-ha-self-monitoring-6bc57f7c5f-d5l9m             1/1     Running     0               6m17s
+      netris-controller-ha-self-monitoring-6bc57f7c5f-n5b69             1/1     Running     0               6m17s
+      netris-controller-ha-self-monitoring-6bc57f7c5f-qzfxr             1/1     Running     0               6m17s
+      netris-controller-ha-self-monitoring-ha-56c97c578d-cjpgv          1/1     Running     0               6m18s
+      netris-controller-ha-smtp-5f789dbb58-ckd2z                        1/1     Running     0               6m18s
+      netris-controller-ha-telescope-845cd665b5-c8wg7                   1/1     Running     0               6m16s
+      netris-controller-ha-telescope-845cd665b5-hb4nk                   1/1     Running     0               6m16s
+      netris-controller-ha-telescope-845cd665b5-sgjp8                   1/1     Running     0               6m17s
+      netris-controller-ha-telescope-notifier-848b9c9675-n5vpk          1/1     Running     2 (4m28s ago)   6m17s
+      netris-controller-ha-vmc-vminsert-775dd67f49-b6srp                1/1     Running     0               6m18s
+      netris-controller-ha-vmc-vminsert-775dd67f49-g7ntt                1/1     Running     0               6m18s
+      netris-controller-ha-vmc-vminsert-775dd67f49-tkv6l                1/1     Running     0               6m18s
+      netris-controller-ha-vmc-vmselect-0                               1/1     Running     0               6m16s
+      netris-controller-ha-vmc-vmselect-1                               1/1     Running     0               5m48s
+      netris-controller-ha-vmc-vmselect-2                               1/1     Running     0               5m38s
+      netris-controller-ha-vmc-vmstorage-0                              1/1     Running     0               6m16s
+      netris-controller-ha-vmc-vmstorage-1                              1/1     Running     0               5m41s
+      netris-controller-ha-vmc-vmstorage-2                              1/1     Running     0               5m21s
+      netris-controller-ha-web-service-backend-694498cff7-c8w6t         1/1     Running     0               6m16s
+      netris-controller-ha-web-service-backend-694498cff7-k2cvg         1/1     Running     0               6m16s
+      netris-controller-ha-web-service-backend-694498cff7-rg85w         1/1     Running     0               6m17s
+      netris-controller-ha-web-service-frontend-68ccd8d486-6njm5        1/1     Running     0               6m17s
+      netris-controller-ha-web-service-frontend-68ccd8d486-h6qgx        1/1     Running     0               6m16s
+      netris-controller-ha-web-service-frontend-68ccd8d486-nb5l6        1/1     Running     0               6m16s
+      netris-controller-ha-web-session-generator-6c6b4d8d44-69g4w       1/1     Running     0               6m16s
+      netris-controller-ha-web-session-generator-6c6b4d8d44-b8zqc       1/1     Running     0               6m16s
+      netris-controller-ha-web-session-generator-6c6b4d8d44-l6x68       1/1     Running     2 (4m29s ago)   6m16s
 
 
 .. _install-local-repo:
 
-10. Set Up the Local Netris Repository
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+8. Set Up the Local Netris Repository
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The Netris Local Repository is essential for environments where switches, softgates, or other infrastructure devices don't have direct internet access. By setting up a local repository, you ensure that these devices can still download necessary packages and updates through a local APT repository
+The Netris Local Repository is essential for environments where switches, SoftGates, or other infrastructure devices don't have direct internet access. By setting up a local repository, you ensure that these devices can still download necessary packages and updates through a local APT repository
 
-1. Deploy local repo manifests:
+1. On the **first node**, deploy the local repo manifests:
 
-.. code-block:: shell
+   .. code-block:: shell
 
-  kubectl apply -f manifests/netris-controller/local-repo.yaml
+     kubectl apply -f $PKG/manifests/netris-controller/local-repo.yaml
+
+2. On the **first node**, confirm the pods are running:
+
+   .. code-block:: shell
+
+     kubectl -n netris-controller get pods -l app.kubernetes.io/instance=netris-local-repo
+
+   The pods start one at a time. After about two minutes there should be three, all ``1/1 Running``, one per node.
+
+   .. dropdown:: Expected output
+
+     .. code-block:: shell
+
+         NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+         netris-local-repo-nginx-0   1/1     Running   0          91s   10.42.1.48   ctl-ha-node2        <none>           <none>
+         netris-local-repo-nginx-1   1/1     Running   0          76s   10.42.2.48   ctl-ha-node3        <none>           <none>
+         netris-local-repo-nginx-2   1/1     Running   0          62s   10.42.0.54   ctl-ha-node1        <none>           <none>
+
+     (Output with ``-o wide`` added, to show the node of each pod.)
+
+3. Wait until all three local repository pods are ``1/1 Running``. Then run these two commands on **all three nodes**, from the package folder (``netris-controller-ha-v4.x.x/``):
+
+   .. code-block:: shell
+
+     export PVC_PATH=$(kubectl get pv $(kubectl get pvc staticsite-$(kubectl -nnetris-controller get pod -l app.kubernetes.io/instance=netris-local-repo --field-selector spec.nodeName=$(hostname | tr '[:upper:]' '[:lower:]') --no-headers -o custom-columns=":metadata.name") -n netris-controller -o jsonpath="{.spec.volumeName}") -o jsonpath="{.spec.local.path}")
+     sudo cp -r $PKG/files/repo ${PVC_PATH}
+
+   Then, on **all three nodes**, check that the files are in place:
+
+   .. code-block:: shell
+
+     ls ${PVC_PATH}/repo
+
+   .. dropdown:: Expected output
+
+     .. code-block:: shell
+
+         dellsonic
+         dists
+         index.html
+         isos
+         kea-dhcp4.conf
+         keyring.gpg
+         migrate2ifupdown
+         netris-controller-squid.yaml
+         pool
+         pubkey.gpg
+         ...
 
 
-2. Confirm the pods are running:
-
-.. code-block:: shell
-
-  kubectl -n netris-controller get pods -l app.kubernetes.io/instance=netris-local-repo
-
-
-3. On **all three nodes**, copy the repository files into the Persistent Volume:
-
-.. code-block:: shell
-
-  export PVC_PATH=$(kubectl get pv $(kubectl get pvc staticsite-$(kubectl -nnetris-controller get pod -l app.kubernetes.io/instance=netris-local-repo --field-selector spec.nodeName=$(hostname | tr '[:upper:]' '[:lower:]') --no-headers -o custom-columns=":metadata.name") -n netris-controller -o jsonpath="{.spec.volumeName}") -o jsonpath="{.spec.local.path}")
-
-  sudo cp -r files/repo ${PVC_PATH}
-
-
-
-11. Validate Your Deployment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9. Validate Your Deployment
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - **Access the Netris Controller** via https://192.168.0.50 (or your assigned FQDN).
-- **Confirm all services** (web service, GRPC, Redis, DBs) are running:
+- **Confirm all services** (web service, GRPC, Redis, DBs) are running. On the **first node**:
 
-.. code-block:: shell
+  .. code-block:: shell
 
-  kubectl -n netris-controller get pods
+    kubectl -n netris-controller get pods
 
+  All pods should be ``Running`` or ``Completed``, as in the expected output of step 7.2.
 
-- **Check cluster health**:
+- **Check cluster health**. On the **first node**:
 
-.. code-block:: shell
+  .. code-block:: shell
 
-  kubectl get pods -A
-  kubectl get nodes
+    kubectl get pods -A
+    kubectl get nodes
 
+  .. dropdown:: Expected output of kubectl get nodes
+
+    .. code-block:: shell
+
+        NAME           STATUS   ROLES                       AGE   VERSION
+        ctl-ha-node1   Ready    control-plane,etcd,master   20h   v1.31.5+k3s1
+        ctl-ha-node2   Ready    control-plane,etcd,master   75m   v1.31.5+k3s1
+        ctl-ha-node3   Ready    control-plane,etcd,master   72m   v1.31.5+k3s1
 
 All nodes should be Ready; all pods should be Running or Completed.
 
-
-**Congratulations!** You have successfully deployed a **highly available, air-gapped** Netris Controller on a three-node K3S cluster.
+The Netris Controller is now running as a **highly available, air-gapped** deployment on a three-node K3S cluster.
 
 
 After Installation
