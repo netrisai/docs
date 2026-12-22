@@ -64,7 +64,7 @@
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta content="Netris Controller Maintenance and Backups" name="description" />
+<meta content="Netris Controller Maintenance, Backup and Restore" name="description" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-152905529-2"></script>
@@ -76,7 +76,7 @@
     </script>
     
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Netris Controller Maintenance and Backups &mdash; Netris Documentation</title>
+  <title>Netris Controller Maintenance, Backup and Restore &mdash; Netris Documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -227,16 +227,14 @@
 <li class="toctree-l3"><a class="reference internal" href="controller-k3s-air-gap-ha.html#obtain-the-installation-file">Obtain the Installation File</a></li>
 <li class="toctree-l3"><a class="reference internal" href="controller-k3s-air-gap-ha.html#steps-to-install">Steps to Install</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#preparing-each-node">1. Preparing Each Node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#install-k3s-on-all-nodes">2. Install K3S on All Nodes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#import-necessary-container-images">3. Import Necessary Container Images</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#configure-kube-vip-for-kubeapi-high-availability">4. Configure kube-vip for KubeAPI High Availability</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#add-helm-chart-packages-to-k3s">5. Add Helm Chart Packages to K3S</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#verify-and-scale-core-k3s-components">6. Verify and Scale Core K3S Components</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#deploy-kube-vip-cloud-controller">7. Deploy Kube-VIP Cloud Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#deploy-north-south-controller-vip-optional">8. Deploy North-South controller VIP (optional)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#deploy-the-netris-controller">9. Deploy the Netris Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#set-up-the-local-netris-repository">10. Set Up the Local Netris Repository</a></li>
-<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#validate-your-deployment">11. Validate Your Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#install-k3s-and-kube-vip">2. Install K3s and kube-vip</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#add-helm-chart-packages-to-k3s">3. Add Helm Chart Packages to K3S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#verify-and-scale-core-k3s-components">4. Verify and Scale Core K3S Components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#deploy-kube-vip-cloud-controller">5. Deploy Kube-VIP Cloud Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#deploy-north-south-controller-vip-optional">6. Deploy North-South controller VIP (optional)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#deploy-the-netris-controller">7. Deploy the Netris Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#set-up-the-local-netris-repository">8. Set Up the Local Netris Repository</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-k3s-air-gap-ha.html#validate-your-deployment">9. Validate Your Deployment</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="controller-k3s-air-gap-ha.html#after-installation">After Installation</a></li>
@@ -261,24 +259,21 @@
 <li class="toctree-l3"><a class="reference internal" href="controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Netris Controller Maintenance and Backups</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Netris Controller Maintenance, Backup and Restore</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#maintenance-procedures">Maintenance Procedures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#node-maintenance-best-practices">Node Maintenance Best Practices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#verifying-mariadb-cluster-health">Verifying MariaDB Cluster Health</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#maintenance-best-practices">Maintenance Best Practices</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#mariadb-automatic-backups-locate-verify-and-restore">MariaDB automatic backups: locate, verify, and restore</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#locate-the-backup-directory-on-each-controller-node">Locate the backup directory on each controller node</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#copy-the-backup-file-to-your-home-directory">Copy the backup file to your home directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#verify-the-backup-file-integrity">Verify the backup file integrity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#verify-mariadb-cluster-readiness-before-restore">Verify MariaDB cluster readiness before restore</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#copy-the-backup-file-into-a-mariadb-pod">Copy the backup file into a MariaDB pod</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#restore-the-backup">Restore the backup</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#take-a-manual-backup">Take a manual backup</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#backups-what-to-back-up">Backups: what to back up</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#automatic-backups">Automatic backups</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#take-a-full-backup">Take a full backup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rebuild-or-move-a-controller">Rebuild or move a controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#restore">Restore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="ztp.html">Zero Touch Provisioning (ZTP)</a><ul>
@@ -1312,7 +1307,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="installation.html">Controller Installation</a></li>
-      <li class="breadcrumb-item active">Netris Controller Maintenance and Backups</li>
+      <li class="breadcrumb-item active">Netris Controller Maintenance, Backup and Restore</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/netrisai/docs/blob/master/installation/controller-maintenance-backups.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -1325,8 +1320,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="netris-controller-maintenance-and-backups">
-<h1>Netris Controller Maintenance and Backups<a class="headerlink" href="#netris-controller-maintenance-and-backups" title="Link to this heading"></a></h1>
+  <section id="netris-controller-maintenance-backup-and-restore">
+<h1>Netris Controller Maintenance, Backup and Restore<a class="headerlink" href="#netris-controller-maintenance-backup-and-restore" title="Link to this heading"></a></h1>
 <nav class="contents local" id="table-of-contents">
 <p class="topic-title">Table of Contents</p>
 <ul class="simple">
@@ -1342,21 +1337,18 @@
 <li><p><a class="reference internal" href="#maintenance-best-practices" id="id6">Maintenance Best Practices</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#mariadb-automatic-backups-locate-verify-and-restore" id="id7">MariaDB automatic backups: locate, verify, and restore</a></p>
+<li><p><a class="reference internal" href="#backups-what-to-back-up" id="id7">Backups: what to back up</a></p>
 <ul>
-<li><p><a class="reference internal" href="#locate-the-backup-directory-on-each-controller-node" id="id8">Locate the backup directory on each controller node</a></p></li>
-<li><p><a class="reference internal" href="#copy-the-backup-file-to-your-home-directory" id="id9">Copy the backup file to your home directory</a></p></li>
-<li><p><a class="reference internal" href="#verify-the-backup-file-integrity" id="id10">Verify the backup file integrity</a></p></li>
-<li><p><a class="reference internal" href="#verify-mariadb-cluster-readiness-before-restore" id="id11">Verify MariaDB cluster readiness before restore</a></p></li>
-<li><p><a class="reference internal" href="#copy-the-backup-file-into-a-mariadb-pod" id="id12">Copy the backup file into a MariaDB pod</a></p></li>
-<li><p><a class="reference internal" href="#restore-the-backup" id="id13">Restore the backup</a></p></li>
-<li><p><a class="reference internal" href="#take-a-manual-backup" id="id14">Take a manual backup</a></p></li>
-<li><p><a class="reference internal" href="#summary" id="id15">Summary</a></p></li>
+<li><p><a class="reference internal" href="#automatic-backups" id="id8">Automatic backups</a></p></li>
 </ul>
 </li>
+<li><p><a class="reference internal" href="#take-a-full-backup" id="id9">Take a full backup</a></p></li>
+<li><p><a class="reference internal" href="#rebuild-or-move-a-controller" id="id10">Rebuild or move a controller</a></p></li>
+<li><p><a class="reference internal" href="#restore" id="id11">Restore</a></p></li>
+<li><p><a class="reference internal" href="#summary" id="id12">Summary</a></p></li>
 </ul>
 </nav>
-<p>This page covers day-2 operation of an HA Netris Controller: taking nodes down for maintenance safely, and locating, verifying, and restoring MariaDB backups. To install a new controller, see <a class="reference internal" href="controller-k3s-air-gap-ha.html"><span class="doc">Installing HA Netris Controller in Air-Gapped Environments</span></a>. To upgrade an existing one, see <a class="reference internal" href="controller-ha-upgrade.html"><span class="doc">Upgrading the HA Netris Controller</span></a>.</p>
+<p>This page covers day-2 operation of an HA Netris Controller: taking nodes down for maintenance safely, and backing up and restoring the controller: the MariaDB and MongoDB databases and the KMS master key. To install a new controller, see <a class="reference internal" href="controller-k3s-air-gap-ha.html"><span class="doc">Installing HA Netris Controller in Air-Gapped Environments</span></a>. To upgrade an existing one, see <a class="reference internal" href="controller-ha-upgrade.html"><span class="doc">Upgrading the HA Netris Controller</span></a>.</p>
 <section id="maintenance-procedures">
 <h2><a class="toc-backref" href="#id1" role="doc-backlink">Maintenance Procedures</a><a class="headerlink" href="#maintenance-procedures" title="Link to this heading"></a></h2>
 <p>Proper maintenance procedures are critical for ensuring the continued stability and availability of your Netris Controller HA deployment. Improper shutdown or maintenance sequences can lead to database cluster inconsistencies, particularly with MariaDB, potentially resulting in service disruptions or data corruption.</p>
@@ -1373,7 +1365,7 @@
 <p>Note the PRIMARY column output (e.g., <code class="docutils literal notranslate"><span class="pre">netris-controller-ha-mariadb-ha-0</span></code>)</p>
 </li>
 <li><p><strong>Find which physical node is hosting the primary MariaDB</strong>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>netris-controller-ha-mariadb-ha-0<span class="w"> </span>-o<span class="w"> </span>wide
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>&lt;primary-pod-name&gt;<span class="w"> </span>-o<span class="w"> </span>wide
 </pre></div>
 </div>
 <p>Note the NODE column (e.g., <code class="docutils literal notranslate"><span class="pre">ctl-ha-node1</span></code>)</p>
@@ -1451,19 +1443,20 @@ kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<sp
 </li>
 <li><p><strong>Safe node shutdown sequence</strong>:</p>
 <ol class="loweralpha">
-<li><p><strong>Shutdown secondary/replica nodes first</strong>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For each non-primary node</span>
-kubectl<span class="w"> </span>cordon<span class="w"> </span>&lt;non-primary-node&gt;
+<li><p><strong>Shutdown secondary/replica nodes first</strong>. For each non-primary node, drain it from any node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>cordon<span class="w"> </span>&lt;non-primary-node&gt;
 kubectl<span class="w"> </span>drain<span class="w"> </span>&lt;non-primary-node&gt;<span class="w"> </span>--ignore-daemonsets<span class="w"> </span>--delete-emptydir-data
-<span class="c1"># Wait at least 1 minute before shutting down or proceeding to next node</span>
-sudo<span class="w"> </span>shutdown<span class="w"> </span>-h<span class="w"> </span>now<span class="w">  </span><span class="c1"># Only on the drained node</span>
+</pre></div>
+</div>
+<p>Wait at least 1 minute. Then, on the <strong>drained node only</strong>, shut it down before moving to the next node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>shutdown<span class="w"> </span>-h<span class="w"> </span>now
 </pre></div>
 </div>
 </li>
-<li><p><strong>Shutdown the primary node last</strong>:</p>
+<li><p><strong>Shutdown the primary node last</strong>. Run the shutdown on the <strong>primary node only</strong>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>cordon<span class="w"> </span>&lt;primary-node&gt;
 kubectl<span class="w"> </span>drain<span class="w"> </span>&lt;primary-node&gt;<span class="w"> </span>--ignore-daemonsets<span class="w"> </span>--delete-emptydir-data
-sudo<span class="w"> </span>shutdown<span class="w"> </span>-h<span class="w"> </span>now<span class="w">  </span><span class="c1"># Only on the primary node</span>
+sudo<span class="w"> </span>shutdown<span class="w"> </span>-h<span class="w"> </span>now
 </pre></div>
 </div>
 </li>
@@ -1490,8 +1483,7 @@ kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<sp
 </li>
 <li><p><strong>Rebalance pods across all nodes</strong>:</p>
 <p>After all nodes are back online and uncordoned, restart all deployments to ensure even pod distribution:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will restart all deployments in netris-controller namespace</span>
-kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment
 </pre></div>
 </div>
 <p>Wait for all pods to restart and reach Running state:</p>
@@ -1543,117 +1535,377 @@ kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>rollou
 </ol>
 </section>
 </section>
-<section id="mariadb-automatic-backups-locate-verify-and-restore">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">MariaDB automatic backups: locate, verify, and restore</a><a class="headerlink" href="#mariadb-automatic-backups-locate-verify-and-restore" title="Link to this heading"></a></h2>
-<p>The Netris Controller automatically creates MariaDB backups every 12 hours.</p>
-<p>These backups are stored locally on each controller node.</p>
+<section id="backups-what-to-back-up">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Backups: what to back up</a><a class="headerlink" href="#backups-what-to-back-up" title="Link to this heading"></a></h2>
+<p>A complete controller backup has three parts. Take them together, keep them together, and restore them together:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 55.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>What it holds</p></th>
+<th class="head"><p>Automatic backup</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MariaDB, database <code class="docutils literal notranslate"><span class="pre">netris</span></code></p></td>
+<td><p>The controller’s settings and objects: users, tenants, VPCs, Dynamic VPC Groups and so on. Some fields hold secrets sealed by KMS (for example RADIUS passwords of Dynamic VPC Groups), stored as <code class="docutils literal notranslate"><span class="pre">kms.v1.</span></code> envelopes.</p></td>
+<td><p>Yes, every 12 hours</p></td>
+</tr>
+<tr class="row-odd"><td><p>MongoDB, database <code class="docutils literal notranslate"><span class="pre">netris</span></code></p></td>
+<td><p>Audit log, hardware alarms and the KMS keyring (collection <code class="docutils literal notranslate"><span class="pre">kms_keyring</span></code>): the keys that seal and open those secrets.</p></td>
+<td><p>Yes, every 12 hours</p></td>
+</tr>
+<tr class="row-even"><td><p>KMS master key, secret <code class="docutils literal notranslate"><span class="pre">netris-controller-ha-kms-master-key</span></code></p></td>
+<td><p>The key that encrypts the keyring.</p></td>
+<td><p>No: back it up yourself</p></td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Because backups are stored on local disks, copy them to an external and secure location such as object storage, NFS, or a backup server for disaster recovery.</p>
+<p><strong>The three parts only work together.</strong> The keyring cannot be opened without the master key it was encrypted with, and the secrets in MariaDB cannot be opened without the keyring. KMS adds a new key to the keyring every day and keeps the old ones, so take the MongoDB backup at the same time as the MariaDB backup or after it, never before. A new installation generates a new master key unless the old one is restored first (see <em>Restore</em>).</p>
 </div>
-<section id="locate-the-backup-directory-on-each-controller-node">
-<h3><a class="toc-backref" href="#id8" role="doc-backlink">Locate the backup directory on each controller node</a><a class="headerlink" href="#locate-the-backup-directory-on-each-controller-node" title="Link to this heading"></a></h3>
-<p>Each controller node stores a MariaDB backup locally.</p>
-<p>Run the following command locally on each controller node. It detects and exports the backup directory path for the current node only:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">BACKUP_PATH</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pv<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{.metadata.name}{"|"}{.spec.nodeAffinity.required.nodeSelectorTerms[0].matchExpressions[0].values[0]}{"|"}{.spec.local.path}{"\n"}{end}'</span><span class="w"> </span><span class="se">\</span>
-<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>netris-controller-ha-mariadb-backup<span class="w"> </span><span class="se">\</span>
-<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"|</span><span class="k">$(</span>hostname<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'[:upper:]'</span><span class="w"> </span><span class="s1">'[:lower:]'</span><span class="k">)</span><span class="s2">|"</span><span class="w"> </span><span class="se">\</span>
-<span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="s1">'|'</span><span class="w"> </span>-f3<span class="k">)</span>
+<p>The certificates (KMS, NATS, <code class="docutils literal notranslate"><span class="pre">spiffe-root-ca</span></code>) do not need a backup: a new installation creates its own, and restored data works with them.</p>
+<section id="automatic-backups">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Automatic backups</a><a class="headerlink" href="#automatic-backups" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>MariaDB:</strong> the MariaDB operator takes a backup every 12 hours into three volumes (<code class="docutils literal notranslate"><span class="pre">netris-controller-ha-mariadb-backup1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>) and into the controller’s own SeaweedFS object store (<code class="docutils literal notranslate"><span class="pre">mariadb-backup-s3</span></code>).</p></li>
+<li><p><strong>MongoDB:</strong> the CronJobs <code class="docutils literal notranslate"><span class="pre">netris-controller-ha-mongodb-backup-0</span></code>, <code class="docutils literal notranslate"><span class="pre">-1</span></code> and <code class="docutils literal notranslate"><span class="pre">-2</span></code>, one per node, run <code class="docutils literal notranslate"><span class="pre">mongodump</span> <span class="pre">--archive</span> <span class="pre">--gzip</span></code> every 12 hours and delete their backups older than 10 days.</p></li>
+</ul>
+<p>Check that they run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>get<span class="w"> </span>backups
+kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>get<span class="w"> </span>cronjob<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>mongodb-backup
 </pre></div>
 </div>
-<p>Example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@ctl-ha-node1:~$<span class="w"> </span>sudo<span class="w"> </span>ls<span class="w"> </span>-al<span class="w"> </span><span class="nv">$BACKUP_PATH</span>
-total<span class="w"> </span><span class="m">296</span>
-drwxrwsrwx<span class="w"> </span><span class="m">2</span><span class="w"> </span>root<span class="w">  </span><span class="m">999</span><span class="w">   </span><span class="m">4096</span><span class="w"> </span>Feb<span class="w">  </span><span class="m">3</span><span class="w"> </span><span class="m">07</span>:40<span class="w"> </span>.
-drwx------<span class="w"> </span><span class="m">9</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">   </span><span class="m">4096</span><span class="w"> </span>Feb<span class="w">  </span><span class="m">3</span><span class="w"> </span><span class="m">07</span>:40<span class="w"> </span>..
--rw-r--r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>lxd<span class="w">   </span><span class="m">999</span><span class="w">     </span><span class="m">39</span><span class="w"> </span>Feb<span class="w">  </span><span class="m">3</span><span class="w"> </span><span class="m">07</span>:40<span class="w"> </span><span class="m">0</span>-backup-target.txt
--rw-r--r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>lxd<span class="w">   </span><span class="m">999</span><span class="w"> </span><span class="m">289736</span><span class="w"> </span>Feb<span class="w">  </span><span class="m">3</span><span class="w"> </span><span class="m">07</span>:40<span class="w"> </span>backup.2026-02-03T07:40:03Z.sql
+<p>There should be four MariaDB backups and three MongoDB backup CronJobs. After a backup has run, <code class="docutils literal notranslate"><span class="pre">COMPLETE</span></code> shows <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">LAST</span> <span class="pre">SCHEDULE</span></code> shows when. On a new installation they show <code class="docutils literal notranslate"><span class="pre">False</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;none&gt;</span></code> until the first run.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output (new installation, before the first run)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                     </span>COMPLETE<span class="w">   </span>STATUS<span class="w">      </span>MARIADB<span class="w">                           </span>AGE
+netris-controller-ha-mariadb-backup-s3<span class="w">   </span>False<span class="w">      </span>Scheduled<span class="w">   </span>netris-controller-ha-mariadb-ha<span class="w">   </span>41m
+netris-controller-ha-mariadb-backup1<span class="w">     </span>False<span class="w">      </span>Scheduled<span class="w">   </span>netris-controller-ha-mariadb-ha<span class="w">   </span>41m
+netris-controller-ha-mariadb-backup2<span class="w">     </span>False<span class="w">      </span>Scheduled<span class="w">   </span>netris-controller-ha-mariadb-ha<span class="w">   </span>41m
+netris-controller-ha-mariadb-backup3<span class="w">     </span>False<span class="w">      </span>Scheduled<span class="w">   </span>netris-controller-ha-mariadb-ha<span class="w">   </span>41m
+netris-controller-ha-mongodb-backup-0<span class="w">    </span><span class="m">0</span><span class="w"> </span>*/12<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w">   </span>&lt;none&gt;<span class="w">     </span>False<span class="w">     </span><span class="m">0</span><span class="w">        </span>&lt;none&gt;<span class="w">          </span>41m
+netris-controller-ha-mongodb-backup-1<span class="w">    </span><span class="m">0</span><span class="w"> </span>*/12<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w">   </span>&lt;none&gt;<span class="w">     </span>False<span class="w">     </span><span class="m">0</span><span class="w">        </span>&lt;none&gt;<span class="w">          </span>41m
+netris-controller-ha-mongodb-backup-2<span class="w">    </span><span class="m">0</span><span class="w"> </span>*/12<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w">   </span>&lt;none&gt;<span class="w">     </span>False<span class="w">     </span><span class="m">0</span><span class="w">        </span>&lt;none&gt;<span class="w">          </span>41m
 </pre></div>
+</div>
+</div>
+</details><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>The automatic backups stay inside the cluster.</strong> The volumes are on the nodes’ own disks under <code class="docutils literal notranslate"><span class="pre">/var/lib/rancher/k3s/storage/</span></code>, and SeaweedFS runs in the cluster. Losing a node, or removing K3s from it, removes the backups on it. They do not include the KMS master key. For disaster recovery, take a full backup (below) and copy it to storage outside the cluster.</p>
 </div>
 </section>
-<section id="copy-the-backup-file-to-your-home-directory">
-<h3><a class="toc-backref" href="#id9" role="doc-backlink">Copy the backup file to your home directory</a><a class="headerlink" href="#copy-the-backup-file-to-your-home-directory" title="Link to this heading"></a></h3>
-<p>Choose the required backup file and copy it to your home directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span><span class="nv">$BACKUP_PATH</span>/backup.2026-02-03T07:40:03Z.sql<span class="w"> </span>~/backup.sql
-</pre></div>
-</div>
 </section>
-<section id="verify-the-backup-file-integrity">
-<h3><a class="toc-backref" href="#id10" role="doc-backlink">Verify the backup file integrity</a><a class="headerlink" href="#verify-the-backup-file-integrity" title="Link to this heading"></a></h3>
-<p>Before restoring a backup, verify that the dump completed successfully.</p>
-<p>The last line of the dump file must contain:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-- Dump completed on &lt;date&gt;
+<section id="take-a-full-backup">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Take a full backup</a><a class="headerlink" href="#take-a-full-backup" title="Link to this heading"></a></h2>
+<p>Run steps 1 to 6 on <strong>one controller node</strong> (for example the <strong>first node</strong>), as root. Step 7 copies the result off the nodes.</p>
+<ol class="arabic">
+<li><p>Create a folder only root can read. The backup holds the master key and the database contents.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NS</span><span class="o">=</span>netris-controller
+<span class="nv">BK</span><span class="o">=</span>/root/netris-backup-<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d-%H%M<span class="k">)</span><span class="p">;</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BK</span><span class="p">;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="nv">$BK</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$BK</span>
 </pre></div>
 </div>
-<p>Check the last line by running:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tail<span class="w"> </span>~/backup.sql
+</li>
+<li><p>Check MariaDB is ready and find the primary. <code class="docutils literal notranslate"><span class="pre">READY</span></code> must be <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>maxscale<span class="w"> </span>netris-controller-ha-mariadb
+<span class="nv">PRIMARY</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>maxscale<span class="w"> </span>netris-controller-ha-mariadb<span class="w"> </span>--no-headers<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $4}'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PRIMARY</span>
 </pre></div>
 </div>
-<p>Example output:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>--<span class="w"> </span>Dump<span class="w"> </span>completed<span class="w"> </span>on<span class="w"> </span><span class="m">2026</span>-02-03<span class="w">  </span><span class="m">7</span>:40:03
-</pre></div>
-</div>
-<div class="admonition caution">
-<p class="admonition-title">Caution</p>
-<p>If this line is missing, do not restore from this backup.</p>
-</div>
-</section>
-<section id="verify-mariadb-cluster-readiness-before-restore">
-<h3><a class="toc-backref" href="#id11" role="doc-backlink">Verify MariaDB cluster readiness before restore</a><a class="headerlink" href="#verify-mariadb-cluster-readiness-before-restore" title="Link to this heading"></a></h3>
-<p>Before restoring, confirm that the MariaDB cluster is in the <code class="docutils literal notranslate"><span class="pre">READY</span></code> state:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>get<span class="w"> </span>maxscale<span class="w"> </span>netris-controller-ha-mariadb
-</pre></div>
-</div>
-<p>Expected output:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                           </span>READY<span class="w">   </span>STATUS<span class="w">    </span>PRIMARY<span class="w">                             </span>AGE
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                           </span>READY<span class="w">   </span>STATUS<span class="w">    </span>PRIMARY<span class="w">                             </span>AGE
 netris-controller-ha-mariadb<span class="w">   </span>True<span class="w">    </span>Running<span class="w">   </span>netris-controller-ha-mariadb-ha-0<span class="w">   </span>66m
+netris-controller-ha-mariadb-ha-0
 </pre></div>
 </div>
-<p>Proceed only if <code class="docutils literal notranslate"><span class="pre">READY</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</div>
+</details></li>
+<li><p>Back up MariaDB. The last line must be <code class="docutils literal notranslate"><span class="pre">--</span> <span class="pre">Dump</span> <span class="pre">completed</span> <span class="pre">on</span> <span class="pre">&lt;date&gt;</span></code>; if it is not, take the dump again.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$PRIMARY</span><span class="w"> </span>-c<span class="w"> </span>mariadb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" --single-transaction --routines --triggers --databases netris'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$BK</span>/mariadb-netris.sql
+tail<span class="w"> </span>-1<span class="w"> </span><span class="nv">$BK</span>/mariadb-netris.sql
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>--<span class="w"> </span>Dump<span class="w"> </span>completed<span class="w"> </span>on<span class="w"> </span><span class="m">2026</span>-12-17<span class="w"> </span><span class="m">13</span>:03:40
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>Back up MongoDB, right after MariaDB. The first line finds the MongoDB primary; the dump is taken from it with the same <code class="docutils literal notranslate"><span class="pre">mongodump</span></code> the automatic backup runs. The password is read inside the pod and is not shown. The log lines are normal; it must end with <code class="docutils literal notranslate"><span class="pre">gzip</span> <span class="pre">OK</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MP</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>netris-controller-ha-mongodb-0<span class="w"> </span>-c<span class="w"> </span>mongodb<span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span>--quiet<span class="w"> </span>--eval<span class="w"> </span><span class="s1">'db.hello().primary'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d.<span class="w"> </span>-f1<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$MP</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$MP</span><span class="w"> </span>-c<span class="w"> </span>mongodb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongodump --host 127.0.0.1 -u "$MONGODB_ROOT_USER" -p "$(cat $MONGODB_ROOT_PASSWORD_FILE)" --authenticationDatabase admin --db netris --archive --gzip'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$BK</span>/mongodb-netris.gz
+gunzip<span class="w"> </span>-t<span class="w"> </span><span class="nv">$BK</span>/mongodb-netris.gz<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"gzip OK"</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>netris-controller-ha-mongodb-0
+...<span class="w">  </span>writing<span class="w"> </span><span class="sb">`</span>netris.kms_keyring<span class="sb">`</span><span class="w"> </span>to<span class="w"> </span><span class="sb">`</span>archive<span class="w"> </span>on<span class="w"> </span>stdout<span class="sb">`</span>
+...<span class="w">  </span><span class="k">done</span><span class="w"> </span>dumping<span class="w"> </span><span class="sb">`</span>netris.kms_keyring<span class="sb">`</span><span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="w"> </span>document<span class="o">)</span>
+...<span class="w">  </span><span class="k">done</span><span class="w"> </span>dumping<span class="w"> </span><span class="sb">`</span>netris.audit_log<span class="sb">`</span><span class="w"> </span><span class="o">(</span><span class="m">1547</span><span class="w"> </span>documents<span class="o">)</span>
+...<span class="w">  </span><span class="k">done</span><span class="w"> </span>dumping<span class="w"> </span><span class="sb">`</span>netris.hw_alarms<span class="sb">`</span><span class="w"> </span><span class="o">(</span><span class="m">25321</span><span class="w"> </span>documents<span class="o">)</span>
+gzip<span class="w"> </span>OK
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>Back up the KMS master key. The second command prints a checksum, not the key; write it down to compare after a restore.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>netris-controller-ha-kms-master-key<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s1">'^\s*(resourceVersion|uid|creationTimestamp):'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$BK</span>/secret-kms-master-key.yaml
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>netris-controller-ha-kms-master-key<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.master\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output (your checksum differs)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>54ccb5701c171bef5e022f0b95cd1624ed03766d512f9dddb7065b3aadc0bfe1<span class="w">  </span>-
+</pre></div>
+</div>
+</div>
+</details><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never print the key itself (<code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">yaml</span></code> or <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">jsonpath</span></code> to the screen). Anyone with this file and the database backups can open every secret in them.</p>
+</div>
+</li>
+<li><p>Record the version and make checksums. The listing shows five files, none of them empty.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"date: </span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"controller chart: </span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>netris-controller-ha-grpc<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.metadata.labels.helm\.sh/chart}'</span><span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$BK</span>/backup-info.txt
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="nv">$BK</span>/*<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$BK</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>backup-info.txt<span class="w"> </span>mariadb-netris.sql<span class="w"> </span>mongodb-netris.gz<span class="w"> </span>secret-kms-master-key.yaml<span class="w"> </span>&gt;<span class="w"> </span>SHA256SUMS<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ls<span class="w"> </span>-l<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>-
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>-rw-------<span class="w"> </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">    </span><span class="m">344</span><span class="w"> </span>Dec<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">13</span>:03<span class="w"> </span>SHA256SUMS
+-rw-------<span class="w"> </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">    </span><span class="m">132</span><span class="w"> </span>Dec<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">13</span>:03<span class="w"> </span>backup-info.txt
+-rw-------<span class="w"> </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w"> </span><span class="m">310676</span><span class="w"> </span>Dec<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">13</span>:03<span class="w"> </span>mariadb-netris.sql
+-rw-------<span class="w"> </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w"> </span><span class="m">676191</span><span class="w"> </span>Dec<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">13</span>:03<span class="w"> </span>mongodb-netris.gz
+-rw-------<span class="w"> </span><span class="m">1</span><span class="w"> </span>root<span class="w"> </span>root<span class="w">   </span><span class="m">1035</span><span class="w"> </span>Dec<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="m">13</span>:03<span class="w"> </span>secret-kms-master-key.yaml
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>Copy the folder off the nodes to a secure place outside the cluster (backup server, NFS, object storage). Then, in the copied folder, check it. Every line must say <code class="docutils literal notranslate"><span class="pre">OK</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>backup-info.txt:<span class="w"> </span>OK
+mariadb-netris.sql:<span class="w"> </span>OK
+mongodb-netris.gz:<span class="w"> </span>OK
+secret-kms-master-key.yaml:<span class="w"> </span>OK
+</pre></div>
+</div>
+</div>
+</details></li>
+</ol>
 </section>
-<section id="copy-the-backup-file-into-a-mariadb-pod">
-<h3><a class="toc-backref" href="#id12" role="doc-backlink">Copy the backup file into a MariaDB pod</a><a class="headerlink" href="#copy-the-backup-file-into-a-mariadb-pod" title="Link to this heading"></a></h3>
-<p>Copy the backup file into one of the MariaDB pods:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>cp<span class="w"> </span>~/backup.sql<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>netris-controller-ha-mariadb-ha-0:/tmp/backup.sql
+<section id="rebuild-or-move-a-controller">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Rebuild or move a controller</a><a class="headerlink" href="#rebuild-or-move-a-controller" title="Link to this heading"></a></h2>
+<p>Use this when the controller has to be installed again on the same or new servers, for example to move it to a new subnet. The data comes back from a full backup.</p>
+<ol class="arabic">
+<li><p><strong>Take a full backup</strong> (above) and copy it off the nodes. Check the copy: every line of <code class="docutils literal notranslate"><span class="pre">sha256sum</span> <span class="pre">-c</span> <span class="pre">SHA256SUMS</span></code> must say <code class="docutils literal notranslate"><span class="pre">OK</span></code>.</p></li>
+<li><p><strong>Write down the version</strong> in <code class="docutils literal notranslate"><span class="pre">backup-info.txt</span></code> (<code class="docutils literal notranslate"><span class="pre">controller</span> <span class="pre">chart</span></code>) and make sure you have the installation package for exactly that version.</p></li>
+<li><p><strong>Remove the old cluster from all nodes.</strong> Reinstall the operating system, or contact Netris Support.</p></li>
+<li><p><strong>Finish all network changes before installing.</strong> Set the final node IPs (for example in netplan) on all nodes first. Changing a node’s IP, or running <code class="docutils literal notranslate"><span class="pre">netplan</span> <span class="pre">apply</span></code>, after K3s is installed breaks the cluster and removes the VIP from the interface. Check each node has only its new IP:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>-br<span class="w"> </span>-4<span class="w"> </span>addr
 </pre></div>
 </div>
-<p>No output is expected.</p>
+</li>
+<li><p><strong>Use VIPs in the nodes’ subnet.</strong> The KubeAPI VIP and the controller VIP must be free addresses in the same subnet as the nodes. After install step 2.4, every node must answer <code class="docutils literal notranslate"><span class="pre">ping</span></code> to the KubeAPI VIP before the other nodes join.</p></li>
+<li><p><strong>Follow Restore</strong> below, from step 1. Step 9 covers the new controller address and reconnecting the switches and SoftGates.</p></li>
+</ol>
 </section>
-<section id="restore-the-backup">
-<h3><a class="toc-backref" href="#id13" role="doc-backlink">Restore the backup</a><a class="headerlink" href="#restore-the-backup" title="Link to this heading"></a></h3>
-<p>Run the restore command inside the MariaDB pod:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>netris-controller-ha-mariadb-ha-0<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysql -h netris-controller-ha-mariadb -u netris -pchangeme netris &lt; /tmp/backup.sql'</span>
+<section id="restore">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Restore</a><a class="headerlink" href="#restore" title="Link to this heading"></a></h2>
+<p>This restores a full backup into a newly installed controller, for example after rebuilding the nodes. It replaces the controller’s data with the backup. Step 1 follows the install guide, which says which node each part runs on. Run steps 2 to 8 on the <strong>first node</strong>, as root, with the backup folder copied to that node.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Restore into the same controller version.</strong> The MariaDB dump contains the database schema version of the controller it came from. Install the version shown as <code class="docutils literal notranslate"><span class="pre">controller</span> <span class="pre">chart</span></code> in <code class="docutils literal notranslate"><span class="pre">backup-info.txt</span></code>.</p>
+</div>
+<ol class="arabic">
+<li><p>Install up to step 7.1. Follow <a class="reference internal" href="controller-k3s-air-gap-ha.html"><span class="doc">Installing HA Netris Controller in Air-Gapped Environments</span></a> to the end of step 7.1 (MariaDB operator). Do not run <code class="docutils literal notranslate"><span class="pre">./netris</span> <span class="pre">install</span></code> yet.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you install from a package folder that was already used for an install, <code class="docutils literal notranslate"><span class="pre">gunzip</span></code> in steps 2.3 and 2.6 prints <code class="docutils literal notranslate"><span class="pre">images.tar.gz:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code>. This is expected: the file was unpacked the first time, and the import works from <code class="docutils literal notranslate"><span class="pre">images.tar</span></code>.</p>
+</div>
+</li>
+<li><p>On the <strong>first node</strong>, restore the KMS master key, before the install, so the installer keeps it instead of creating a new one. Replace <code class="docutils literal notranslate"><span class="pre">&lt;date&gt;</span></code> with your backup folder’s name. All files must say <code class="docutils literal notranslate"><span class="pre">OK</span></code>, and the checksum must match the one taken with the backup.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NS</span><span class="o">=</span>netris-controller
+<span class="nv">BK</span><span class="o">=</span>/root/netris-backup-&lt;date&gt;
+<span class="nb">cd</span><span class="w"> </span><span class="nv">$BK</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>-
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BK</span>/secret-kms-master-key.yaml
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>netris-controller-ha-kms-master-key<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.master\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum
 </pre></div>
 </div>
-<p>No output is expected if the restore completes successfully.</p>
-</section>
-<section id="take-a-manual-backup">
-<h3><a class="toc-backref" href="#id14" role="doc-backlink">Take a manual backup</a><a class="headerlink" href="#take-a-manual-backup" title="Link to this heading"></a></h3>
-<p>To create a MariaDB backup manually at any time, run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>netris-controller-ha-mariadb-ha-0<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mysqldump -h netris-controller-ha-mariadb -u netris -pchangeme netris'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span>db-snapshot-<span class="k">$(</span>date<span class="w"> </span>+%Y-%m-%d-%H-%M-%S<span class="k">)</span>.sql
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>backup-info.txt:<span class="w"> </span>OK
+mariadb-netris.sql:<span class="w"> </span>OK
+mongodb-netris.gz:<span class="w"> </span>OK
+secret-kms-master-key.yaml:<span class="w"> </span>OK
+secret/netris-controller-ha-kms-master-key<span class="w"> </span>created
+54ccb5701c171bef5e022f0b95cd1624ed03766d512f9dddb7065b3aadc0bfe1<span class="w">  </span>-
 </pre></div>
 </div>
+</div>
+</details><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>If</strong> <code class="docutils literal notranslate"><span class="pre">./netris</span> <span class="pre">install</span></code> <strong>already ran:</strong> the installer has created a new key. Apply the backup’s key now in the same way, check the checksum, and continue with step 4. <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">apply</span></code> prints a warning about a missing <code class="docutils literal notranslate"><span class="pre">last-applied-configuration</span></code> annotation and says <code class="docutils literal notranslate"><span class="pre">configured</span></code>; this is expected. The restart in step 7 makes KMS use the restored key.</p>
+</div>
+</li>
+<li><p>On the <strong>first node</strong>, install the controller (install guide step 7.2) and wait until all pods are <code class="docutils literal notranslate"><span class="pre">Running</span></code> or <code class="docutils literal notranslate"><span class="pre">Completed</span></code>. Then check the checksum again: it must still match, which shows the installer kept the restored key.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./netris<span class="w"> </span>install
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>pods
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>netris-controller-ha-kms-master-key<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.master\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum
+</pre></div>
+</div>
+</li>
+<li><p>On the <strong>first node</strong>, check MariaDB is ready and find the primary. Proceed only if <code class="docutils literal notranslate"><span class="pre">READY</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>maxscale<span class="w"> </span>netris-controller-ha-mariadb
+<span class="nv">PRIMARY</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>maxscale<span class="w"> </span>netris-controller-ha-mariadb<span class="w"> </span>--no-headers<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $4}'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PRIMARY</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                           </span>READY<span class="w">   </span>STATUS<span class="w">    </span>PRIMARY<span class="w">                             </span>AGE
+netris-controller-ha-mariadb<span class="w">   </span>True<span class="w">    </span>Running<span class="w">   </span>netris-controller-ha-mariadb-ha-0<span class="w">   </span>11m
+netris-controller-ha-mariadb-ha-0
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>On the <strong>first node</strong>, restore MariaDB into the primary; the other two replicate it. Expect no output except <code class="docutils literal notranslate"><span class="pre">exit:</span> <span class="pre">0</span></code>. Then check that all three replicas show the same number of tables and the same schema version.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span><span class="nv">$PRIMARY</span><span class="w"> </span>-c<span class="w"> </span>mariadb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD"'</span><span class="w"> </span>&lt;<span class="w"> </span><span class="nv">$BK</span>/mariadb-netris.sql
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"exit: </span><span class="nv">$?</span><span class="s2">"</span>
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>netris-controller-ha-mariadb-ha-<span class="nv">$i</span><span class="w"> </span>-c<span class="w"> </span>mariadb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" -N netris -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE(); SELECT MAX(version_id) FROM goose_db_version;"'</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output (example from a 4.21 controller; the numbers are tables and views, then the schema version, and depend on the release)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>exit:<span class="w"> </span><span class="m">0</span>
+<span class="m">171</span>
+<span class="m">4210100</span>
+<span class="m">171</span>
+<span class="m">4210100</span>
+<span class="m">171</span>
+<span class="m">4210100</span>
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>On the <strong>first node</strong>, find the MongoDB primary and restore MongoDB into it. The restore must end with <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">document(s)</span> <span class="pre">failed</span> <span class="pre">to</span> <span class="pre">restore</span></code> and <code class="docutils literal notranslate"><span class="pre">exit:</span> <span class="pre">0</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MP</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>netris-controller-ha-mongodb-0<span class="w"> </span>-c<span class="w"> </span>mongodb<span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span>--quiet<span class="w"> </span>--eval<span class="w"> </span><span class="s1">'db.hello().primary'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d.<span class="w"> </span>-f1<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$MP</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span><span class="nv">$MP</span><span class="w"> </span>-c<span class="w"> </span>mongodb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongorestore --host 127.0.0.1 -u "$MONGODB_ROOT_USER" -p "$(cat $MONGODB_ROOT_PASSWORD_FILE)" --authenticationDatabase admin --archive --gzip --drop --nsInclude "netris.*"'</span><span class="w"> </span>&lt;<span class="w"> </span><span class="nv">$BK</span>/mongodb-netris.gz
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"exit: </span><span class="nv">$?</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p><strong>A large database can take several minutes with no output.</strong> After <code class="docutils literal notranslate"><span class="pre">restoring</span> <span class="pre">netris.audit_log</span></code> the restore may print nothing while it inserts documents and builds indexes. Do not type in that terminal and do not stop it. From another node, check that it is still working (the count grows, then stops when it is done):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>netris-controller-ha-mongodb-0<span class="w"> </span>-c<span class="w"> </span>mongodb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongosh --quiet -u "$MONGODB_ROOT_USER" -p "$(cat $MONGODB_ROOT_PASSWORD_FILE)" --authenticationDatabase admin netris --eval "print(db.audit_log.countDocuments({})); print(db.audit_log.getIndexes().length)"'</span>
+</pre></div>
+</div>
+<p>If the restore has finished but the terminal still shows nothing, press Ctrl+C: the data is already restored. <code class="docutils literal notranslate"><span class="pre">audit_log</span></code> can have a few documents fewer than the dump reported if the controller wrote to it while the backup ran; that is expected.</p>
+<p>Check that the keyring is the one from the backup: <code class="docutils literal notranslate"><span class="pre">updated_at</span></code> must be before the backup was taken, not the time of the new installation.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$MP</span><span class="w"> </span>-c<span class="w"> </span>mongodb<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongosh --quiet -u "$MONGODB_ROOT_USER" -p "$(cat $MONGODB_ROOT_PASSWORD_FILE)" --authenticationDatabase admin netris --eval "db.kms_keyring.findOne({}, {version: 1, updated_at: 1})"'</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>netris-controller-ha-mongodb-0
+...<span class="w">  </span>finished<span class="w"> </span>restoring<span class="w"> </span><span class="sb">`</span>netris.kms_keyring<span class="sb">`</span><span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="w"> </span>document,<span class="w"> </span><span class="m">0</span><span class="w"> </span>failures<span class="o">)</span>
+...
+...<span class="w">  </span><span class="m">26905</span><span class="w"> </span>document<span class="o">(</span>s<span class="o">)</span><span class="w"> </span>restored<span class="w"> </span>successfully.<span class="w"> </span><span class="m">0</span><span class="w"> </span>document<span class="o">(</span>s<span class="o">)</span><span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>restore.
+exit:<span class="w"> </span><span class="m">0</span>
+<span class="o">{</span>
+<span class="w">  </span>_id:<span class="w"> </span><span class="s1">'keyring'</span>,
+<span class="w">  </span>version:<span class="w"> </span>Long<span class="o">(</span><span class="s1">'9'</span><span class="o">)</span>,
+<span class="w">  </span>updated_at:<span class="w"> </span>ISODate<span class="o">(</span><span class="s1">'2026-12-16T15:06:57.850Z'</span><span class="o">)</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>On the <strong>first node</strong>, restart KMS first and wait until it reports <code class="docutils literal notranslate"><span class="pre">successfully</span> <span class="pre">rolled</span> <span class="pre">out</span></code>. Then restart gRPC and the backend, so they connect to the KMS that has loaded the restored keyring and master key. Then run the keyring check from step 6 again; it must show the same values.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deploy/netris-controller-ha-kms
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/netris-controller-ha-kms<span class="w"> </span>--timeout<span class="o">=</span>300s
+kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deploy/netris-controller-ha-grpc<span class="w"> </span>deploy/netris-controller-ha-web-service-backend
+<span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span>grpc<span class="w"> </span>web-service-backend<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deploy/netris-controller-ha-<span class="nv">$d</span><span class="w"> </span>--timeout<span class="o">=</span>300s<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>If the three are restarted at the same time, gRPC can log <code class="docutils literal notranslate"><span class="pre">loadDot1xSecrets(),</span> <span class="pre">decrypt</span> <span class="pre">failed</span></code> for a few seconds while the old KMS pod is still answering. It retries every few seconds and the errors stop once the new KMS pod is serving.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>deployment.apps/netris-controller-ha-kms<span class="w"> </span>restarted
+deployment<span class="w"> </span><span class="s2">"netris-controller-ha-kms"</span><span class="w"> </span>successfully<span class="w"> </span>rolled<span class="w"> </span>out
+deployment.apps/netris-controller-ha-grpc<span class="w"> </span>restarted
+deployment.apps/netris-controller-ha-web-service-backend<span class="w"> </span>restarted
+deployment<span class="w"> </span><span class="s2">"netris-controller-ha-grpc"</span><span class="w"> </span>successfully<span class="w"> </span>rolled<span class="w"> </span>out
+deployment<span class="w"> </span><span class="s2">"netris-controller-ha-web-service-backend"</span><span class="w"> </span>successfully<span class="w"> </span>rolled<span class="w"> </span>out
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>On the <strong>first node</strong>, check that all certificates are ready and that there are no KMS errors in the logs. Every certificate must show <code class="docutils literal notranslate"><span class="pre">True</span></code>, and the log check must print only the <code class="docutils literal notranslate"><span class="pre">==</span></code> lines.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>certificates
+<span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'ha-kms|ha-grpc|web-service-backend'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"== </span><span class="nv">$p</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NS</span><span class="w"> </span>logs<span class="w"> </span><span class="nv">$p</span><span class="w"> </span>--since<span class="o">=</span>15m<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'kms|decrypt|keyring'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'error|fail|denied'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-5<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Then log in to the web UI with an account from before the backup and check the data is there (tenants, VPCs, Dynamic VPC Groups).</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Expected output</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NAME<span class="w">                                           </span>READY<span class="w">   </span>SECRET<span class="w">                                         </span>AGE
+netris-controller-ha-kms-ca<span class="w">                    </span>True<span class="w">    </span>netris-controller-ha-kms-ca<span class="w">                    </span>30m
+netris-controller-ha-kms-client-controller<span class="w">     </span>True<span class="w">    </span>netris-controller-ha-kms-client-controller<span class="w">     </span>30m
+netris-controller-ha-kms-server<span class="w">                </span>True<span class="w">    </span>netris-controller-ha-kms-server<span class="w">                </span>30m
+netris-controller-ha-nats-agent-ca<span class="w">             </span>True<span class="w">    </span>netris-controller-ha-nats-agent-ca<span class="w">             </span>30m
+netris-controller-ha-nats-client-tls-backend<span class="w">   </span>True<span class="w">    </span>netris-controller-ha-nats-client-tls-backend<span class="w">   </span>30m
+netris-controller-ha-nats-client-tls-natsbox<span class="w">   </span>True<span class="w">    </span>netris-controller-ha-nats-client-tls-natsbox<span class="w">   </span>30m
+netris-controller-ha-nats-cluster-tls<span class="w">          </span>True<span class="w">    </span>netris-controller-ha-nats-cluster-tls<span class="w">          </span>30m
+netris-controller-ha-nats-server-tls<span class="w">           </span>True<span class="w">    </span>netris-controller-ha-nats-server-tls<span class="w">           </span>30m
+netris-controller-ha-spiffe-root-ca<span class="w">            </span>True<span class="w">    </span>netris-controller-ha-spiffe-root-ca<span class="w">            </span><span class="nv">30m</span>
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-grpc-6869df9df9-5c4d6
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-grpc-6869df9df9-np4bh
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-grpc-6869df9df9-vnmch
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-kms-675f8fcd7f-9knc7
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-web-service-backend-54f6c8bb76-6v6jn
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-web-service-backend-54f6c8bb76-c825d
+<span class="o">==</span><span class="w"> </span>pod/netris-controller-ha-web-service-backend-54f6c8bb76-sp5n2
+</pre></div>
+</div>
+</div>
+</details></li>
+<li><p>Finish the install guide from step 8 (local repository, only needed if switches and SoftGates have no internet access) and step 9. If the controller address changed (see <em>Rebuild or move a controller</em>), set the new <strong>Controller Management Address</strong> in Settings → General, then run the agent install command again on every switch and SoftGate so they connect to the new controller. When you have confirmed the controller works, delete the backup copies on the nodes and any token copies (<code class="docutils literal notranslate"><span class="pre">~/k3s-token</span></code>).</p></li>
+</ol>
 </section>
 <section id="summary">
-<h3><a class="toc-backref" href="#id15" role="doc-backlink">Summary</a><a class="headerlink" href="#summary" title="Link to this heading"></a></h3>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Summary</a><a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>MariaDB backups are created automatically every 12 hours.</p></li>
-<li><p>Backups are stored locally on each controller node.</p></li>
-<li><p>Copy backups to external storage for disaster recovery.</p></li>
-<li><p>Verify backup integrity before restoring.</p></li>
-<li><p>Restore only when the MariaDB cluster is in the <code class="docutils literal notranslate"><span class="pre">READY</span></code> state.</p></li>
+<li><p>A full backup is MariaDB, MongoDB and the KMS master key, taken together. Restore all three together.</p></li>
+<li><p>The automatic backups (every 12 hours) cover MariaDB and MongoDB only, and stay on the nodes. Take full backups and copy them off the nodes.</p></li>
+<li><p>Check every backup: the dump’s last line, the gzip test and the checksums.</p></li>
+<li><p>Restore into the same controller version, put the master key back before <code class="docutils literal notranslate"><span class="pre">./netris</span> <span class="pre">install</span></code>, and restore only when MariaDB is READY.</p></li>
 </ul>
 <p><strong>For serious database issues</strong>, contact Netris support with:</p>
 <ul class="simple">
 <li><p>Output of <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">-nnetris-controller</span> <span class="pre">get</span> <span class="pre">maxscale</span> <span class="pre">netris-controller-ha-mariadb</span> <span class="pre">-o</span> <span class="pre">yaml</span></code></p></li>
 <li><p>Logs from MariaDB pods and operator</p></li>
 </ul>
-<p>By following these maintenance procedures, you can significantly reduce the risk of database inconsistencies and service disruptions during and after maintenance operations.</p>
-</section>
 </section>
 </section>
 
