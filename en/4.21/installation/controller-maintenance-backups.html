@@ -98,7 +98,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Helm Chart Installation" href="controller-k8s-installation.html" />
+    <link rel="next" title="Adding and Removing a Server Node (HA Netris Controller)" href="controller-ha-server-node.html" />
     <link rel="prev" title="Upgrading the HA Netris Controller" href="controller-ha-upgrade.html" /> 
 <script type="text/javascript">
    $(document).ready(function () {
@@ -274,6 +274,23 @@
 <li class="toctree-l3"><a class="reference internal" href="#rebuild-or-move-a-controller">Rebuild or move a controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#restore">Restore</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="controller-ha-server-node.html">Adding and Removing a Server Node (HA Netris Controller)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-server-node.html#before-you-start">Before you start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-server-node.html#add-a-server-node">Add a server node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-server-node.html#remove-a-server-node">Remove a server node</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#find-what-is-stored-on-the-node">1. Find what is stored on the node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#drain-the-node">2. Drain the node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#stop-k3s-on-the-node">3. Stop K3s on the node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#delete-the-node-from-the-cluster">4. Delete the node from the cluster</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#rebuild-the-pods-that-were-on-the-node">5. Rebuild the pods that were on the node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#fix-the-backup-claims-and-jobs">6. Fix the backup claims and jobs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#clean-up">7. Clean up</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#final-check">8. Final check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#retire-the-removed-host">9. Retire the removed host</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="controller-k8s-installation.html">Helm Chart Installation</a><ul>
@@ -1305,7 +1322,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="controller-ha-upgrade.html" class="btn btn-neutral float-left" title="Upgrading the HA Netris Controller" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="controller-k8s-installation.html" class="btn btn-neutral float-right" title="Helm Chart Installation" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="controller-ha-server-node.html" class="btn btn-neutral float-right" title="Adding and Removing a Server Node (HA Netris Controller)" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -1906,7 +1923,7 @@ netris-controller-ha-spiffe-root-ca<span class="w">            </span>True<span 
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="controller-ha-upgrade.html" class="btn btn-neutral float-left" title="Upgrading the HA Netris Controller" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="controller-k8s-installation.html" class="btn btn-neutral float-right" title="Helm Chart Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="controller-ha-server-node.html" class="btn btn-neutral float-right" title="Adding and Removing a Server Node (HA Netris Controller)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
