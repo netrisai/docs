@@ -768,3 +768,4 @@ See also
 
 - :doc:`controller-ha-upgrade`
 - :doc:`controller-maintenance-backups`
+- :doc:`controller-ha-server-node`

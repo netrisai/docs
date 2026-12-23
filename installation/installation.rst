@@ -12,6 +12,7 @@ Install the Netris Controller with the first page below, then use the remaining 
 - :doc:`controller-k3s-air-gap-ha` — install the Netris Controller as a highly available, bare-metal-based deployment, including in air-gapped environments.
 - :doc:`controller-ha-upgrade` — upgrade an existing HA deployment and the Local Netris Repository.
 - :doc:`controller-maintenance-backups` — take controller nodes down for maintenance safely, and back up and restore the controller (MariaDB, MongoDB and the KMS master key).
+- :doc:`controller-ha-server-node` — add, replace or remove a server in a running HA controller cluster.
 - :doc:`Zero Touch Provisioning <ztp>` — automatically provision and onboard switches after you install the controller.
 
 See :doc:`General Settings <../general-settings>` (under Miscellaneous) for the controller-wide settings under Settings → General, which you set after installing the controller.
@@ -24,4 +25,6 @@ See :doc:`General Settings <../general-settings>` (under Miscellaneous) for the 
    controller-k3s-air-gap-ha
    controller-ha-upgrade
    controller-maintenance-backups
+   controller-ha-server-node
+   controller-k8s-installation
    ztp
