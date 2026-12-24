@@ -448,5 +448,12 @@ Observability and Operations
 See Also
 ========
 
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   softgate-hs-best-practices
+
+* :doc:`SoftGate HS Best Practices <softgate-hs-best-practices>` — the ordered procedure for deploying, configuring and operating a SoftGate HS cluster, from hardware selection through day-2 operations.
 * :doc:`Hardware Requirements <supported-switch-hardware>` — the per-node server specification.
 * :doc:`Maintenance Mode <maintenance-mode>` — draining a SoftGate node for maintenance.

@@ -362,7 +362,29 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="netris-softgate-HS.html#observability-and-operations">Observability and Operations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="netris-softgate-HS.html#see-also">See Also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="netris-softgate-HS.html#see-also">See Also</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="softgate-hs-best-practices.html">SoftGate HS Best Practices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#plan-the-cluster">1. Plan the cluster</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#select-hardware">2. Select hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-bios">3. Configure BIOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#install-the-operating-system">4. Install the operating system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#disable-os-frequency-scaling">5. Disable OS frequency scaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#cable-the-nodes">6. Cable the nodes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-the-upstream-routers">7. Configure the upstream routers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#plan-addressing">8. Plan addressing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#create-ipam-subnets">9. Create IPAM subnets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#create-the-nodes-and-install-the-agent">10. Create the nodes and install the agent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-ebgp-and-prefix-lists">11. Configure eBGP and prefix lists</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-nat-and-load-balancing-rules">12. Configure NAT and load-balancing rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-site-acl-policy">13. Configure Site ACL policy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-dhcp">14. Configure DHCP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#validate">15. Validate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#do-not-change">16. Do not change</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#day-2-operations">17. Day-2 operations</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="ai-netris-host-networking.html">Netris Host Networking</a><ul>
@@ -1424,10 +1446,11 @@
 <tr class="row-odd"><td><p>OS</p></td>
 <td><p>Ubuntu 24.04 LTS</p></td>
 <td><p>Ubuntu 24.04 LTS</p></td>
-<td><p>SoftGate requires Ubuntu 24.04 LTS; no other operating system is supported today. If you need SoftGate on a different operating system, such as RHEL, contact Netris — demand shapes what gets validated next.</p></td>
+<td><p>SoftGate requires Ubuntu 24.04 LTS; no other operating system is supported today. If you need SoftGate on a different operating system, such as RHEL, contact Netris. Demand shapes what gets validated next.</p></td>
 </tr>
 </tbody>
 </table>
+<p>For sizing at 100 Gb/s of external traffic, see <a class="reference internal" href="softgate-hs-best-practices.html"><span class="doc">SoftGate HS Best Practices</span></a>.</p>
 </section>
 </section>
 <section id="supported-switch-hardware">
