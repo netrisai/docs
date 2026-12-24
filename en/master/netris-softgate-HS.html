@@ -98,7 +98,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Netris Host Networking" href="ai-netris-host-networking.html" />
+    <link rel="next" title="SoftGate HS Best Practices" href="softgate-hs-best-practices.html" />
     <link rel="prev" title="Ubuntu SwitchDev Switch Initial Setup" href="Ubuntu-SwitchDev-Switch-initial-setup.html" /> 
 <script type="text/javascript">
    $(document).ready(function () {
@@ -363,7 +363,29 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#observability-and-operations">Observability and Operations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="softgate-hs-best-practices.html">SoftGate HS Best Practices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#plan-the-cluster">1. Plan the cluster</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#select-hardware">2. Select hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-bios">3. Configure BIOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#install-the-operating-system">4. Install the operating system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#disable-os-frequency-scaling">5. Disable OS frequency scaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#cable-the-nodes">6. Cable the nodes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-the-upstream-routers">7. Configure the upstream routers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#plan-addressing">8. Plan addressing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#create-ipam-subnets">9. Create IPAM subnets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#create-the-nodes-and-install-the-agent">10. Create the nodes and install the agent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-ebgp-and-prefix-lists">11. Configure eBGP and prefix lists</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-nat-and-load-balancing-rules">12. Configure NAT and load-balancing rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-site-acl-policy">13. Configure Site ACL policy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#configure-dhcp">14. Configure DHCP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#validate">15. Validate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#do-not-change">16. Do not change</a></li>
+<li class="toctree-l4"><a class="reference internal" href="softgate-hs-best-practices.html#day-2-operations">17. Day-2 operations</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="ai-netris-host-networking.html">Netris Host Networking</a><ul>
@@ -1337,7 +1359,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="Ubuntu-SwitchDev-Switch-initial-setup.html" class="btn btn-neutral float-left" title="Ubuntu SwitchDev Switch Initial Setup" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ai-netris-host-networking.html" class="btn btn-neutral float-right" title="Netris Host Networking" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="softgate-hs-best-practices.html" class="btn btn-neutral float-right" title="SoftGate HS Best Practices" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -1728,7 +1750,10 @@
 </section>
 <section id="see-also">
 <h2><a class="toc-backref" href="#id26" role="doc-backlink">See Also</a><a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+</div>
 <ul class="simple">
+<li><p><a class="reference internal" href="softgate-hs-best-practices.html"><span class="doc">SoftGate HS Best Practices</span></a> — the ordered procedure for deploying, configuring and operating a SoftGate HS cluster, from hardware selection through day-2 operations.</p></li>
 <li><p><a class="reference internal" href="supported-switch-hardware.html"><span class="doc">Hardware Requirements</span></a> — the per-node server specification.</p></li>
 <li><p><a class="reference internal" href="maintenance-mode.html"><span class="doc">Maintenance Mode</span></a> — draining a SoftGate node for maintenance.</p></li>
 </ul>
@@ -1740,7 +1765,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="Ubuntu-SwitchDev-Switch-initial-setup.html" class="btn btn-neutral float-left" title="Ubuntu SwitchDev Switch Initial Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ai-netris-host-networking.html" class="btn btn-neutral float-right" title="Netris Host Networking" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="softgate-hs-best-practices.html" class="btn btn-neutral float-right" title="SoftGate HS Best Practices" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
