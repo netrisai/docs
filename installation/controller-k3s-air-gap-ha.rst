@@ -535,6 +535,8 @@ Wait until all pods are ready and in a running or completed state.
 
    **Reinstalling to restore a backup?** Apply the KMS master key from the backup **before** running ``./netris install``. See :doc:`Netris Controller Maintenance, Backup and Restore <controller-maintenance-backups>`, Restore step 2.
 
+To change component resource settings before installing, see :doc:`controller-ha-tuning`.
+
 1. On the **first node**, from the package folder (``netris-controller-ha-v4.x.x/``), run the installer:
 
    .. code-block:: shell
