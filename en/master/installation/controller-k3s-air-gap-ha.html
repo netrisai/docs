@@ -259,6 +259,14 @@
 <li class="toctree-l3"><a class="reference internal" href="controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="controller-ha-tuning.html">Tuning HA Netris Controller Components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#when-to-change-the-defaults">When to change the defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#check-whether-mongodb-is-throttled">Check whether MongoDB is throttled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#choose-a-preset">Choose a preset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#set-values-before-installation">Set values before installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#change-values-after-installation">Change values after installation</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="controller-maintenance-backups.html">Netris Controller Maintenance, Backup and Restore</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="controller-maintenance-backups.html#maintenance-procedures">Maintenance Procedures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="controller-maintenance-backups.html#node-maintenance-best-practices">Node Maintenance Best Practices</a></li>
@@ -1872,6 +1880,7 @@ netris-controller-ha-mariadb-operator-webhook-9b6dcd979-cz5cs<span class="w">   
 <p class="admonition-title">Note</p>
 <p><strong>Reinstalling to restore a backup?</strong> Apply the KMS master key from the backup <strong>before</strong> running <code class="docutils literal notranslate"><span class="pre">./netris</span> <span class="pre">install</span></code>. See <a class="reference internal" href="controller-maintenance-backups.html"><span class="doc">Netris Controller Maintenance, Backup and Restore</span></a>, Restore step 2.</p>
 </div>
+<p>To change component resource settings before installing, see <a class="reference internal" href="controller-ha-tuning.html"><span class="doc">Tuning HA Netris Controller Components</span></a>.</p>
 <ol class="arabic">
 <li><p>On the <strong>first node</strong>, from the package folder (<code class="docutils literal notranslate"><span class="pre">netris-controller-ha-v4.x.x/</span></code>), run the installer:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PKG</span>
