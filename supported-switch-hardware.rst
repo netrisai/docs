@@ -57,6 +57,8 @@ A minimum of 4 dedicated servers are required for an HA (highly available) activ
    :header-rows: 0
    :align: center
 
+For sizing at 100 Gb/s of external traffic, see :doc:`SoftGate HS Best Practices <softgate-hs-best-practices>`.
+
 .. _supported-switch-hardware:
 
 =========================
