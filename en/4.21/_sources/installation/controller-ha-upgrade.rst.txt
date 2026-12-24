@@ -111,6 +111,8 @@ To take a database snapshot, run the following command on the **first node**:
 
 On the **first node** only:
 
+Component settings in ``/opt/netris/helmchartconfig-netris-controller-ha.yml`` persist across upgrades. See :doc:`controller-ha-tuning`.
+
 1. Upgrade the **Helm chart** manifest:
 
 .. code-block:: shell

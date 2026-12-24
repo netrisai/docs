@@ -99,7 +99,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Adding and Removing a Server Node (HA Netris Controller)" href="controller-ha-server-node.html" />
-    <link rel="prev" title="Upgrading the HA Netris Controller" href="controller-ha-upgrade.html" /> 
+    <link rel="prev" title="Tuning HA Netris Controller Components" href="controller-ha-tuning.html" /> 
 <script type="text/javascript">
    $(document).ready(function () {
     $('a[href^="http://"], a[href^="https://"]').not('a[class*=internal]').attr('target', '_blank');
@@ -259,6 +259,14 @@
 <li class="toctree-l3"><a class="reference internal" href="controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="controller-ha-tuning.html">Tuning HA Netris Controller Components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#when-to-change-the-defaults">When to change the defaults</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#check-whether-mongodb-is-throttled">Check whether MongoDB is throttled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#choose-a-preset">Choose a preset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#set-values-before-installation">Set values before installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controller-ha-tuning.html#change-values-after-installation">Change values after installation</a></li>
+</ul>
+</li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Netris Controller Maintenance, Backup and Restore</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#maintenance-procedures">Maintenance Procedures</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#node-maintenance-best-practices">Node Maintenance Best Practices</a></li>
@@ -291,14 +299,6 @@
 <li class="toctree-l4"><a class="reference internal" href="controller-ha-server-node.html#retire-the-removed-host">9. Retire the removed host</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="controller-k8s-installation.html">Helm Chart Installation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#requirements">Requirements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#get-repo-info">Get Repo Info</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#installing-the-chart">Installing the Chart</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#uninstalling-the-chart">Uninstalling the Chart</a></li>
-<li class="toctree-l3"><a class="reference internal" href="controller-k8s-installation.html#chart-configuration">Chart Configuration</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="ztp.html">Zero Touch Provisioning (ZTP)</a><ul>
@@ -1321,7 +1321,7 @@
               <a href="https://github.com/netrisai/docs/blob/master/installation/controller-maintenance-backups.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="controller-ha-upgrade.html" class="btn btn-neutral float-left" title="Upgrading the HA Netris Controller" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="controller-ha-tuning.html" class="btn btn-neutral float-left" title="Tuning HA Netris Controller Components" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="controller-ha-server-node.html" class="btn btn-neutral float-right" title="Adding and Removing a Server Node (HA Netris Controller)" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
@@ -1922,7 +1922,7 @@ netris-controller-ha-spiffe-root-ca<span class="w">            </span>True<span 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="controller-ha-upgrade.html" class="btn btn-neutral float-left" title="Upgrading the HA Netris Controller" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="controller-ha-tuning.html" class="btn btn-neutral float-left" title="Tuning HA Netris Controller Components" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="controller-ha-server-node.html" class="btn btn-neutral float-right" title="Adding and Removing a Server Node (HA Netris Controller)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
