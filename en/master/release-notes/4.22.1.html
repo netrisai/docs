@@ -1371,7 +1371,7 @@
 <section id="what-s-new-in-netris-version">
 <h2>What’s new in Netris 4.22.1?<a class="headerlink" href="#what-s-new-in-netris-version" title="Link to this heading"></a></h2>
 <p>Netris 4.22.1 adds support for Cumulus Linux 5.19.0, BGP+LLDP unreachable-route signaling for tenant VRFs, makes the web interface follow the operating system’s light or dark setting by default, and updates the Netris logo.</p>
-<p>Fixes an issue where server bonds were being recreated on every agent run on Cumulus when their member ports span several breakout ports.</p>
+<p>Fixes an issue where server bonds were being recreated on every agent run on Cumulus when their member ports span several breakout ports. It also fixes the InfiniBand topology being cleared by a connection record with no switch ID.</p>
 </section>
 <section id="features-and-enhancements">
 <h2>Features and Enhancements<a class="headerlink" href="#features-and-enhancements" title="Link to this heading"></a></h2>
@@ -1391,6 +1391,7 @@
 <ul class="simple">
 <li><p>Fixed the switch agent recreating server bonds on every run, causing intermittent connectivity loss, when the bond’s member ports span several breakout ports. Affected platforms: Cumulus. Found in Netris 4.22 and later.</p></li>
 <li><p>Fixed hovered and selected items not being highlighted in dark mode, on Dashboard widgets, Graph Boards graphs, and table pagination, including the current page number. Found in Netris 4.22 and later.</p></li>
+<li><p>Fixed the InfiniBand topology received from UFM being cleared when a topology update contains a connection record with a missing or empty switch ID. Found in Netris 4.16 and later.</p></li>
 </ul>
 </section>
 <section id="security-fixes">
