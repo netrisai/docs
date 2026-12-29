@@ -175,7 +175,7 @@ Declares the physical ports (``p0``, ``p1``), the two PF representors (``pf0hpf`
    # ... one entry per remaining VF you need, e.g. pf0vf2-rep ... pf0vf7-rep (parentInterfaceRef: p0, pfID: 0, vfID: 2-7)
    # and pf1vf0-rep ... pf1vf7-rep (parentInterfaceRef: p1, pfID: 1, vfID: 0-7)
 
-*(Full 19-interface manifest — 2 physical + 2 PF + 16 VF — available on request; trimmed here for brevity. Adjust the VF count to match how many VFs you actually need per PF.)*
+*(Full 19-interface manifest — 2 physical + 2 PF + 16 VF — available on request from docs@netris.io; trimmed here for brevity. Adjust the VF count to match how many VFs you actually need per PF.)*
 
 2. BFB — ``bfb.yaml``
 -----------------------

@@ -210,7 +210,7 @@ Run all of this step on a **node that stays**.
       kubectl -n netris-controller create job --from=cronjob/<CRONJOB> test-<CRONJOB>
       kubectl -n netris-controller get job test-<CRONJOB>
 
-Check the backup claims and jobs again after an upgrade too: an upgrade creates the MongoDB backup jobs again, one per node, and can renumber them.
+Check the backup claims and jobs again after an upgrade.
 
 7. Clean up
 ^^^^^^^^^^^

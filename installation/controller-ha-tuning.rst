@@ -91,7 +91,7 @@ Choose a preset
      - 3 GiB
      - 12 GiB
 
-Values are per pod. MongoDB defaults to ``large``.
+Values are per pod. MongoDB and Redis replicas default to ``large``, and Redis Sentinel to ``small``.
 
 Set values before installation
 ------------------------------
@@ -140,14 +140,14 @@ Change values after installation
           mongodb:
             resourcesPreset: 2xlarge
 
-3. Apply the change from the package folder of the Netris Controller version that is currently running. A different version's folder changes the controller version:
+3. Apply the change from the package folder of the Netris Controller version that is currently running. A newer package upgrades the controller. An older package breaks it, because the database cannot be downgraded.
 
    .. code-block:: shell
 
       cd ~/netris-controller-ha-v4.x.x
       ./netris upgrade
 
-   MongoDB pods restart one at a time.
+   The kube-vip and MongoDB pods restart one at a time, and no maintenance window is needed. A mistake in the configuration file makes the upgrade fail.
 
 4. Verify the new requests and limits:
 
