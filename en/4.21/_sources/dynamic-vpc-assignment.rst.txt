@@ -49,7 +49,7 @@ Before you begin
    * - V-Net type
      - L3VPN, with untagged member switchports
    * - Server side
-     - An 802.1X supplicant configured with a username and password. If Netris Host Networking is used, it can configure the supplicant automatically; otherwise, any wired ``wpa_supplicant`` works. Netris Host Networking documentation is available from Netris on request.
+     - An 802.1X supplicant configured with a username and password. If Netris Host Networking is used, it can configure the supplicant automatically; otherwise, any wired ``wpa_supplicant`` works. Netris Host Networking documentation is available on request from docs@netris.io.
    * - RADIUS
      - Netris-hosted, or an external server reachable from the switch ``mgmt`` VRF
 
@@ -226,7 +226,7 @@ Set the credentials in the ``[dynamic-vrf]`` section of ``/opt/netris/etc/netris
 
 Netris Host Networking re-reads this section on every pass, so a credential change takes effect without restarting the service. It writes the supplicant configuration to ``/etc/wpa_supplicant/t1.conf`` and authenticates each plane PF with EAP-MD5. If either value is empty, it logs ``dynamic-vrf is enabled, but username or password is not set`` and makes no change.
 
-Netris Host Networking documentation, covering installation and the rest of the host configuration, is available from Netris on request.
+Netris Host Networking documentation, covering installation and the rest of the host configuration, is available on request from docs@netris.io.
 
 Without Netris Host Networking
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

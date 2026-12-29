@@ -1460,7 +1460,7 @@ kubectl<span class="w"> </span>top<span class="w"> </span>node
 </tr>
 </tbody>
 </table>
-<p>Values are per pod. MongoDB defaults to <code class="docutils literal notranslate"><span class="pre">large</span></code>.</p>
+<p>Values are per pod. MongoDB and Redis replicas default to <code class="docutils literal notranslate"><span class="pre">large</span></code>, and Redis Sentinel to <code class="docutils literal notranslate"><span class="pre">small</span></code>.</p>
 </section>
 <section id="set-values-before-installation">
 <h2><a class="toc-backref" href="#id4" role="doc-backlink">Set values before installation</a><a class="headerlink" href="#set-values-before-installation" title="Link to this heading"></a></h2>
@@ -1504,12 +1504,12 @@ vim<span class="w"> </span>installer/src/hcfg-netris-controller-airgap.yml
 </pre></div>
 </div>
 </li>
-<li><p>Apply the change from the package folder of the Netris Controller version that is currently running. A different version’s folder changes the controller version:</p>
+<li><p>Apply the change from the package folder of the Netris Controller version that is currently running. A newer package upgrades the controller. An older package breaks it, because the database cannot be downgraded.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/netris-controller-ha-v4.x.x
 ./netris<span class="w"> </span>upgrade
 </pre></div>
 </div>
-<p>MongoDB pods restart one at a time.</p>
+<p>The kube-vip and MongoDB pods restart one at a time, and no maintenance window is needed. A mistake in the configuration file makes the upgrade fail.</p>
 </li>
 <li><p>Verify the new requests and limits:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>sts<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>netris-controller-ha-mongodb<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .spec.template.spec.containers[*]}{.name}{"\t"}{.resources}{"\n"}{end}'</span>

@@ -1479,6 +1479,57 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Ports on the Netris Controller VIP.</strong> Open the following ports to the Netris Controller VIP from the sources listed. Every connection is initiated by the source; the controller does not open connections to switches or SoftGates on these ports. If you deploy the North-South VIP (step 6), the same TCP ports are also served on it: open them from the North-South endpoints that use it.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Port</p></th>
+<th class="head"><p>Protocol</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>Required</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>443</p></td>
+<td><p>TCP</p></td>
+<td><p>Browsers, API clients (Terraform, Netris Operator), switches and SoftGates</p></td>
+<td><p>Web console, REST API, agent installation</p></td>
+<td><p>Always</p></td>
+</tr>
+<tr class="row-odd"><td><p>80</p></td>
+<td><p>TCP</p></td>
+<td><p>Switches and SoftGates; browsers</p></td>
+<td><p>Local repository (<code class="docutils literal notranslate"><span class="pre">http://&lt;controller-management-address&gt;/repo/</span></code>); HTTP access to the web console</p></td>
+<td><p>Always in air-gapped installs (local repository)</p></td>
+</tr>
+<tr class="row-even"><td><p>50051</p></td>
+<td><p>TCP</p></td>
+<td><p>Switch, SoftGate and other Netris agents</p></td>
+<td><p>gRPC agent channel (TLS)</p></td>
+<td><p>Always</p></td>
+</tr>
+<tr class="row-odd"><td><p>3033</p></td>
+<td><p>TCP</p></td>
+<td><p>Switch, SoftGate and other Netris agents</p></td>
+<td><p>Telescope monitoring check results</p></td>
+<td><p>Always</p></td>
+</tr>
+<tr class="row-even"><td><p>2003</p></td>
+<td><p>TCP</p></td>
+<td><p>Switches and SoftGates</p></td>
+<td><p>Metrics (Graphite plaintext protocol)</p></td>
+<td><p>Always</p></td>
+</tr>
+<tr class="row-odd"><td><p>1812, 1813</p></td>
+<td><p>UDP</p></td>
+<td><p>Switches mapped to a Dynamic VPC Group</p></td>
+<td><p>RADIUS authentication and accounting</p></td>
+<td><p>Only with Netris-hosted Dynamic VPC Groups</p></td>
+</tr>
+</tbody>
+</table>
+<p>RADIUS is served only on the Netris Controller VIP by default. To serve it on the North-South VIP as well, set <code class="docutils literal notranslate"><span class="pre">radius-agent.additionalServices</span></code>. See <a class="reference internal" href="controller-ha-tuning.html"><span class="doc">Tuning HA Netris Controller Components</span></a>.</p>
+<p>The controller does not require outbound Internet access. If you add an Active Directory authentication scheme, the controller connects to the domain controllers on TCP 636 (LDAPS).</p>
 </div></blockquote>
 <ol class="arabic simple" start="6">
 <li><p><strong>Root privileges.</strong> Run these procedures as root or as a user with root privileges. I.e., add <code class="docutils literal notranslate"><span class="pre">username</span> <span class="pre">ALL=(ALL:ALL)</span> <span class="pre">ALL</span></code> to your <code class="docutils literal notranslate"><span class="pre">sudoers</span></code> file.</p></li>
@@ -1829,6 +1880,25 @@ kube-vip-cloud-provider-6b986c69dc-qnzbq<span class="w">   </span><span class="m
 </li>
 <li><p>Apply it:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$PKG</span>/manifests/kube-vip-ns-cloud-controller.yaml
+</pre></div>
+</div>
+</li>
+</ol>
+<p><strong>Adding the North-South VIP after installation.</strong> If the controller is already installed, complete the steps above, then on the <strong>first node</strong>:</p>
+<ol class="arabic">
+<li><p>Run the upgrade command from the package folder of the installed version. A newer package upgrades the controller. An older package breaks it, because the database cannot be downgraded.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/netris-controller-ha-v4.x.x
+./netris<span class="w"> </span>upgrade
+</pre></div>
+</div>
+</li>
+<li><p>Confirm that the <code class="docutils literal notranslate"><span class="pre">traefik-ns</span></code> service exists:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>traefik-ns
+</pre></div>
+</div>
+</li>
+<li><p>Restart the controller IP discovery pods:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>daemonset<span class="w"> </span>netris-controller-ha-controller-ip-discovery<span class="w"> </span>-n<span class="w"> </span>netris-controller
 </pre></div>
 </div>
 </li>
