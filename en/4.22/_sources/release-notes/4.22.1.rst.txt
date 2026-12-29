@@ -18,7 +18,7 @@ Features and Enhancements
 .. New capabilities and customer-facing enhancements to existing functionality and features.
 
 - **Cumulus Linux 5.19.0 support**. Netris is now validated on Cumulus Linux 5.19.0.
-- **BGP+LLDP unreachable-route signaling (Cumulus)**. Tenant VRFs now signal unreachable routes with BGP and LLDP, so GPU servers learn when a specific downstream host is unreachable on a given plane, as specified by NVIDIA Spectrum-X Reference Architecture 2.3.1. Requires Cumulus Linux 5.19.0.
+- **BGP+LLDP unreachable-route signaling (Cumulus)**. Tenant VRFs now signal unreachable routes with BGP and LLDP, so GPU servers learn when a specific downstream host is unreachable on a given plane. Requires Cumulus Linux 5.19.0.
 - **Web interface appearance updates**, including:
 
   - **System theme by default**. Users who have not chosen a theme now see the web interface in their operating system's light or dark setting; in 4.22.0 the default was light. A theme already chosen with the header toggle or under My Account is kept, and setting Theme to Light under My Account restores the light interface.
