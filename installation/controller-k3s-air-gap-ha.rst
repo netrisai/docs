@@ -71,6 +71,51 @@ Prerequisites
   | TCP      | 10250      | Kubelet metrics                                  |
   +----------+------------+--------------------------------------------------+
 
+  **Ports on the Netris Controller VIP.** Open the following ports to the Netris Controller VIP from the sources listed. Every connection is initiated by the source; the controller does not open connections to switches or SoftGates on these ports. If you deploy the North-South VIP (step 6), the same TCP ports are also served on it: open them from the North-South endpoints that use it.
+
+  .. list-table::
+     :header-rows: 1
+
+     * - Port
+       - Protocol
+       - Source
+       - Purpose
+       - Required
+     * - 443
+       - TCP
+       - Browsers, API clients (Terraform, Netris Operator), switches and SoftGates
+       - Web console, REST API, agent installation
+       - Always
+     * - 80
+       - TCP
+       - Switches and SoftGates; browsers
+       - Local repository (``http://<controller-management-address>/repo/``); HTTP access to the web console
+       - Always in air-gapped installs (local repository)
+     * - 50051
+       - TCP
+       - Switch, SoftGate and other Netris agents
+       - gRPC agent channel (TLS)
+       - Always
+     * - 3033
+       - TCP
+       - Switch, SoftGate and other Netris agents
+       - Telescope monitoring check results
+       - Always
+     * - 2003
+       - TCP
+       - Switches and SoftGates
+       - Metrics (Graphite plaintext protocol)
+       - Always
+     * - 1812, 1813
+       - UDP
+       - Switches mapped to a Dynamic VPC Group
+       - RADIUS authentication and accounting
+       - Only with Netris-hosted Dynamic VPC Groups
+
+  RADIUS is served only on the Netris Controller VIP by default. To serve it on the North-South VIP as well, set ``radius-agent.additionalServices``. See :doc:`controller-ha-tuning`.
+
+  The controller does not require outbound Internet access. If you add an Active Directory authentication scheme, the controller connects to the domain controllers on TCP 636 (LDAPS).
+
 6. **Root privileges.** Run these procedures as root or as a user with root privileges. I.e., add ``username ALL=(ALL:ALL) ALL`` to your ``sudoers`` file.
 
 .. warning::
@@ -475,6 +520,27 @@ Run this step on the **first node**.
    .. code-block:: shell
 
      kubectl apply -f $PKG/manifests/kube-vip-ns-cloud-controller.yaml
+
+**Adding the North-South VIP after installation.** If the controller is already installed, complete the steps above, then on the **first node**:
+
+1. Run the upgrade command from the package folder of the installed version. A newer package upgrades the controller. An older package breaks it, because the database cannot be downgraded.
+
+   .. code-block:: shell
+
+     cd ~/netris-controller-ha-v4.x.x
+     ./netris upgrade
+
+2. Confirm that the ``traefik-ns`` service exists:
+
+   .. code-block:: shell
+
+     kubectl get svc -n kube-system traefik-ns
+
+3. Restart the controller IP discovery pods:
+
+   .. code-block:: shell
+
+     kubectl rollout restart daemonset netris-controller-ha-controller-ip-discovery -n netris-controller
 
 
 7. Deploy the Netris Controller
