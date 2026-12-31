@@ -11,7 +11,7 @@ What's new in Netris |version|?
 
 Netris 4.23.0 adds remote maintenance functions for Cumulus switches, support for NVIDIA Spectrum-X Reference Architecture 2.4.1 and UFM 6.27.1, a selectable Spectrum-X version in the Inventory Profile, bulk link and port changes in the API, and faster link and port API operations.
 
-Fixes include a Cumulus issue where routes from E-BGP neighbors did not reach peered VPCs when a VPC had more than one peering, multihop E-BGP sessions not establishing on V-Nets that span more than one switch on Cumulus and Dell SONiC, E-BGP sessions with an Update Source on a V-Net not being configured on Arista, and a SoftGate issue where DNAT traffic permitted by an ACL was dropped when the Site's ACL Default Policy was set to Deny.
+Fixes include a Cumulus issue where routes from eBGP neighbors did not reach peered VPCs when a VPC had more than one peering, multihop E-BGP sessions not establishing on V-Nets that span more than one switch on Cumulus and Dell SONiC, E-BGP sessions with an Update Source on a V-Net not being configured on Arista, and a SoftGate issue where DNAT traffic permitted by an ACL was dropped when the Site's ACL Default Policy was set to Deny.
 
 This release also strengthens permission and ownership validation for unmanaged V-Nets, permission validation for L4 load balancers and E-BGP sessions, E-BGP credential handling, and how permission group changes apply to logged-in users.
 
@@ -33,10 +33,10 @@ Bug fixes
 ---------
 .. Customer-facing defect fixes.
 
-- Fixed routes learned from E-BGP neighbors not reaching peered VPCs when a VPC takes part in more than one VPC peering, including when the E-BGP neighbor uses a custom route-map. Affected platforms: Cumulus. Found in Netris 4.21 and later.
+- Fixed routes learned from eBGP neighbors not reaching peered VPCs when a VPC takes part in more than one VPC peering, including when the eBGP neighbor uses a custom route-map. Affected platforms: Cumulus. Found in Netris 4.21 and later.
 - Fixed multihop E-BGP sessions on a V-Net sometimes not coming up when the V-Net spans more than one switch. Save existing sessions again after the upgrade for the fix to take effect. Affected platforms: Cumulus, Dell SONiC. Found in Netris 4.21 and later.
 - Fixed E-BGP sessions with an Update Source on a V-Net not being configured on the switch. Affected platforms: Arista. Found in Netris 4.22 and later.
-- Fixed SoftGates removing the 0:7 community from routes received from E-BGP peers, so those routes were not imported into VPCs. Affected platforms: SoftGate. Found in Netris 4.14 and later.
+- Fixed SoftGates removing the 0:7 community from routes received from eBGP peers, so those routes were not imported into VPCs. Affected platforms: SoftGate. Found in Netris 4.14 and later.
 - Fixed VPC peering not passing traffic for V-Nets on servers running EVPN on the host. Affected platforms: EVPN on host. Found in Netris 4.21 and later.
 - Fixed the SoftGate load balancer restarting repeatedly in some cases after a backend is removed from an L4 load balancer. Affected platforms: SoftGate. Found in Netris 4.19 and later.
 - Fixed SoftGates dropping DNAT traffic that an ACL permits when the ACL Default Policy of the Site is Deny. Found in Netris 4.18 and later.
