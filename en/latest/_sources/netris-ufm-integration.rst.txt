@@ -148,8 +148,26 @@ To set the ``netris-controller-nvidia-ufm-agent`` replicas to 0, you can use the
 
 **On earlier versions:** apply the updated ``ufm.yaml`` manifest. Remember to populate it with the current Netris credentials as shown in the installation section above.
 
+Upgrading to UFM 6.27
+---------------------
+
+Upgrading UFM is optional. To move to UFM 6.27.1, upgrade in this order:
+
+1. Upgrade the Netris Controller to 4.23.0.
+2. Upgrade the Netris-UFM agent by applying the ``deploy.yaml`` included in the 4.23.0 package, as shown above. The Controller upgrade does not upgrade the agent. If you run more than one agent, upgrade each one.
+3. Stop the agent by setting its replicas to 0, as shown above.
+4. Back up UFM, then upgrade it to 6.27.1.
+5. When UFM is fully up, start the agent by setting its replicas to 1.
+
+UFM 6.27 sets ``multinic_host_mode`` to ``derived`` by default. In this mode, ``hosting_system_guid`` persists when a server is re-imaged or some of its HCAs change. The agent detects the mode and updates ``hosting_system_guid`` in Netris, including after a switch between ``derived`` and ``legacy``. No agent configuration change is needed, and PKey membership is not affected.
+
+.. warning::
+   Derived mode requires Netris-UFM agent 0.9.0 or later. Earlier agents stop syncing all servers.
+
+To roll back UFM, stop the agent, restore the UFM backup, and start the agent. Keep agent 0.9.0; it also works with earlier UFM versions.
+
 Multiple UFM Instances
------------------------
+======================
 
 If a customer's InfiniBand environment has more than one fabric — each with its own UFM (for example, separate compute and storage fabrics) — deploy a separate Netris-UFM agent per UFM. A highly available UFM pair presents a single address to Netris and is served by one agent.
 
@@ -284,7 +302,7 @@ The first step is to create servers in the Netris Controller inventory that matc
 
    <p style="text-align: center;"><em>Figure: Server Custom field showing GUIDs</em></p>
 
-``hosting_system_guid`` always corresponds to the GUID of the server's first HCA. You can cross-check this value in the UFM UI under the server's Device view, which displays one general GUID that should match. See "Replacing HCAs and Servers" below for what to do when hardware is replaced, or the mapping is lost.
+``hosting_system_guid`` is the host ID that UFM assigns to the server. You can cross-check this value in the UFM UI under the server's Device view, which displays one general GUID that should match. See "Replacing HCAs and Servers" below for what happens when hardware is replaced.
 
 .. note::
    The server's Custom field may also show GPU UID entries. Those come from the separate :doc:`NVLink integration <netris-nvlink-integration>` and are unrelated to UFM — the Netris-UFM plugin doesn't read or write them.
@@ -340,14 +358,11 @@ To monitor the status of the integration:
 Replacing HCAs and Servers
 ===========================
 
+The Netris-UFM agent (0.9.0 and later) keeps ``hosting_system_guid`` up to date. If UFM assigns a server a new ``hosting_system_guid``, the agent matches the server by its port GUIDs, then by its name, and updates the value in Netris.
+
 - **Renamed server, no hardware change** — if a server is renamed in Netris or in UFM after the initial sync, the mapping is preserved automatically via ``hosting_system_guid``. No action needed.
-- **Non-primary HCA replacement** (any HCA other than the first) — no action needed. UFM keeps reporting the existing ``hosting_system_guid`` (inherited from the primary HCA), and the Netris-UFM agent automatically syncs the replaced HCA's GUIDs into the existing mapping.
-- **Primary HCA replacement** (the HCA ``hosting_system_guid`` is derived from) — UFM assigns the server a new ``hosting_system_guid``, so this requires manual intervention. Use one of:
-
-  - Delete the ``hosting_system_guid`` key/value from the server's Custom JSON in Netris and let the Netris-UFM agent repopulate it. Reminder: server object name in Netris must match the server name in UFM — rename either side first if they've drifted apart.
-  - Or manually set ``hosting_system_guid`` in the Custom JSON to the new value.
-
-- **Full server replacement** (1:1 swap, re-onboarded into the cluster as a new system) — the same two options as primary HCA replacement apply. As long as the replacement is onboarded under the same name it had in UFM, Netris discovers it as a new system and automatically repopulates the HCA GUID mappings; the old mapping does not cause a conflict.
+- **HCA replacement, at least one HCA kept** — no action needed. The agent syncs the new HCA's GUIDs into the existing mapping.
+- **All HCAs or the full server replaced** — the server name in UFM must match the server name in Netris. The agent has no known port GUIDs to match, so it matches by name, then updates ``hosting_system_guid`` and the HCA GUIDs.
 
 Functional Workflow
 =====================
@@ -647,8 +662,11 @@ Version Compatibility
      - NVIDIA UFM Version
      - Plugin Version
    * - 4.4.1+
-     - 6.15.4+
+     - 6.15.4 to 6.26.x
      - 0.3.0+
+   * - 4.23.0+
+     - 6.27.1
+     - 0.9.0+
 
 Getting Started Guide
 ======================

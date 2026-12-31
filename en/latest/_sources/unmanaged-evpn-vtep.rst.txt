@@ -81,7 +81,7 @@ Every VNI Netris creates — a VPC's L3VNI, a V-Net's L2VNI, an E-BGP session's 
 
 Route targets of a VPC's L3VNI are editable. Netris generates route targets for V-Net, E-BGP, and VLAN VNIs, and they are read-only.
 
-Edited and custom route targets on a VPC's L3VNI are realized on **NVIDIA Cumulus Linux** switches only. Dell SONiC, Arista EOS, and EVPN-on-Host agents use ``0:<VNI>`` for the VPC VRF regardless of what the VPC's route-target lists contain. Plan custom route targets for fabrics built on Cumulus Linux.
+Edited and custom route targets on a VPC's L3VNI are realized on **NVIDIA Cumulus Linux** switches and, starting with Netris 4.23.0, by the EVPN-on-Host agent. Dell SONiC and Arista EOS agents use ``0:<VNI>`` for the VPC VRF regardless of what the VPC's route-target lists contain. Plan custom route targets for fabrics built on Cumulus Linux.
 
 Reading the values through the API
 ==================================

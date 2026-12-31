@@ -1,0 +1,92 @@
+.. include:: ../_includes/links.rst
+
+.. |version| replace:: 4.23.0
+.. _release_4_23_0:
+
+Netris |version| Release Notes (Dec/30/2026)
+============================================
+
+What's new in Netris |version|?
+-------------------------------
+
+Netris 4.23.0 adds remote maintenance functions for Cumulus switches, support for NVIDIA Spectrum-X Reference Architecture 2.4.1 and UFM 6.27.1, a selectable Spectrum-X version in the Inventory Profile, bulk link and port changes in the API, and faster link and port API operations.
+
+Fixes include a Cumulus issue where routes from eBGP neighbors did not reach peered VPCs when a VPC had more than one peering, multihop E-BGP sessions not establishing on V-Nets that span more than one switch on Cumulus and Dell SONiC, E-BGP sessions with an Update Source on a V-Net not being configured on Arista, and a SoftGate issue where DNAT traffic permitted by an ACL was dropped when the Site's ACL Default Policy was set to Deny.
+
+This release also strengthens permission and ownership validation for unmanaged V-Nets, permission validation for L4 load balancers and E-BGP sessions, E-BGP credential handling, and how permission group changes apply to logged-in users.
+
+.. tip::
+   **Apache CloudStack integration.** The Netris plugin in Apache CloudStack 4.22.2.0 adds support for L2 networks, CloudStack Kubernetes Service clusters, redundant VPC virtual routers, VPN, autoscale groups, and NAT and port forwarding on secondary IPs. See the `Apache CloudStack 4.22.2.0 release announcement <https://cloudstack.apache.org/blog/cloudstack-4.22.2.0-release/>`_.
+
+Features and Enhancements
+-------------------------
+.. New capabilities and customer-facing enhancements to existing functionality and features.
+
+- **Remote maintenance functions (Cumulus)**. You can now run routine switch maintenance tasks directly from the Controller, including restarting, updating, or downgrading the Netris agent, rebooting the switch, stopping and starting configuration enforcement, collecting tech-support data, and reprovisioning the switch through Zero Touch Provisioning (ZTP). Bulk Action runs a function on up to 20 switches at a time. You can also turn maintenance mode on or off for switches and SoftGates from the Inventory list. After upgrading, reinstall the Netris agent on existing Cumulus switches with the install command. See :doc:`Maintenance Functions <../maintenance-functions>`.
+- **NVIDIA Spectrum-X Reference Architecture 2.4.1 support (Cumulus)**. Netris now supports the East-West optimized fabric from the Reference Architecture 2.4.1 Validated Configuration. It applies the BFD, BGP, and RoCE adaptive routing values to switches running Cumulus Linux 5.19.0, and configures the east-west networking of B300 servers through **Netris Host Networking 2.4.1**. Switches already running Cumulus Linux 5.19.0 move to these settings by default after the agent update. Their BGP sessions reset once and recover shortly.
+- **Spectrum-X Version setting in the Inventory Profile (Cumulus)**. You can now choose which Spectrum-X release Netris configures on your switches. With Default, Netris uses the release validated for each switch's Cumulus Linux version.
+- **Scaled link and port API operations**. The Netris API can now handle link and port changes for large fleets efficiently. Create, edit, and delete many links or ports, including breakouts, in a single request, and look up links by their ports. Terraform provider 3.7.0 adds the ``netris_link_bulk`` and ``netris_port_bulk`` resources for the same changes.
+- **NVIDIA UFM 6.27.1 support for multi-NIC hosts and re-imaged servers**. Netris now supports derived multi-NIC host mode, the UFM 6.27.1 default. InfiniBand adapters also stay in sync when UFM assigns a server a new host ID, for example after a re-image, so you no longer need to correct the ID by hand. Upgrade the Netris UFM agent to the version included in Netris 4.23.0 before upgrading UFM to 6.27.1.
+- **Controller route targets for EVPN on Host**. The EVPN-on-Host agent now uses the route targets set in the Controller, including custom route targets on a VPC.
+
+Bug fixes
+---------
+.. Customer-facing defect fixes.
+
+- Fixed routes learned from eBGP neighbors not reaching peered VPCs when a VPC takes part in more than one VPC peering, including when the eBGP neighbor uses a custom route-map. Affected platforms: Cumulus. Found in Netris 4.21 and later.
+- Fixed multihop E-BGP sessions on a V-Net sometimes not coming up when the V-Net spans more than one switch. Save existing sessions again after the upgrade for the fix to take effect. Affected platforms: Cumulus, Dell SONiC. Found in Netris 4.21 and later.
+- Fixed E-BGP sessions with an Update Source on a V-Net not being configured on the switch. Affected platforms: Arista. Found in Netris 4.22 and later.
+- Fixed SoftGates removing the 0:7 community from routes received from eBGP peers, so those routes were not imported into VPCs. Affected platforms: SoftGate. Found in Netris 4.14 and later.
+- Fixed VPC peering not passing traffic for V-Nets on servers running EVPN on the host. Affected platforms: EVPN on host. Found in Netris 4.21 and later.
+- Fixed the SoftGate load balancer restarting repeatedly in some cases after a backend is removed from an L4 load balancer. Affected platforms: SoftGate. Found in Netris 4.19 and later.
+- Fixed SoftGates dropping DNAT traffic that an ACL permits when the ACL Default Policy of the Site is Deny. Found in Netris 4.18 and later.
+- Fixed DNAT not working for a newly created VPC when other VPCs were deleted earlier and XDP acceleration is on. Affected platforms: SoftGate. Found in Netris 4.13 and later.
+- Fixed Terraform failing to import an allocation, subnet, or V-Net when it belongs to a VPC other than Default. The import ID for these objects now includes the VPC ID. Requires Terraform provider 3.6.27 or later. Found in Netris 4.21 and later.
+- Fixed SoftGates using the wrong AS number for an underlay BGP session when the name of a port in Netris matches the interface name of a different port on the SoftGate. Found in Netris 4.21 and later.
+- Fixed false wiring errors in the topology check when a server NIC sends LLDP from both its firmware and the operating system. Affected platforms: Cumulus. Found in Netris 4.21 and later.
+- Fixed a partition key (PKey) occasionally being left behind in UFM after its server cluster is deleted.
+- Fixed servers losing their ASN-Agnostic setting when the UFM integration updates them.
+- Fixed E-BGP sessions being accepted on a VLAN in the Cumulus reserved range (3725–3999), which made the switch reject its configuration. Affected platforms: Cumulus. Found in Netris 4.22 and later.
+- Fixed deletion of switches and SoftGates not being blocked while E-BGP sessions or V-Nets are still attached to them. Found in Netris 4.22 and later.
+- Fixed the E-BGP form requiring a VLAN ID when Untagged is selected. Found in Netris 4.10 and later.
+- Fixed ACL port groups accepting invalid port ranges, such as a reversed range, a decimal port number, or a range with three parts. Found in Netris 4.13 and later.
+- Fixed NAT rules and ACL port groups that could not be changed, disabled, or deleted, including:
+
+  - The NAT rule of a SNAT pool, when a rule in another VPC uses an address from that pool as its SNAT to IP.
+  - ACL port groups referenced by a SNAT or ACCEPT rule created through the API.
+  - DNAT rules with protocol All and an ACL port group.
+
+  Found in Netris 4.21 and later.
+- Fixed member ports of a LAG being shown as free in the port list.
+- Fixed a port's link training setting returning to auto when the port is edited through the API without that setting.
+- Fixed the Underlay filter on Network Links showing no links. Found in Netris 4.19 and later.
+- Fixed the Dashboard E-BGP view showing only the sessions of a VPC selected elsewhere in the web interface. Found in Netris 4.21 and later.
+- Fixed the inventory profile help text showing the wrong default ZTP password. Found in Netris 4.15 and later.
+- Fixed the IP address list for SNAT to IP not scrolling when adding a NAT rule. Found in Netris 4.19 and later.
+- Fixed wording, capitalization, and typos across the web interface. Found in Netris 4.19 and later.
+
+Security fixes
+----------------
+
+- Improved permission validation when reading or deleting L4 load balancers through the API.
+- Improved permission validation when creating, editing, or deleting unmanaged V-Nets.
+- Improved validation that switch interfaces assigned to an unmanaged V-Net are owned by the same tenant as the V-Net.
+- Improved permission validation and credential handling for E-BGP sessions in the API.
+- Improved validation of NAT rule IDs in the API.
+- Improved enforcement of permission group changes for users who are already logged in.
+- Fixed `CVE-2026-78663 <https://www.cve.org/CVERecord?id=CVE-2026-78663>`_, a flow-control vulnerability in the HTTP/2 server of the Go standard library, in the Netris UFM agent.
+
+References
+----------
+.. Link deeper docs; prefer permalinks.
+
+- :doc:`Supported Platforms <../supported-platform-matrix>`
+- :doc:`NOS Compatibility <../nos-compatibility-matrix>`
+- :doc:`Supported Switch Hardware <../supported-switch-hardware>`
+- Schedule a Demo_
+- Follow us on LinkedIn_
+- Follow us on YouTube_
+- Follow us on X-Twitter_
+- Join our Slack_
+
+.. End of file
