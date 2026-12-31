@@ -255,6 +255,7 @@
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#add-helm-chart-package-upgrades-to-k3s">2.2 Add Helm Chart Package Upgrades to K3S</a></li>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#database-backup">2.3 Database backup</a></li>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#upgrade-netris-controller">2.4 Upgrade Netris Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#upgrade-the-ztp-dhcp-server">2.5 Upgrade the ZTP DHCP Server</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
@@ -320,6 +321,13 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="installation/ztp.html#how-ztp-works-process-summary">How ZTP works (Process Summary)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/ztp.html#ztp-with-a-non-netris-managed-management-network">ZTP with a Non-Netris-Managed Management Network</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#netris-prerequisites-for-both-methods">Netris prerequisites for both methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#management-network-requirements">Management network requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#relay-to-the-netris-ztp-dhcp-server">Relay to the Netris ZTP DHCP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#use-your-own-dhcp-server">Use your own DHCP server</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="installation/ztp.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
@@ -1412,7 +1420,7 @@
 </tr>
 <tr class="row-odd"><td><p>Controller FQDN or IP address</p></td>
 <td><p>—</p></td>
-<td><p>Address at which switches, SoftGate nodes, DPUs, and users reach the Controller. Used in the agent installation one-liner and in generated links. Use an FQDN when the Controller is secured with a certificate issued for that name.</p></td>
+<td><p>Address used in the set-password link that the Controller emails to users.</p></td>
 </tr>
 <tr class="row-even"><td><p>Approval check for source address matching</p></td>
 <td><p>true</p></td>
@@ -1449,10 +1457,6 @@
 <tr class="row-even"><td><p>Local Repository</p></td>
 <td><p>disabled</p></td>
 <td><p>When enabled, agents download the Netris agent installer, packages, and NOS images from the Controller instead of the Netris public repository. Required for air-gapped deployments and for ZTP. Netris serves the repository at <code class="docutils literal notranslate"><span class="pre">http://&lt;controller-management-address&gt;/repo/</span></code>, using the Controller Management Address resolved for the device’s management subnet. See <a class="reference internal" href="ipam.html"><span class="doc">IP Address Management (IPAM)</span></a>, <a class="reference internal" href="installation/controller-k3s-air-gap-ha.html"><span class="doc">Installing HA Netris Controller in Air-Gapped Environments</span></a> and <a class="reference internal" href="installation/ztp.html"><span class="doc">Zero Touch Provisioning (ZTP)</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Controller Management Address</p></td>
-<td><p>disabled</p></td>
-<td><p>Fallback address used to reach the Controller from the management network. Netris resolves the Controller’s address for each management subnet automatically and uses that address. If no management subnet attached to the device has a resolved address, Netris falls back to this global setting when one is configured. ZTP and the agent installation one-liner both follow that order, so setting this is not required. Applies to switches and SoftGates. See <a class="reference internal" href="installation/ztp.html"><span class="doc">Zero Touch Provisioning</span></a>.</p></td>
 </tr>
 </tbody>
 </table>

@@ -62,17 +62,25 @@ Below is the command to identify the directory name on a controller node (must b
 
    echo $PVC_PATH
 
-Upload required NOS images to this subdirectory on each controller node in the HA cluster (substitute ``<controller_IP>`` and ``$PVC_PATH`` with the appropriate values):
+Copy the NOS image to your home directory on each controller node:
 
 .. code-block:: shell
 
-   scp cumulus-linux-5.16.1-mlx-amd64.bin <username>@<controller_IP>:/$PVC_PATH/repo/ztp_images/
+   scp cumulus-linux-5.16.1-mlx-amd64.bin <username>@<controller_IP>:
 
 .. tip::
 
    The above example command may need to be modified to include the appropriate username and/or port number for your environment.
 
    This method will be improved in future releases to allow uploading through the Netris Controller UI or API, eliminating the need for manual file transfer to each controller node.
+
+Then, on each controller node, copy the image into the local repo directory. Use the ``$PVC_PATH`` value from that node, because the path is different on every node:
+
+.. code-block:: shell
+
+   sudo cp cumulus-linux-5.16.1-mlx-amd64.bin $PVC_PATH/repo/ztp_images/
+
+The image must be on every controller node. Requests are balanced across the nodes, so if one node does not have the image, some switches fail to download it and have to retry.
 
 .. _ztp-controller-address-resolution:
 
@@ -93,7 +101,7 @@ The ZTP DHCP server and the Netris agent installer both read it from there, so e
 
 Netris serves every management segment at once. Seed switches on the CMN and switches on the management V-Net can be provisioned, rebuilt, and upgraded in parallel, with no operator action between phases.
 
-The global Controller Management Address under **Settings > General** remains as a fallback. Netris uses it only when no management subnet attached to a device has a resolved address. You do not need to set it.
+ZTP and the agent installation one-liner use only this per-subnet address.
 
 By default, the Netris agent installer is downloaded from the Netris public repository. You can optionally enable the :ref:`Local Repository feature <install-local-repo>` to source the Netris agent installer directly from the Netris controller.
 
@@ -261,6 +269,8 @@ After editing, apply the configuration:
 
    Repeat this step on all controller nodes in the HA cluster. Each node must have the same routes so that whichever node is active can reach the management networks.
 
+.. _ztp-deploy-dhcp-server:
+
 10. Deploy the Netris ZTP DHCP Server
 -------------------------------------
 
@@ -269,6 +279,8 @@ Deploy the Netris ZTP DHCP server as a Kubernetes workload on the controller clu
 .. code-block:: shell
 
    manifests/netris-controller/ztp-dhcp-server.yaml
+
+The ZTP DHCP server is not part of the Netris Controller Helm chart. After you reinstall or upgrade the controller, apply this manifest again from the package of the installed version.
 
 Deploy the ZTP DHCP server by applying the manifest from the first controller node without modifying it:
 
@@ -321,6 +333,92 @@ For reference, here is the sequence of events that occurs when a switch is provi
 5. After installation, the switch reboots into the new NOS, initiates the ZTP process, which configures the admin credentials from the inventory profile, downloads the Netris switch agent, and establishes a connection to the Netris Controller. A switch may take 10-15 minutes to provision, depending on the switch's hardware and other factors.
 6. The switch appears as provisioned in the Netris inventory and begins receiving its intended network configuration.
 
+ZTP with a Non-Netris-Managed Management Network
+================================================
+
+Some operators run the out-of-band (OOB) management network themselves, without Netris. ZTP supports this in two ways:
+
+* **Relay to the Netris ZTP DHCP server.** The operator's management gateways relay DHCP requests from switch management segments to the controller. Netris stays the DHCP server for the switches it provisions. This is the simpler option and keeps the DHCP options in step with Netris automatically.
+* **Use the operator's own DHCP server.** The operator's DHCP server answers the switches directly and hands out the options Netris ZTP needs.
+
+Netris prerequisites for both methods
+-------------------------------------
+
+* Each switch management subnet exists in IPAM with Purpose set to "management" and a default gateway, and its **Controller Management Address** has resolved. The provisioning endpoint on the controller accepts requests only from addresses in management subnets.
+* Each switch object in inventory carries the MAC address of the switch's eth0 interface.
+* The switch's inventory profile has the **NOS Image** and **NOS Admin Password** set, and the image is in the local repository.
+* The controller nodes have routes to the switch management subnets. See :ref:`Configure Static Routes on the Controller Nodes <ztp-static-routes>` above.
+
+Management network requirements
+-------------------------------
+
+* Switch management interfaces reach the Controller Management Address of their subnet over HTTP (TCP port 80).
+* The controller ingress accepts HTTP requests addressed to an IP address, as it does by default. If the ingress accepts only an FQDN, the provisioning URL returns 404, and the switch installs the NOS but not the Netris agent. See :ref:`404 from the provisioning URL <ztp-provisioning-url-404>` under Troubleshooting.
+* There is no source NAT between the switch management interfaces and the controller. The controller accepts provisioning requests only from addresses in management subnets, and identifies the switch by the eth0 MAC address sent with the request. A translated source address outside those subnets is refused with ``403 FORBIDDEN``.
+
+Relay to the Netris ZTP DHCP server
+-----------------------------------
+
+On the gateway of each switch management segment, configure a DHCP relay with:
+
+* **Server:** the Controller Management Address shown on that management subnet in IPAM.
+* **Source address:** an address the controller nodes can route back to. If the relay sources requests from a loopback, add a static route to it on each controller node.
+
+Deploy the Netris ZTP DHCP server as described in :ref:`Deploy the Netris ZTP DHCP Server <ztp-deploy-dhcp-server>` above.
+
+The Netris ZTP DHCP server answers only switches whose eth0 MAC address is in Netris inventory. Another DHCP server can serve other devices on the same segment, but it must not offer leases to these switches.
+
+Use your own DHCP server
+------------------------
+
+If your DHCP server serves all switches, do not deploy the Netris ZTP DHCP server.
+
+Create a reservation for each switch, keyed by its eth0 MAC address. Use the switch's management IP address from Netris inventory as the fixed address: during provisioning, the switch sets that address on eth0 as a static address. Include the following options:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 10 65
+
+   * - Option
+     - Code
+     - Value
+   * - Subnet mask
+     - 1
+     - The mask of the management subnet.
+   * - Router
+     - 3
+     - The management subnet's default gateway. A switch that receives no default gateway cannot reach the controller.
+   * - Host name
+     - 12
+     - Optional. The switch name in Netris inventory. The agent installation sets the host name.
+   * - Default URL
+     - 114
+     - ``http://<controller-management-address>/repo/ztp_images/<nos-image-file>``. The NOS installer ONIE downloads. ``<nos-image-file>`` is the NOS Image set on the switch's inventory profile.
+   * - Cumulus provision URL
+     - 239
+     - ``http://<controller-management-address>/api/v2/ztp/provision``. The provisioning script Cumulus Linux ZTP runs after the NOS boots.
+
+Example host reservation for ISC DHCP (``dhcpd.conf``):
+
+.. code-block:: text
+
+   option cumulus-provision-url code 239 = text;
+
+   subnet <management-subnet> netmask <netmask> {
+     option routers <default-gateway>;
+     host <switch-name> {
+       hardware ethernet <eth0-mac>;
+       fixed-address <switch-management-ip>;
+       option host-name "<switch-name>";
+       option default-url "http://<controller-management-address>/repo/ztp_images/<nos-image-file>";
+       option cumulus-provision-url "http://<controller-management-address>/api/v2/ztp/provision";
+     }
+   }
+
+Netris does not update your DHCP server. When a subnet's Controller Management Address, a switch's MAC address, or an inventory profile's NOS image changes, update the matching reservations.
+
+Option 239 is specific to NVIDIA Cumulus Linux. For the platforms ZTP supports, see the :doc:`Supported Functionality and Platforms Matrix <../supported-platform-matrix>`.
+
 Troubleshooting
 ===============
 
@@ -338,7 +436,66 @@ If a switch does not provision as expected, check the following:
 
 **DHCP relay:** Confirm the V-Net DHCP relay is pointing to the correct N/S VIP address.
 
-**Controller Management Address not resolved:** In IPAM, check the **Controller Management Address** attribute on the switch's management subnet. If it reads ``Not yet resolved``, Netris could not determine which controller address reaches that subnet. Confirm the controller has a route to the subnet and that a controller VIP exists in the subnet the controller uses to reach it.
+**403 FORBIDDEN from the provisioning URL:** The controller refused the switch's request. Confirm that the switch's management address is in an IPAM subnet with Purpose "management" and that no NAT sits between the switch and the controller. To test from the switch:
+
+.. code-block:: shell
+
+   curl 'http://<controller-management-address>/api/v2/ztp/provision' --header 'Cumulus-Mgmt-Mac: <eth0-mac>'
+
+.. _ztp-provisioning-url-404:
+
+**404 from the provisioning URL:** Check the response body. ``NOT FOUND`` means no Cumulus Linux switch in inventory has that eth0 MAC address. ``404 page not found`` means the controller ingress accepts only an FQDN. ZTP needs HTTP access by IP address. To allow it, save this second Ingress as ``ingress-by-ip.yaml``:
+
+.. code-block:: yaml
+
+   apiVersion: networking.k8s.io/v1
+   kind: Ingress
+   metadata:
+     annotations:
+       traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+       traefik.ingress.kubernetes.io/router.middlewares: netris-controller-compress-middleware@kubernetescrd
+     name: netris-controller-ha-web-service-byip
+     namespace: netris-controller
+   spec:
+     ingressClassName: traefik
+     rules:
+     - http:
+         paths:
+         - backend:
+             service:
+               name: netris-controller-ha-web-service-frontend
+               port:
+                 number: 80
+           path: /
+           pathType: Prefix
+         - backend:
+             service:
+               name: netris-controller-ha-web-service-backend
+               port:
+                 number: 80
+           path: /api
+           pathType: Prefix
+         - backend:
+             service:
+               name: netris-controller-ha-web-service-backend
+               port:
+                 number: 80
+           path: /socket.io
+           pathType: Prefix
+
+Apply it on the first controller node:
+
+.. code-block:: shell
+
+   kubectl apply -f ingress-by-ip.yaml
+
+This Ingress serves the whole web UI and API over HTTP by IP address. It is not part of the Helm chart. If you reinstall the controller, apply it again.
+
+**Controller Management Address not resolved:** In IPAM, check the **Controller Management Address** attribute on the switch's management subnet. If it reads ``Not yet resolved``, Netris could not determine which controller address reaches that subnet. Confirm the controller has a route to the subnet and that a controller VIP exists in the subnet the controller uses to reach it. Then check the Controller IP Discovery logs for ``controller IP unresolved`` and the subnet's CIDR:
+
+.. code-block:: shell
+
+   kubectl -n netris-controller logs daemonset/netris-controller-ha-controller-ip-discovery
 
 **NOS image and admin password:** Verify the NOS image name in the Inventory Profile matches the NOS images uploaded to the local repo, and that the profile has a NOS admin password set.
 

@@ -37,7 +37,7 @@ Settings
      - Sender address for email the Controller generates (alerts, notifications). Set it to an address your mail system accepts.
    * - Controller FQDN or IP address
      - —
-     - Address at which switches, SoftGate nodes, DPUs, and users reach the Controller. Used in the agent installation one-liner and in generated links. Use an FQDN when the Controller is secured with a certificate issued for that name.
+     - Address used in the set-password link that the Controller emails to users.
    * - Approval check for source address matching
      - true
      - When enabled, an agent's registration request is approved only if it arrives from the IP address recorded for that device in Inventory.
@@ -65,9 +65,6 @@ Settings
    * - Local Repository
      - disabled
      - When enabled, agents download the Netris agent installer, packages, and NOS images from the Controller instead of the Netris public repository. Required for air-gapped deployments and for ZTP. Netris serves the repository at ``http://<controller-management-address>/repo/``, using the Controller Management Address resolved for the device's management subnet. See :doc:`IP Address Management (IPAM) <ipam>`, :doc:`installation/controller-k3s-air-gap-ha` and :doc:`installation/ztp`.
-   * - Controller Management Address
-     - disabled
-     - Fallback address used to reach the Controller from the management network. Netris resolves the Controller's address for each management subnet automatically and uses that address. If no management subnet attached to the device has a resolved address, Netris falls back to this global setting when one is configured. ZTP and the agent installation one-liner both follow that order, so setting this is not required. Applies to switches and SoftGates. See :doc:`Zero Touch Provisioning <installation/ztp>`.
 
 UFM Settings
 ------------

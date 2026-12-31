@@ -255,6 +255,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#add-helm-chart-package-upgrades-to-k3s">2.2 Add Helm Chart Package Upgrades to K3S</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#database-backup">2.3 Database backup</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#upgrade-netris-controller">2.4 Upgrade Netris Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#upgrade-the-ztp-dhcp-server">2.5 Upgrade the ZTP DHCP Server</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
@@ -320,6 +321,13 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="ztp.html#how-ztp-works-process-summary">How ZTP works (Process Summary)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ztp.html#ztp-with-a-non-netris-managed-management-network">ZTP with a Non-Netris-Managed Management Network</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ztp.html#netris-prerequisites-for-both-methods">Netris prerequisites for both methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ztp.html#management-network-requirements">Management network requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ztp.html#relay-to-the-netris-ztp-dhcp-server">Relay to the Netris ZTP DHCP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ztp.html#use-your-own-dhcp-server">Use your own DHCP server</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="ztp.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
@@ -1388,10 +1396,11 @@
 <li><p><a class="reference internal" href="#add-helm-chart-package-upgrades-to-k3s" id="id8">2.2 Add Helm Chart Package Upgrades to K3S</a></p></li>
 <li><p><a class="reference internal" href="#database-backup" id="id9">2.3 Database backup</a></p></li>
 <li><p><a class="reference internal" href="#upgrade-netris-controller" id="id10">2.4 Upgrade Netris Controller</a></p></li>
+<li><p><a class="reference internal" href="#upgrade-the-ztp-dhcp-server" id="id11">2.5 Upgrade the ZTP DHCP Server</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#steps-to-upgrade-the-local-netris-repository" id="id11">3. Steps to Upgrade the Local Netris Repository</a></p></li>
-<li><p><a class="reference internal" href="#after-upgrading-to-4-23-0-or-later" id="id12">4. After Upgrading to 4.23.0 or Later</a></p></li>
+<li><p><a class="reference internal" href="#steps-to-upgrade-the-local-netris-repository" id="id12">3. Steps to Upgrade the Local Netris Repository</a></p></li>
+<li><p><a class="reference internal" href="#after-upgrading-to-4-23-0-or-later" id="id13">4. After Upgrading to 4.23.0 or Later</a></p></li>
 </ul>
 </nav>
 <p>This page covers upgrading an existing HA Netris Controller deployment. To install a new controller, see <a class="reference internal" href="controller-k3s-air-gap-ha.html"><span class="doc">Installing HA Netris Controller in Air-Gapped Environments</span></a>. For day-2 maintenance and database backups, see <a class="reference internal" href="controller-maintenance-backups.html"><span class="doc">Netris Controller Maintenance and Backups</span></a>.</p>
@@ -1482,9 +1491,20 @@
 </div>
 <p>Look for multiple pods in Running and Completed states.</p>
 </section>
+<section id="upgrade-the-ztp-dhcp-server">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">2.5 Upgrade the ZTP DHCP Server</a><a class="headerlink" href="#upgrade-the-ztp-dhcp-server" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">./netris</span> <span class="pre">upgrade</span></code> does not upgrade the Netris ZTP DHCP server. If you use it, apply the manifest from the new package on the <strong>first node</strong>. An outdated ZTP DHCP server can give switches the wrong controller address.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/netris-controller/ztp-dhcp-server.yaml
+</pre></div>
+</div>
+<p>Check that the pods are Running:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>netris-ztp-dhcp-server
+</pre></div>
+</div>
+</section>
 </section>
 <section id="steps-to-upgrade-the-local-netris-repository">
-<span id="local-repo-k3s-ha-upgrade"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">3. Steps to Upgrade the Local Netris Repository</a><a class="headerlink" href="#steps-to-upgrade-the-local-netris-repository" title="Link to this heading"></a></h2>
+<span id="local-repo-k3s-ha-upgrade"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">3. Steps to Upgrade the Local Netris Repository</a><a class="headerlink" href="#steps-to-upgrade-the-local-netris-repository" title="Link to this heading"></a></h2>
 <p>On <strong>all three nodes</strong>, copy the repository files into the Persistent Volume:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVC_PATH</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pv<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>staticsite-<span class="k">$(</span>kubectl<span class="w"> </span>-nnetris-controller<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>netris-local-repo<span class="w"> </span>--field-selector<span class="w"> </span>spec.nodeName<span class="o">=</span><span class="k">$(</span>hostname<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'[:upper:]'</span><span class="w"> </span><span class="s1">'[:lower:]'</span><span class="k">)</span><span class="w"> </span>--no-headers<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s2">":metadata.name"</span><span class="k">)</span><span class="w"> </span>-n<span class="w"> </span>netris-controller<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.volumeName}"</span><span class="k">)</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.spec.local.path}"</span><span class="k">)</span>
 
@@ -1493,7 +1513,7 @@ sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>
 </div>
 </section>
 <section id="after-upgrading-to-4-23-0-or-later">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">4. After Upgrading to 4.23.0 or Later</a><a class="headerlink" href="#after-upgrading-to-4-23-0-or-later" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">4. After Upgrading to 4.23.0 or Later</a><a class="headerlink" href="#after-upgrading-to-4-23-0-or-later" title="Link to this heading"></a></h2>
 <p>After upgrading to 4.23.0, reinstall the Netris agent once on existing Cumulus switches with the install command (<strong>Network → Inventory → ⋮ → Install Agent</strong>) to add the RCE agent that runs <a class="reference internal" href="../maintenance-functions.html"><span class="doc">maintenance functions</span></a>. Upgrading the agent with apt does not add it. Switches installed or provisioned through ZTP after the upgrade get it automatically.</p>
 <p><strong>Congratulations!</strong> You have successfully upgraded your <strong>highly available, air-gapped</strong> Netris Controller.</p>
 </section>

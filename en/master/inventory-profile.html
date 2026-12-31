@@ -255,6 +255,7 @@
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#add-helm-chart-package-upgrades-to-k3s">2.2 Add Helm Chart Package Upgrades to K3S</a></li>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#database-backup">2.3 Database backup</a></li>
 <li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#upgrade-netris-controller">2.4 Upgrade Netris Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/controller-ha-upgrade.html#upgrade-the-ztp-dhcp-server">2.5 Upgrade the ZTP DHCP Server</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
@@ -320,6 +321,13 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="installation/ztp.html#how-ztp-works-process-summary">How ZTP works (Process Summary)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/ztp.html#ztp-with-a-non-netris-managed-management-network">ZTP with a Non-Netris-Managed Management Network</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#netris-prerequisites-for-both-methods">Netris prerequisites for both methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#management-network-requirements">Management network requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#relay-to-the-netris-ztp-dhcp-server">Relay to the Netris ZTP DHCP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="installation/ztp.html#use-your-own-dhcp-server">Use your own DHCP server</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="installation/ztp.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
@@ -1710,7 +1718,7 @@
 </li>
 <li><p><strong>Reference Architecture</strong> (default = None): This setting tells Netris which reference architecture is being deployed on the subject fabric so that Netris can apply the appropriate prefix summarization in the L3VPN overlay, aggregating the V-Net member IPv4 /31 and IPv6 /64 prefixes within each VPC’s VRF.</p>
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="79d0bfd4-9439-48a6-b07f-e711391241fb" name="79d0bfd4-9439-48a6-b07f-e711391241fb" type="checkbox"><label class="sphinx_collapse__label" for="79d0bfd4-9439-48a6-b07f-e711391241fb"><i class="sphinx_collapse__icon"></i>Reference Architectures</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="251353e9-12c4-45ec-8aa3-3aecdb9e2bbc" name="251353e9-12c4-45ec-8aa3-3aecdb9e2bbc" type="checkbox"><label class="sphinx_collapse__label" for="251353e9-12c4-45ec-8aa3-3aecdb9e2bbc"><i class="sphinx_collapse__icon"></i>Reference Architectures</label><div class="sphinx_collapse__content docutils">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Reference Architecture</p></th>

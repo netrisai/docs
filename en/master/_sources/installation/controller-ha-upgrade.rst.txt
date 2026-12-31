@@ -131,6 +131,22 @@ Component settings in ``/opt/netris/helmchartconfig-netris-controller-ha.yml`` p
 Look for multiple pods in Running and Completed states.
 
 
+2.5 Upgrade the ZTP DHCP Server
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``./netris upgrade`` does not upgrade the Netris ZTP DHCP server. If you use it, apply the manifest from the new package on the **first node**. An outdated ZTP DHCP server can give switches the wrong controller address.
+
+.. code-block:: shell
+
+  kubectl apply -f manifests/netris-controller/ztp-dhcp-server.yaml
+
+Check that the pods are Running:
+
+.. code-block:: shell
+
+  kubectl -n netris-controller get pods -l app.kubernetes.io/instance=netris-ztp-dhcp-server
+
+
 .. _local-repo-k3s-ha-upgrade:
 
 3. Steps to Upgrade the Local Netris Repository
