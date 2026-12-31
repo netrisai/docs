@@ -106,6 +106,16 @@ Prerequisites
        - Switches and SoftGates
        - Metrics (Graphite plaintext protocol)
        - Always
+     * - 4222
+       - TCP
+       - Switches running the RCE agent
+       - Maintenance Functions (NATS, mutual TLS)
+       - Only for :doc:`Maintenance Functions <../maintenance-functions>`
+     * - 8333
+       - TCP
+       - Switches running the RCE agent
+       - Tech-support bundle upload (S3 API)
+       - Only for :doc:`Maintenance Functions <../maintenance-functions>`
      * - 1812, 1813
        - UDP
        - Switches mapped to a Dynamic VPC Group

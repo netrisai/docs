@@ -124,19 +124,35 @@ Complete after installing the operating system. Re-apply after every reboot.
 
       sudo cpupower frequency-set -g performance
 
-2. Disable the C1E idle state on every core.
+2. Disable the C1E idle state on every core on Intel CPUs, or the C2 idle state on AMD CPUs.
 
-   .. code-block:: shell
+   .. tab-set::
 
-      for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
-        for state in "$cpu"/cpuidle/state*; do
-          if [ "$(cat "$state/name")" = "C1E" ]; then
-            echo 1 > "$state/disable"
-          fi
-        done
-      done
+      .. tab-item:: Intel
 
-3. Verify: read ``usage`` and ``disable`` under ``/sys/devices/system/cpu/cpu*/cpuidle/state*/``. A core with C1E in use accumulates entries continuously.
+         .. code-block:: shell
+
+            for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+              for state in "$cpu"/cpuidle/state*; do
+                if [ "$(cat "$state/name")" = "C1E" ]; then
+                  echo 1 > "$state/disable"
+                fi
+              done
+            done
+
+      .. tab-item:: AMD
+
+         .. code-block:: shell
+
+            for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+              for state in "$cpu"/cpuidle/state*; do
+                if [ "$(cat "$state/name")" = "C2" ]; then
+                  echo 1 > "$state/disable"
+                fi
+              done
+            done
+
+3. Verify: read ``usage`` and ``disable`` under ``/sys/devices/system/cpu/cpu*/cpuidle/state*/``. A core with C1E (Intel) or C2 (AMD) in use accumulates entries continuously.
 
 6. Cable the nodes
 ==================

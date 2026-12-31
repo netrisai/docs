@@ -288,7 +288,7 @@ Fabric Settings
 
 Netris can automatically optimize fabric configurations based on the administrator's design and preferences. The following controls are available in the Fabric Settings section of the Inventory Profile form:
 
-- **Fabric Type** (default = Generic). Fabric Type is a logical grouping label. It generates no device configuration on its own, and the value names do not imply an underlay, overlay, or physical design — a profile set to OOB and a profile set to North-South behave identically. Its only function today is to group switches into one logical fabric for the "Optimize BGP Overlay for leaf-spine topology" feature, described below. Supported values are:
+- **Fabric Type** (default = Generic). Fabric Type groups switches into one logical fabric for the "Optimize BGP Overlay for leaf-spine topology" feature, described below. On NVIDIA Cumulus Linux switches whose effective Spectrum-X release is 2.4.1, it also selects which parts of the Spectrum-X 2.4.1 Validated Configuration the switch receives; see :ref:`spectrum-x-241-validated-configuration` under GPU Cluster Specific Settings. The value names do not otherwise imply an underlay, overlay, or physical design. Supported values are:
   
   * Generic
   * East-West
@@ -332,8 +332,8 @@ GPU Cluster Specific Settings
 Additional optimizations are available for East-West GPU interconnect fabrics.
  
 - **QoS & RoCE** (default = unchecked): Optimize for RDMA over Converged Ethernet.
-- **RoCE Adaptive Routing (AR)** (default = unchecked): Enable Adaptive Routing for RoCE.
-- **Congestion Control** (default = unchecked): Enable automatic congestion control for RoCE workloads. Congestion control tuning is applied on the GPU server's SuperNIC; switch-side lossless behavior is configured through QoS & RoCE and RoCE Adaptive Routing. See :doc:`Netris Host Networking <ai-netris-host-networking>`.
+- **RoCE Adaptive Routing (AR)** (default = unchecked): Enable Adaptive Routing for RoCE. Adaptive routing is enabled only on links between switches whose Switch Role is Leaf, Spine or Super-Spine.
+- **Congestion Control** (default = unchecked): Enable automatic congestion control for RoCE workloads. Congestion control tuning is applied on the GPU server's SuperNIC; switch-side lossless behavior is configured through QoS & RoCE and RoCE Adaptive Routing. See :doc:`Netris Host Networking <netris-host-networking>`.
 - **ASIC monitoring** (default = unchecked): Enable ASIC monitoring on NVIDIA Cumulus Linux switches, including ingress and egress buffer histograms, bandwidth gauges, packet and byte counters, and periodic telemetry snapshots. The available counters differ between switch ASICs.
 - **HWMP** (default = unchecked): Enable Hardware Multiplane (HWMP) support for GPU cluster fabrics with multiple planes of switches and leaf-spine topology. Must set the appropriate Reference Architecture. HWMP generates a deterministic anycast MAC address for each GPU port, so that the switch-side L3 attachment presents the same MAC identity on every participating plane.
 
@@ -371,6 +371,110 @@ Additional optimizations are available for East-West GPU interconnect fabrics.
           - /56
 
   Reference Architecture summarization is realized on NVIDIA Cumulus Linux switches only. RTX PRO 6000 requires Cumulus Linux 5.16 or later.
+
+- **Spectrum-X Version** (default = Default): Selects the NVIDIA Spectrum-X release whose configuration is realized on the NVIDIA Cumulus Linux switches that use this Inventory Profile.
+
+  - Default: Uses the Spectrum-X Validated Configuration version for the installed Cumulus Linux release.
+  - Specific release: Applies the selected Spectrum-X Validated Configuration version, which persists across Cumulus Linux upgrades but cannot exceed the NVIDIA Validated Configuration version for the switch's Cumulus Linux release.
+
+.. image:: images/inventory-profile-spx-version.png
+    :align: center
+    :class: with-shadow
+
+.. raw:: html
+
+   <p style="text-align: center;"><em>Figure: Spectrum-X Version setting in the Inventory Profile form</em></p>
+
+NVIDIA validates each Spectrum-X release with specific Cumulus Linux versions:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Spectrum-X release
+     - Validated Cumulus Linux versions
+   * - 2.4.1
+     - 5.19.0
+   * - 2.3.2
+     - 5.18.2, 5.18.3
+
+The switch agent reads the Cumulus Linux version installed on each switch and resolves the Spectrum-X release to realize on it:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Spectrum-X Version
+     - Release realized on the switch
+   * - Default
+     - The release validated for the installed Cumulus Linux version. A Cumulus Linux upgrade changes the switch to the release validated for the new version. For example, an upgrade from 5.18 to 5.19 changes it from 2.3.2 to 2.4.1. Switches on Cumulus Linux versions older than those listed above use the release that applies to their version.
+   * - A release equal to or older than the one validated for the installed Cumulus Linux version
+     - The selected release. It stays in effect across Cumulus Linux upgrades until the Spectrum-X Version is changed.
+   * - A release newer than the one validated for the installed Cumulus Linux version
+     - Same as Default. For example, with 2.4.1 selected, a switch on Cumulus Linux 5.18 uses 2.3.2.
+
+The setting applies to every switch that uses the Inventory Profile. Each switch resolves the release for its own Cumulus Linux version, so switches on different versions can realize different releases under the same profile.
+
+When a specific release is selected while editing an Inventory Profile, the Controller checks it against the Cumulus Linux version that each NVIDIA Cumulus Linux switch using the profile reports. Switches running other operating systems are not checked. If any switch runs a Cumulus Linux version that the selected release is not validated for, a warning under the Spectrum-X Version drop-down says the fabric will not function correctly. If any switch has not reported its Cumulus Linux version, the warning says compliance cannot be verified. Neither warning prevents saving the profile. Default never shows a warning. Select a release that NVIDIA validates for the Cumulus Linux version on your switches.
+
+.. note::
+   A switch agent older than 4.23.0 does not support the Spectrum-X Version setting and configures the switch as with Default. A selected release takes effect on that switch after its agent is upgraded.
+
+.. _spectrum-x-241-validated-configuration:
+
+Spectrum-X 2.4.1 Validated Configuration
+----------------------------------------
+
+On NVIDIA Cumulus Linux switches whose effective Spectrum-X release is 2.4.1, the Netris switch agent applies the settings listed below from the NVIDIA Spectrum-X 2.4.1 Validated Configuration. The effective release comes from the Spectrum-X Version setting and the Cumulus Linux version on the switch, as described under Spectrum-X Version above.
+
+There is no separate setting for these values. Which ones a switch receives depends on the Fabric Type of its Inventory Profile and on its Switch Role, as listed below. Except for the adaptive routing parameters, switches with Fabric Type Generic or OOB receive none of them. Changing Spectrum-X Version or Fabric Type changes these values on every switch that uses the Inventory Profile.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 20 14 30 20
+
+   * - Setting
+     - Fabric Type
+     - Switch Role
+     - With Spectrum-X 2.4.1
+     - Otherwise
+   * - BFD underlay timers
+     - East-West, East-West-Plane1–4, North-South
+     - All
+     - Transmit and receive interval 100 ms, detect multiplier 3
+     - 300 ms, detect multiplier 3
+   * - BFD offload mode
+     - East-West, East-West-Plane1–4, North-South
+     - All
+     - Kernel. Not applied on Cumulus VX.
+     - Cumulus Linux default
+   * - BFD control-plane policer
+     - East-West, East-West-Plane1–4, North-South
+     - All
+     - 40 packets per second per underlay BGP neighbor plus 4 per loopback BGP neighbor, up to 50,000. Applied only when the result is above the Cumulus Linux default of 2,000.
+     - Cumulus Linux default
+   * - BGP graceful restart
+     - East-West, East-West-Plane1–4
+     - All
+     - Restart time 240 s, stale routes time 600 s, path selection deferral time 120 s
+     - 180 s each
+   * - BGP advertisement delay
+     - East-West, East-West-Plane1–4, North-South
+     - Leaf
+     - 30 s in the default VRF and in each VPC VRF; 150 s for a VPC in a Dynamic VPC Group
+     - With 2.3.2: the same values, on East-West and East-West-Plane1–4 leafs only
+   * - BGP convergence wait
+     - North-South
+     - Every role except Leaf
+     - Establish wait time 15 s, convergence wait time 30 s
+     - Not configured
+   * - RoCE adaptive routing profile
+     - Any, when RoCE Adaptive Routing is checked
+     - Switches with adaptive routing
+     - Adds ``ar.gcm = 1`` and ``ar.rep = 0`` to the custom adaptive routing profile
+     - Not set
+
+.. note::
+   When these values change on a switch, BFD sessions stay up and take the new timers in place. A change to the BGP graceful restart values resets the switch's BGP sessions once; they return as graceful restarts within seconds.
 
 .. _custom_rules:
 

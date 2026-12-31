@@ -205,6 +205,7 @@
 <li class="toctree-l2"><a class="reference internal" href="supported-platform-matrix.html#netris-and-nos-versions-compatibility-matrix">Netris and NOS versions compatibility matrix</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="nos-compatibility-matrix.html">Netris and NOS Versions Compatibility Matrix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supported-switch-hardware.html">Hardware Requirements</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="supported-switch-hardware.html#netris-controller">Netris Controller</a></li>
 <li class="toctree-l2"><a class="reference internal" href="supported-switch-hardware.html#netris-softgate-hs-multi-vpc-version">Netris SoftGate HS (Multi-VPC version)</a></li>
@@ -257,6 +258,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="installation/controller-ha-upgrade.html#steps-to-upgrade-the-local-netris-repository">3. Steps to Upgrade the Local Netris Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation/controller-ha-upgrade.html#after-upgrading-to-4-23-0-or-later">4. After Upgrading to 4.23.0 or Later</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="installation/controller-ha-tuning.html">Tuning HA Netris Controller Components</a><ul>
@@ -388,48 +390,22 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="ai-netris-host-networking.html">Netris Host Networking</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#overview">Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#how-it-works">How It Works</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#before-you-begin">Before You Begin</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#system-requirements">System Requirements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#dependencies">Dependencies</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#recommended-nvidia-component-versions">Recommended NVIDIA Component Versions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="ai-netris-host-networking.html#spectrum-x-v2-1-2">Spectrum-X v2.1.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="netris-host-networking.html">Netris Host Networking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="netris-host-networking.html#how-nhn-works">How NHN works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="netris-host-networking.html#nhn-versions">NHN versions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="netris-host-networking-2.1.2.html">Netris Host Networking 2.1.2</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#version-specific-behavior">Version-Specific Behavior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#before-you-begin">Before You Begin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#installation-overview">Installation Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#installation">Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#operating-the-nhn-plugin">Operating the NHN plugin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#using-the-bf3-config">Using the bf3-config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#using-the-verifier">Using the Verifier</a></li>
+<li class="toctree-l4"><a class="reference internal" href="netris-host-networking-2.1.2.html#network-configuration-formats">Network Configuration Formats</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#permissions">Permissions</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#installation-overview">Installation Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#configuration">Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#review-the-configuration-file">1. Review the Configuration File</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#configure-bluefield3-connectx7-connectx8-nics">2. Configure BlueField3/ConnectX7/ConnectX8 NICs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#verify-bluefield3-connectx7-connectx8-nics-parameters">3. Verify BlueField3/ConnectX7/ConnectX8 NICs Parameters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#start-the-nhn-daemon">4. Start the NHN daemon</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#operating-the-nhn-plugin">Operating the NHN plugin</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#starting-nhn">Starting NHN</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#monitoring-nhn">Monitoring NHN</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#stopping-nhn">Stopping NHN</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#using-the-bf3-config">Using the bf3-config</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#command-line-options">Command-Line Options</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#examples">Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#using-the-verifier">Using the Verifier</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#id1">Command-Line Options</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#id2">Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ai-netris-host-networking.html#network-configuration-formats">Network Configuration Formats</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#network-manager-auto-detection">Network Manager Auto-Detection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#netplan-systemd-networkd">Netplan (systemd-networkd)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai-netris-host-networking.html#ifupdown-ubuntu-interfaces">Ifupdown (Ubuntu interfaces)</a></li>
 </ul>
 </li>
 </ul>
@@ -503,7 +479,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#fabric-settings">Fabric Settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#gpu-cluster-specific-settings">GPU Cluster Specific Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gpu-cluster-specific-settings">GPU Cluster Specific Settings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spectrum-x-2-4-1-validated-configuration">Spectrum-X 2.4.1 Validated Configuration</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#custom-rules">Custom Rules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#ztp-settings">ZTP Settings</a></li>
 </ul>
@@ -546,6 +525,20 @@
 <li class="toctree-l2"><a class="reference internal" href="maintenance-mode.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="maintenance-mode.html#maintenance-mode-for-softgate-whats-happening-behind-the-scenes">Maintenance Mode for Softgate - What’s happening behind the scenes?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="maintenance-mode.html#maintenance-mode-for-switch-whats-happening-behind-the-scenes">Maintenance Mode for Switch - What’s happening behind the scenes?</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="maintenance-functions.html">Maintenance Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#running-a-function">Running a function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="maintenance-functions.html#confirmation-dialogs">Confirmation dialogs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#configuration-enforcement">Configuration enforcement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#maintenance-function-jobs">Maintenance Function Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#rce-agent-certificate">RCE agent certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maintenance-functions.html#api">API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="static-routing.html">Static Routing</a></li>
@@ -695,9 +688,10 @@
 <li class="toctree-l2"><a class="reference internal" href="netris-ufm-integration.html#ufm-configuration-requirements">UFM Configuration Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="netris-ufm-integration.html#installation">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="netris-ufm-integration.html#upgrading-the-ufm-integration">Upgrading the UFM Integration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="netris-ufm-integration.html#multiple-ufm-instances">Multiple UFM Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="netris-ufm-integration.html#upgrading-to-ufm-6-27">Upgrading to UFM 6.27</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="netris-ufm-integration.html#multiple-ufm-instances">Multiple UFM Instances</a></li>
 <li class="toctree-l2"><a class="reference internal" href="netris-ufm-integration.html#configuration-parameters">Configuration Parameters</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="netris-ufm-integration.html#netris-controller-configuration">Netris Controller Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="netris-ufm-integration.html#nvidia-ufm-configuration">NVIDIA UFM Configuration</a></li>
@@ -1041,6 +1035,14 @@
 <p class="caption" role="heading"><span class="caption-text">Release Notes</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="release-notes/index.html">Release Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-notes/4.23.0.html">Netris 4.23.0 Release Notes (Dec/30/2026)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-notes/4.23.0.html#what-s-new-in-netris-version">What’s new in Netris 4.23.0?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes/4.23.0.html#features-and-enhancements">Features and Enhancements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes/4.23.0.html#bug-fixes">Bug fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes/4.23.0.html#security-fixes">Security fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes/4.23.0.html#references">References</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="release-notes/4.22.1.html">Netris 4.22.1 Release Notes (Dec/09/2026)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="release-notes/4.22.1.html#what-s-new-in-netris-version">What’s new in Netris 4.22.1?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-notes/4.22.1.html#features-and-enhancements">Features and Enhancements</a></li>
@@ -1383,9 +1385,13 @@
 </ul>
 </li>
 <li><p><a class="reference internal" href="#fabric-settings" id="id21">Fabric Settings</a></p></li>
-<li><p><a class="reference internal" href="#gpu-cluster-specific-settings" id="id22">GPU Cluster Specific Settings</a></p></li>
-<li><p><a class="reference internal" href="#custom-rules" id="id23">Custom Rules</a></p></li>
-<li><p><a class="reference internal" href="#ztp-settings" id="id24">ZTP Settings</a></p></li>
+<li><p><a class="reference internal" href="#gpu-cluster-specific-settings" id="id22">GPU Cluster Specific Settings</a></p>
+<ul>
+<li><p><a class="reference internal" href="#spectrum-x-2-4-1-validated-configuration" id="id23">Spectrum-X 2.4.1 Validated Configuration</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#custom-rules" id="id24">Custom Rules</a></p></li>
+<li><p><a class="reference internal" href="#ztp-settings" id="id25">ZTP Settings</a></p></li>
 </ul>
 </nav>
 <section id="overview">
@@ -1654,7 +1660,7 @@
 <span id="id4"></span><h2><a class="toc-backref" href="#id21" role="doc-backlink">Fabric Settings</a><a class="headerlink" href="#fabric-settings" title="Link to this heading"></a></h2>
 <p>Netris can automatically optimize fabric configurations based on the administrator’s design and preferences. The following controls are available in the Fabric Settings section of the Inventory Profile form:</p>
 <ul>
-<li><p><strong>Fabric Type</strong> (default = Generic). Fabric Type is a logical grouping label. It generates no device configuration on its own, and the value names do not imply an underlay, overlay, or physical design — a profile set to OOB and a profile set to North-South behave identically. Its only function today is to group switches into one logical fabric for the “Optimize BGP Overlay for leaf-spine topology” feature, described below. Supported values are:</p>
+<li><p><strong>Fabric Type</strong> (default = Generic). Fabric Type groups switches into one logical fabric for the “Optimize BGP Overlay for leaf-spine topology” feature, described below. On NVIDIA Cumulus Linux switches whose effective Spectrum-X release is 2.4.1, it also selects which parts of the Spectrum-X 2.4.1 Validated Configuration the switch receives; see <a class="reference internal" href="#spectrum-x-241-validated-configuration"><span class="std std-ref">Spectrum-X 2.4.1 Validated Configuration</span></a> under GPU Cluster Specific Settings. The value names do not otherwise imply an underlay, overlay, or physical design. Supported values are:</p>
 <ul class="simple">
 <li><p>Generic</p></li>
 <li><p>East-West</p></li>
@@ -1696,15 +1702,15 @@
 <p>Additional optimizations are available for East-West GPU interconnect fabrics.</p>
 <ul>
 <li><p><strong>QoS &amp; RoCE</strong> (default = unchecked): Optimize for RDMA over Converged Ethernet.</p></li>
-<li><p><strong>RoCE Adaptive Routing (AR)</strong> (default = unchecked): Enable Adaptive Routing for RoCE.</p></li>
-<li><p><strong>Congestion Control</strong> (default = unchecked): Enable automatic congestion control for RoCE workloads. Congestion control tuning is applied on the GPU server’s SuperNIC; switch-side lossless behavior is configured through QoS &amp; RoCE and RoCE Adaptive Routing. See <a class="reference internal" href="ai-netris-host-networking.html"><span class="doc">Netris Host Networking</span></a>.</p></li>
+<li><p><strong>RoCE Adaptive Routing (AR)</strong> (default = unchecked): Enable Adaptive Routing for RoCE. Adaptive routing is enabled only on links between switches whose Switch Role is Leaf, Spine or Super-Spine.</p></li>
+<li><p><strong>Congestion Control</strong> (default = unchecked): Enable automatic congestion control for RoCE workloads. Congestion control tuning is applied on the GPU server’s SuperNIC; switch-side lossless behavior is configured through QoS &amp; RoCE and RoCE Adaptive Routing. See <a class="reference internal" href="netris-host-networking.html"><span class="doc">Netris Host Networking</span></a>.</p></li>
 <li><p><strong>ASIC monitoring</strong> (default = unchecked): Enable ASIC monitoring on NVIDIA Cumulus Linux switches, including ingress and egress buffer histograms, bandwidth gauges, packet and byte counters, and periodic telemetry snapshots. The available counters differ between switch ASICs.</p></li>
 <li><p><strong>HWMP</strong> (default = unchecked): Enable Hardware Multiplane (HWMP) support for GPU cluster fabrics with multiple planes of switches and leaf-spine topology. Must set the appropriate Reference Architecture. HWMP generates a deterministic anycast MAC address for each GPU port, so that the switch-side L3 attachment presents the same MAC identity on every participating plane.</p>
 <p>HWMP does not assign or synchronize the point-to-point link IP addresses. The topology must already be designed so that the same GPU port uses identical link addressing on every participating plane, as the applicable Reference Architecture requires.</p>
 </li>
 <li><p><strong>Reference Architecture</strong> (default = None): This setting tells Netris which reference architecture is being deployed on the subject fabric so that Netris can apply the appropriate prefix summarization in the L3VPN overlay, aggregating the V-Net member IPv4 /31 and IPv6 /64 prefixes within each VPC’s VRF.</p>
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="91f53759-d8e2-4535-9988-6dc3fb1335ac" name="91f53759-d8e2-4535-9988-6dc3fb1335ac" type="checkbox"><label class="sphinx_collapse__label" for="91f53759-d8e2-4535-9988-6dc3fb1335ac"><i class="sphinx_collapse__icon"></i>Reference Architectures</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="dc0e8343-6b4b-47eb-a79c-4056f9432b34" name="dc0e8343-6b4b-47eb-a79c-4056f9432b34" type="checkbox"><label class="sphinx_collapse__label" for="dc0e8343-6b4b-47eb-a79c-4056f9432b34"><i class="sphinx_collapse__icon"></i>Reference Architectures</label><div class="sphinx_collapse__content docutils">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Reference Architecture</p></th>
@@ -1743,10 +1749,132 @@
 </div>
 <p>Reference Architecture summarization is realized on NVIDIA Cumulus Linux switches only. RTX PRO 6000 requires Cumulus Linux 5.16 or later.</p>
 </li>
+<li><p><strong>Spectrum-X Version</strong> (default = Default): Selects the NVIDIA Spectrum-X release whose configuration is realized on the NVIDIA Cumulus Linux switches that use this Inventory Profile.</p>
+<ul class="simple">
+<li><p>Default: Uses the Spectrum-X Validated Configuration version for the installed Cumulus Linux release.</p></li>
+<li><p>Specific release: Applies the selected Spectrum-X Validated Configuration version, which persists across Cumulus Linux upgrades but cannot exceed the NVIDIA Validated Configuration version for the switch’s Cumulus Linux release.</p></li>
 </ul>
+</li>
+</ul>
+<img alt="_images/inventory-profile-spx-version.png" class="with-shadow align-center" src="_images/inventory-profile-spx-version.png" />
+<p style="text-align: center;"><em>Figure: Spectrum-X Version setting in the Inventory Profile form</em></p><p>NVIDIA validates each Spectrum-X release with specific Cumulus Linux versions:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Spectrum-X release</p></th>
+<th class="head"><p>Validated Cumulus Linux versions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2.4.1</p></td>
+<td><p>5.19.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.3.2</p></td>
+<td><p>5.18.2, 5.18.3</p></td>
+</tr>
+</tbody>
+</table>
+<p>The switch agent reads the Cumulus Linux version installed on each switch and resolves the Spectrum-X release to realize on it:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Spectrum-X Version</p></th>
+<th class="head"><p>Release realized on the switch</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default</p></td>
+<td><p>The release validated for the installed Cumulus Linux version. A Cumulus Linux upgrade changes the switch to the release validated for the new version. For example, an upgrade from 5.18 to 5.19 changes it from 2.3.2 to 2.4.1. Switches on Cumulus Linux versions older than those listed above use the release that applies to their version.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A release equal to or older than the one validated for the installed Cumulus Linux version</p></td>
+<td><p>The selected release. It stays in effect across Cumulus Linux upgrades until the Spectrum-X Version is changed.</p></td>
+</tr>
+<tr class="row-even"><td><p>A release newer than the one validated for the installed Cumulus Linux version</p></td>
+<td><p>Same as Default. For example, with 2.4.1 selected, a switch on Cumulus Linux 5.18 uses 2.3.2.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The setting applies to every switch that uses the Inventory Profile. Each switch resolves the release for its own Cumulus Linux version, so switches on different versions can realize different releases under the same profile.</p>
+<p>When a specific release is selected while editing an Inventory Profile, the Controller checks it against the Cumulus Linux version that each NVIDIA Cumulus Linux switch using the profile reports. Switches running other operating systems are not checked. If any switch runs a Cumulus Linux version that the selected release is not validated for, a warning under the Spectrum-X Version drop-down says the fabric will not function correctly. If any switch has not reported its Cumulus Linux version, the warning says compliance cannot be verified. Neither warning prevents saving the profile. Default never shows a warning. Select a release that NVIDIA validates for the Cumulus Linux version on your switches.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A switch agent older than 4.23.0 does not support the Spectrum-X Version setting and configures the switch as with Default. A selected release takes effect on that switch after its agent is upgraded.</p>
+</div>
+<section id="spectrum-x-2-4-1-validated-configuration">
+<span id="spectrum-x-241-validated-configuration"></span><h3><a class="toc-backref" href="#id23" role="doc-backlink">Spectrum-X 2.4.1 Validated Configuration</a><a class="headerlink" href="#spectrum-x-2-4-1-validated-configuration" title="Link to this heading"></a></h3>
+<p>On NVIDIA Cumulus Linux switches whose effective Spectrum-X release is 2.4.1, the Netris switch agent applies the settings listed below from the NVIDIA Spectrum-X 2.4.1 Validated Configuration. The effective release comes from the Spectrum-X Version setting and the Cumulus Linux version on the switch, as described under Spectrum-X Version above.</p>
+<p>There is no separate setting for these values. Which ones a switch receives depends on the Fabric Type of its Inventory Profile and on its Switch Role, as listed below. Except for the adaptive routing parameters, switches with Fabric Type Generic or OOB receive none of them. Changing Spectrum-X Version or Fabric Type changes these values on every switch that uses the Inventory Profile.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 20.0%" />
+<col style="width: 14.0%" />
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Fabric Type</p></th>
+<th class="head"><p>Switch Role</p></th>
+<th class="head"><p>With Spectrum-X 2.4.1</p></th>
+<th class="head"><p>Otherwise</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BFD underlay timers</p></td>
+<td><p>East-West, East-West-Plane1–4, North-South</p></td>
+<td><p>All</p></td>
+<td><p>Transmit and receive interval 100 ms, detect multiplier 3</p></td>
+<td><p>300 ms, detect multiplier 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>BFD offload mode</p></td>
+<td><p>East-West, East-West-Plane1–4, North-South</p></td>
+<td><p>All</p></td>
+<td><p>Kernel. Not applied on Cumulus VX.</p></td>
+<td><p>Cumulus Linux default</p></td>
+</tr>
+<tr class="row-even"><td><p>BFD control-plane policer</p></td>
+<td><p>East-West, East-West-Plane1–4, North-South</p></td>
+<td><p>All</p></td>
+<td><p>40 packets per second per underlay BGP neighbor plus 4 per loopback BGP neighbor, up to 50,000. Applied only when the result is above the Cumulus Linux default of 2,000.</p></td>
+<td><p>Cumulus Linux default</p></td>
+</tr>
+<tr class="row-odd"><td><p>BGP graceful restart</p></td>
+<td><p>East-West, East-West-Plane1–4</p></td>
+<td><p>All</p></td>
+<td><p>Restart time 240 s, stale routes time 600 s, path selection deferral time 120 s</p></td>
+<td><p>180 s each</p></td>
+</tr>
+<tr class="row-even"><td><p>BGP advertisement delay</p></td>
+<td><p>East-West, East-West-Plane1–4, North-South</p></td>
+<td><p>Leaf</p></td>
+<td><p>30 s in the default VRF and in each VPC VRF; 150 s for a VPC in a Dynamic VPC Group</p></td>
+<td><p>With 2.3.2: the same values, on East-West and East-West-Plane1–4 leafs only</p></td>
+</tr>
+<tr class="row-odd"><td><p>BGP convergence wait</p></td>
+<td><p>North-South</p></td>
+<td><p>Every role except Leaf</p></td>
+<td><p>Establish wait time 15 s, convergence wait time 30 s</p></td>
+<td><p>Not configured</p></td>
+</tr>
+<tr class="row-even"><td><p>RoCE adaptive routing profile</p></td>
+<td><p>Any, when RoCE Adaptive Routing is checked</p></td>
+<td><p>Switches with adaptive routing</p></td>
+<td><p>Adds <code class="docutils literal notranslate"><span class="pre">ar.gcm</span> <span class="pre">=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">ar.rep</span> <span class="pre">=</span> <span class="pre">0</span></code> to the custom adaptive routing profile</p></td>
+<td><p>Not set</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When these values change on a switch, BFD sessions stay up and take the new timers in place. A change to the BGP graceful restart values resets the switch’s BGP sessions once; they return as graceful restarts within seconds.</p>
+</div>
+</section>
 </section>
 <section id="custom-rules">
-<span id="id5"></span><h2><a class="toc-backref" href="#id23" role="doc-backlink">Custom Rules</a><a class="headerlink" href="#custom-rules" title="Link to this heading"></a></h2>
+<span id="id5"></span><h2><a class="toc-backref" href="#id24" role="doc-backlink">Custom Rules</a><a class="headerlink" href="#custom-rules" title="Link to this heading"></a></h2>
 <p>Custom rules allow the administrator to define specific allow/deny flows to/from inventory devices.</p>
 <p>If an inventory profile is attached to a switch or a softgate, then Netris configures an implicit inbound deny ACL. Netris automatically adds several rules to this ACL to allow necessary system service connections, such as NTP, DNS, SSH from Allowed Hosts, BGP, ICMP, DHCP, SNMP, RADIUS, and LANZ streaming. Everything else is denied by the implicit deny rule.</p>
 <p>If additional inbound services (e.g., Netflow/Sflow) need to be allowed, you can use Custom Rules to permit those connections.</p>
@@ -1754,7 +1882,7 @@
 <img alt="_images/CustomRules.png" class="with-shadow align-center" src="_images/CustomRules.png" />
 <br /></section>
 <section id="ztp-settings">
-<span id="id6"></span><h2><a class="toc-backref" href="#id24" role="doc-backlink">ZTP Settings</a><a class="headerlink" href="#ztp-settings" title="Link to this heading"></a></h2>
+<span id="id6"></span><h2><a class="toc-backref" href="#id25" role="doc-backlink">ZTP Settings</a><a class="headerlink" href="#ztp-settings" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>NOS Image file:</strong> When Zero Touch Provisioning (ZTP) is in use, this Network Operating System image will be used to bootstrap the switches subject to this Inventory Profile.</p></li>
 <li><p><strong>NOS Admin Password:</strong> Once the ZTP process completes, Netris will configure this password for the built-in admin user.</p></li>
