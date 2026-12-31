@@ -276,7 +276,7 @@ Once you enable the Underlay property, the EVPN-on-Host agent will automatically
 Verification
 --------------------------
 
-Once the agent installation is complete, check the connectivity, and you should see the mgmt bridge with name `nbr-<VXLAN ID OF VNET>`
+Once the agent installation is complete, check the connectivity, and you should see the mgmt bridge with name `nbr<VXLAN ID OF VNET>`
 
 .. code-block:: shell
 
@@ -286,8 +286,8 @@ Once the agent installation is complete, check the connectivity, and you should 
         valid_lft forever preferred_lft forever
         inet 10.2.0.101/32 scope global lo
         valid_lft forever preferred_lft forever
-    7: nbr-14: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
-        inet 10.12.0.101/16 brd 10.12.255.255 scope global nebrvx-14
+    7: nbr14: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+        inet 10.12.0.101/16 brd 10.12.255.255 scope global nbr14
         valid_lft forever preferred_lft forever
 
 There should be a new default route present via the management bridge.
@@ -295,7 +295,7 @@ There should be a new default route present via the management bridge.
 .. code-block:: shell
 
     root@K8S01:~# ip r
-    default via 10.12.0.1 dev nbr-14
+    default via 10.12.0.1 dev nbr14
 
 .. tip::
     You can verify BGP and EVPN adjacencies using the FRR's show bgp summary command
@@ -382,12 +382,12 @@ Netris automatically configures the V-Net gateway to reside on each managed host
         altname enp0s4
         inet 10.254.254.10/24 brd 10.254.254.255 scope global dynamic ens4
         valid_lft 172611sec preferred_lft 172611sec
-    7: nbr-14: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
-        inet 10.12.0.101/16 brd 10.12.255.255 scope global nbr-14
+    7: nbr14: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+        inet 10.12.0.101/16 brd 10.12.255.255 scope global nbr14
         valid_lft forever preferred_lft forever
-    9: nbr-26: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
-        inet 10.188.0.254/24 brd 10.188.0.255 scope global nbr-26
+    9: nbr26: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+        inet 10.188.0.254/24 brd 10.188.0.255 scope global nbr26
         valid_lft forever preferred_lft forever
-    17: nbr-31: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
-        inet 10.188.1.254/24 brd 10.188.1.255 scope global nbr-31
+    17: nbr31: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+        inet 10.188.1.254/24 brd 10.188.1.255 scope global nbr31
         valid_lft forever preferred_lft forever

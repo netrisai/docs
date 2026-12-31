@@ -4,7 +4,8 @@
 **Site**,The :doc:`Site </site>` (data center) where this BGP session should be terminated.
 **BGP Router**,The Netris-managed node (switch or SoftGate) terminating the BGP session.
 **Switch port**,"Switch Port where the physical cable to the remote BGP neighbor is connected (any port on the fabric). If terminating the BGP session on a V-Net (see Advanced>Connect via V-Net), this option is disabled and the switch port must be added to the :doc:`V-Net </vnet>` rather than being selected here."
-**VLAN ID**,Optionally tag with a VLAN ID (usually untagged). Disabled if terminating the BGP session on a V-Net (see Advanced> Connect via V-Net option below).
+**VLAN ID**,"VLAN ID (2–4094) used to tag the traffic of this BGP session on the switch port. Required unless Untagged is selected. On a Cumulus Linux switch port, VLAN IDs 3725–3999 are reserved by the switch and are rejected. A session saved with one of these VLANs before 4.23.0 can still be edited; change its VLAN ID, because the switch rejects that configuration. Disabled if Untagged is selected or if terminating the BGP session on a V-Net (see Advanced > Connect via V-Net option below)."
+**Untagged**,"Select to run the BGP session over untagged frames. Leave VLAN ID empty: a value entered before selecting Untagged is still validated and saved. Netris does not change the MTU of the switch port for an untagged session, so make sure that the port MTU matches the BGP neighbor's interface. Disabled if terminating the BGP session on a V-Net."
 **Neighbor AS**,The remote side's Autonomous System number. (Local AS is defined in the Advanced section)
 **IP Family**,IPv4 or IPv6.
 **Local IP**,"BGP peering IP address on the Netris-controlled side. When terminating on a V-Net (Advanced > Connect via V-Net), this is the IP address of the dedicated SVI Netris creates in that V-Net for this BGP session."

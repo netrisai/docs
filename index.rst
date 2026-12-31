@@ -32,6 +32,7 @@ You are welcome to join our community Slack_ channel to get additional support f
    :caption: Reference
 
    supported-platform-matrix
+   nos-compatibility-matrix
    supported-switch-hardware
 
 .. toctree::
@@ -41,7 +42,7 @@ You are welcome to join our community Slack_ channel to get additional support f
    installation/installation
    switch-agent-installation
    netris-softgate-HS
-   ai-netris-host-networking
+   netris-host-networking
    bluefield-3-dpu-installation
 
 .. toctree::
@@ -57,6 +58,7 @@ You are welcome to join our community Slack_ channel to get additional support f
    network-interfaces
    lag
    maintenance-mode
+   maintenance-functions
    static-routing
    dynamic-vpc-assignment
 

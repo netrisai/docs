@@ -110,7 +110,7 @@ A route target must be in ``<ASN>:<number>`` or ``<IPv4>:<number>`` form, and a 
 
 .. warning::
 
-   Edited and custom route targets are realized on **NVIDIA Cumulus Linux** switches only. Dell SONiC, Arista EOS, and EVPN-on-Host agents use ``0:<VNI>`` for the VPC VRF regardless of what the VPC's route-target lists contain. See :doc:`Unmanaged EVPN VTEP <unmanaged-evpn-vtep>`.
+   Edited and custom route targets on a VPC's L3VNI are realized on **NVIDIA Cumulus Linux** switches and, starting with Netris 4.23.0, by the EVPN-on-Host agent. Dell SONiC and Arista EOS agents use ``0:<VNI>`` for the VPC VRF regardless of what the VPC's route-target lists contain. See :doc:`Unmanaged EVPN VTEP <unmanaged-evpn-vtep>`.
 
 Deployments upgraded to Netris 4.21.0 retain the legacy ``0:<VNI>`` entry on VNIs that existed before the upgrade and also receive the new ``<prefix>:<VNI>`` entry, so existing route exchange on the fabric stays valid. Removing the legacy entry withdraws routes from any device still importing it.
 

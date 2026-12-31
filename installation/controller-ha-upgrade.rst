@@ -145,5 +145,10 @@ On **all three nodes**, copy the repository files into the Persistent Volume:
   sudo cp -r files/repo ${PVC_PATH}
 
 
+4. After Upgrading to 4.23.0 or Later
+-------------------------------------
+
+After upgrading to 4.23.0, reinstall the Netris agent once on existing Cumulus switches with the install command (**Network → Inventory → ⋮ → Install Agent**) to add the RCE agent that runs :doc:`maintenance functions <../maintenance-functions>`. Upgrading the agent with apt does not add it. Switches installed or provisioned through ZTP after the upgrade get it automatically.
+
 
 **Congratulations!** You have successfully upgraded your **highly available, air-gapped** Netris Controller.

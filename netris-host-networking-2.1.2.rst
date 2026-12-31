@@ -1,8 +1,8 @@
 .. meta::
     :description: Netris Host Networking Plugin
 
-Netris Host Networking
-======================
+Netris Host Networking 2.1.2
+============================
 
 Overview
 --------
@@ -11,26 +11,27 @@ The Netris Host Networking Plugin is an optional component that automates the ho
 
 In addition to managing the SuperNIC, the plugin generates and maintains the Linux host's network configuration using either netplan or ifupdown based on automatically detecting which network manager is active. This ensures that the host and the SuperNIC remain consistently configured with the correct Spectrum-X settings across reboots and link events.
 
-How It Works
-------------
+Version-Specific Behavior
+-------------------------
+
+For how NHN works, see the parent page, :doc:`Netris Host Networking <netris-host-networking>`. This section lists what is specific to NHN 2.1.2.
 
 .. warning::
 
-   Starting with Netris 4.9 release, the Netris Host Networking Plugin supports only Spectrum-X Reference Architecture version 2.1.2. Support for earlier Spectrum-X Reference Architectures has been deprecated. See :doc:`Netris 4.9 Release Notes <release-notes/4.9.0>` for details.
+   Netris Host Networking 2.1.2 supports only Spectrum-X Reference Architecture 2.1.2. Support for earlier Spectrum-X Reference Architectures has been deprecated. See :doc:`Netris 4.9 Release Notes <release-notes/4.9.0>` for details.
+
    You may find earlier version of this document in the Netris 4.8 documentation: `Netris Host Networking Plugin <https://www.netris.io/docs/en/4.8/ai-netris-host-networking.html>`_.
 
-The Netris Host Networking Plugin receives the server's networking metadata from the directly connected Netris-managed NVIDIA Spectrum-X switches. These switches, in turn, communicate with the Netris Controller to receive these metadata, repackage it into custom LLDP TLVs, and deliver it to the intended GPU servers over the local link.
-
-On the GPU server, the NHN plugin extracts the metadata from the LLDP messages, generates the appropriate configuration, and applies it to both the BlueField3/ConnectX7/ConnectX8 SuperNIC and the host's network stack. If NHN detects any issues—such as missing parameters, firmware mismatches, or other validation failures—it returns error information to the Netris Controller using the same LLDP mechanism via the directly connected switches.
-
-Because NHN operates entirely through LLDP, it does not require any direct connectivity to the Netris Controller. This improves scalability and the overall security posture of the deployment.
+- **Network manager:** netplan when systemd-networkd is active, otherwise ifupdown. ``force_network_manager`` selects one explicitly. See Network Configuration Formats below.
+- **Interval:** one configuration pass every 20 seconds (``network_plugin_run_interval``).
+- **East-West interfaces:** ``ew-switch-name-template`` identifies the interfaces connected to the East-West fabric by the name of the neighbor switch.
 
 To configure and validate the BlueField3/ConnectX7/ConnectX8 SuperNIC's configuration, the NHN daemon automatically runs:
 
 - **bf3-config** — Configures the BlueField3/ConnectX7/ConnectX8 SuperNICs with the Spectrum-X settings required for East-West fabric operation, as described in the NVIDIA Spectrum-X Deployment Guide.
 - **verifier** — Validates the BlueField3/ConnectX7/ConnectX8 configuration and sends discovered issues to the Netris Controller using LLDP.
 
-Together, these functions keep both the host and the SuperNIC aligned with the Spectrum-X fabric's intended state without requiring custom scripts or manual reconfiguration.
+The daemon runs ``bf3-config`` with ``--skip-install`` every 150 seconds and ``verifier`` every 300 seconds (``bf3config_run_interval``, ``verifier_run_interval``). Together, these functions keep both the host and the SuperNIC aligned with the Spectrum-X fabric's intended state without requiring custom scripts or manual reconfiguration.
 
 Before You Begin
 ----------------
