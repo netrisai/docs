@@ -579,7 +579,7 @@ This restores a full backup into a newly installed controller, for example after
          == pod/netris-controller-ha-web-service-backend-54f6c8bb76-c825d
          == pod/netris-controller-ha-web-service-backend-54f6c8bb76-sp5n2
 
-9. Finish the install guide from step 8 (local repository, only needed if switches and SoftGates have no internet access) and step 9. If the controller address changed (see *Rebuild or move a controller*), set the new **Controller Management Address** in Settings → General, then run the agent install command again on every switch and SoftGate so they connect to the new controller. When you have confirmed the controller works, delete the backup copies on the nodes and any token copies (``~/k3s-token``).
+9. Finish the install guide from step 8 (local repository, only needed if switches and SoftGates have no internet access) and step 9. If the controller address changed (see *Rebuild or move a controller*), check in IPAM that each management subnet shows the new **Controller Management Address**, then run the agent install command again on every switch and SoftGate so they connect to the new controller. When you have confirmed the controller works, delete the backup copies on the nodes and any token copies (``~/k3s-token``).
 
 Summary
 -------
